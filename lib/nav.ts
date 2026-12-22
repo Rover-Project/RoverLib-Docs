@@ -2,6 +2,7 @@
  * Navegação do site — equivale à seção `nav:` do mkdocs.yml.
  * Cada aba do topo é uma seção; as páginas aparecem na barra lateral.
  */
+/** `file` é o .md em content/. Sem a extensão, é uma página própria em app/ (ex.: o visualizador). */
 export type NavPage = { title: string; file: string };
 export type NavSection = { title: string; pages: NavPage[] };
 
@@ -20,6 +21,13 @@ export const nav: NavSection[] = [
     pages: [
       { title: "Arquitetura", file: "arquitetura.md" },
       { title: "Exemplos", file: "exemplos.md" },
+    ],
+  },
+  {
+    title: "Robô",
+    pages: [
+      { title: "Visualizador 3D", file: "robo/visualizador" },
+      { title: "Lista de componentes", file: "robo/componentes.md" },
     ],
   },
   {

@@ -37,7 +37,9 @@ export default async function DocPage({ params }: Props) {
   const doc = await getDoc(file);
   const { prev, next } = findPage(file);
   const isLesson = lessons.some((l) => l.file === file) || file === "aprender/index.md";
-  const editUrl = `${site.repo}/edit/${site.branch}/${site.docsDir}/${file}`;
+  const editUrl = file.startsWith("robo/")
+    ? `${site.siteRepo}/edit/${site.branch}/content/${file}`
+    : `${site.repo}/edit/${site.branch}/${site.docsDir}/${file}`;
 
   return (
     <div className="doc-layout">

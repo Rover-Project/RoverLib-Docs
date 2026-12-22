@@ -20,6 +20,9 @@ export default async function HomePage() {
               <Link href="/primeiro-projeto/" className="btn btn-ghost">
                 Fazer o primeiro projeto
               </Link>
+              <Link href="/robo/visualizador/" className="btn btn-ghost">
+                Ver o robô em 3D
+              </Link>
             </div>
           </div>
           {code && (

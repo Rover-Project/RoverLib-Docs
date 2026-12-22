@@ -7,8 +7,10 @@
  *   === "Aba"              -> abas (pymdownx.tabbed)
  *   termo\n:   definição  -> lista de definições (def_list)
  *   ::: caminho.do.objeto  -> bloco da Referência da API (mkdocstrings)
+ *   ::: componentes        -> cartões da lista de componentes (content/componentes.json)
  */
 import { renderApiObject } from "./api-md";
+import { renderComponentes } from "./componentes-md";
 
 const ADMONITION_TITLES: Record<string, string> = {
   note: "Nota",
@@ -98,6 +100,11 @@ export function preprocess(markdown: string): string {
       inFence = true;
       fenceMarker = line.trim().slice(0, 3);
       out.push(line);
+      continue;
+    }
+
+    if (/^:::\s+componentes\s*$/.test(line)) {
+      out.push("", renderComponentes(), "");
       continue;
     }
 
