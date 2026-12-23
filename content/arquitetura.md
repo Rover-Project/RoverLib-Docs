@@ -8,7 +8,7 @@ A RoverLib é organizada em camadas. As de baixo conversam com o hardware; as de
 └───────────────┬──────────────────────────────────────────────────┘
                 │ Rover.from_config("config.yaml")
 ┌───────────────▼──────────────────────────────────────────────────┐
-│  Rover (rover.py)   rover.move · .camera · .lidar · .pan_tilt    │  ponto de entrada
+│  Rover (rover.py)   rover.move .camera .lidar .imu .pan_tilt     │  ponto de entrada
 ├──────────────────────────────────────────────────────────────────┤
 │  modules/               comportamento e inteligência             │
 │   ├ movement/   Robot, PID, Calibration                          │
@@ -17,11 +17,13 @@ A RoverLib é organizada em camadas. As de baixo conversam com o hardware; as de
 │   └ processing/ ProcessingImage (recorte, gama, cor, bordas)     │
 ├──────────────────────────────────────────────────────────────────┤
 │  plugins/               drivers, um por peça de hardware         │
+│   ├ base/       BaseInterface → L298NBase (as duas rodas)        │
 │   ├ motor/      MotorInterface → MotorDriver | VirtualMotor      │
 │   ├ camera/     CameraInterface → Camera | AfCamera | Webcam     │
-│   ├ lidar/      Lidar | VirtualLidar (TF-Luna via UART)          │
-│   ├ PCAServos/  Servo | ContinuousServo | Virtual* (PCA9685)     │
-│   └ pin/        Pin: GPIO e PWM em C++ (pybind11)                │
+│   ├ lidar/      LidarInterface → Lidar | VirtualLidar            │
+│   ├ imu/        ImuInterface → MPU6050 | VirtualImu              │
+│   ├ PCAServos/  ServoInterface → Servo | VirtualServo (PCA9685)  │
+│   └ pin/        PinInterface → Pin (C++) | VirtualPin            │
 ├──────────────────────────────────────────────────────────────────┤
 │  cli/ + core/           comando `rover` (new, run, hello)        │  ferramentas
 │  utils/                 Config (leitura do config.yaml)          │
@@ -36,19 +38,21 @@ A RoverLib é organizada em camadas. As de baixo conversam com o hardware; as de
 
 Cada plugin encapsula **uma peça de hardware** e esconde o protocolo usado por ela (PWM, UART, I²C, libcamera).
 
-- **`pin`** é a base de tudo que usa GPIO. É um módulo nativo em C++ (pybind11), compilado pelo `pip install` na Raspberry Pi, com escrita digital, PWM por hardware e PWM por software (veja [PWM dos motores](pwm-motores.md)). Os drivers de motor e de servo são construídos sobre ele.
+- **`pin`** é a base de tudo que usa GPIO. É um módulo nativo em C++ (pybind11), compilado pelo `pip install` na Raspberry Pi, com escrita digital, PWM por hardware e PWM por software (veja [PWM dos motores](pwm-motores.md)). Os drivers de motor são construídos sobre ele.
+- **`base`** reúne as duas rodas em uma base móvel, com comandos de potência (%) e de velocidade (m/s). `L298NBase` é a do Rover atual. O `Robot` só conhece a `BaseInterface`, então outra eletrônica pode ser usada sem mudar os programas.
 - **`motor`** controla um motor DC ligado a uma ponte-H L298N. `MotorDriver` escreve nos pinos de verdade; `VirtualMotor` apenas registra e imprime os comandos.
 - **`camera`** captura frames. `Camera` usa a Picamera2 (Raspberry Pi); `AfCamera` acrescenta controle de foco (câmeras com autofoco, como a Arducam IMX519 do Rover); `Webcam` usa o OpenCV (PC ou câmera USB). `open_camera()` e `rover.camera` escolhem entre `AfCamera` e `Webcam` (veja [Câmera e foco](camera.md)).
 - **`lidar`** lê o TF-Luna em uma thread em segundo plano e mantém sempre a última medida disponível. `VirtualLidar` é a versão simulada.
+- **`imu`** lê o giroscópio MPU6050 (I²C) e soma o giro para informar quanto o Rover girou. `VirtualImu` é a versão simulada (veja [Giroscópio](giroscopio.md)).
 - **`PCAServos`** controla servos por um PCA9685 (I²C), com as bibliotecas da Adafruit: `Servo` (posição, 0–180°) e `ContinuousServo` (rotação contínua). `VirtualServo` e `VirtualContinuousServo` são as versões simuladas.
 
-Plugins do mesmo tipo seguem uma **interface comum** (`MotorInterface`, `CameraInterface`). É isso que permite trocar o motor real pelo simulado, ou a Picamera2 pela webcam, sem mudar o código que os utiliza.
+Todo plugin define uma **interface**, uma classe abstrata com os métodos obrigatórios, e uma ou mais implementações dela. É isso que permite trocar o motor real pelo simulado, ou a Picamera2 pela webcam, sem mudar o código que os utiliza.
 
 ### Módulos: comportamento e inteligência
 
 Os módulos combinam plugins em operações com significado para o aluno:
 
-- **`Robot`** cria dois drivers de motor e oferece `forward()`, `backward()`, `turn_left()`, `turn_right()`, `move()` (velocidade por lado) e `turn_degrees()`, aplicando a calibração de cada lado.
+- **`Robot`** comanda uma base móvel e oferece `forward()`, `backward()`, `turn_left()`, `turn_right()`, `move()` (velocidade por lado), `turn_degrees()` e `set_velocity()` (m/s e rad/s). Também cuida da duração, do tempo limite dos comandos e da parada em caso de erro. A calibração de cada lado é aplicada em todos esses comandos.
 - **`PanTilt`** move a câmera com dois servos: o **PAN** (horizontal) é um servo de 360°, controlado por velocidade e tempo, como as rodas; o **TILT** (vertical) é um servo de 180°, controlado por ângulo, com limites para proteger o suporte.
 - **`PID`** implementa os controladores P, PD e PID usados nos exemplos de seguir linha e seguir objetos.
 - **`ProcessingImage`** e **`VisionModule`** são funções de visão computacional clássica (OpenCV): recebem um frame em BGR e devolvem máscaras, círculos detectados ou o desvio de uma linha. Não dependem de nenhuma câmera específica.
@@ -63,6 +67,7 @@ Os módulos combinam plugins em operações com significado para o aluno:
 | `camera:` | `Camera` ou `Webcam` (via `open_camera()`) | `rover.camera` |
 | `lidar:` | `Lidar` | `rover.lidar` |
 | `pan_tilt:` | `PanTilt` | `rover.pan_tilt` |
+| `imu:` | `MPU6050` ou `VirtualImu` | `rover.imu` |
 
 O `Rover` não acrescenta lógica de controle; ele **monta e entrega** os componentes das camadas de baixo. Assim, tudo que se aprende usando `rover.move` vale também para quem usar `Robot` diretamente.
 
@@ -75,22 +80,22 @@ O `Rover` não acrescenta lógica de controle; ele **monta e entrega** os compon
 ## Decisões de projeto
 
 **Mesmo código no PC e no Rover.**
-Sem GPIO, o `Robot` usa o `VirtualMotor`; sem I²C, o `PanTilt` usa servos virtuais; sem porta serial, o `rover.lidar` usa o `VirtualLidar`; sem Picamera2, `open_camera()` usa a webcam. O aluno desenvolve e testa a lógica no computador e leva o mesmo projeto para o robô. A simulação também pode ser forçada (`simulate: true` ou `ROVER_SIMULATE=1`) para testar na Raspberry Pi sem mover as rodas nem os servos.
+Sem GPIO, o `Robot` usa o `VirtualMotor`; sem I²C, o `PanTilt` usa servos virtuais; sem porta serial, o `rover.lidar` usa o `VirtualLidar`; fora da Raspberry Pi, o `rover.imu` usa o `VirtualImu`; sem Picamera2, `open_camera()` usa a webcam. O aluno desenvolve e testa a lógica no computador e leva o mesmo projeto para o robô. A simulação também pode ser forçada (`simulate: true` ou `ROVER_SIMULATE=1`) para testar na Raspberry Pi sem mover as rodas nem os servos. A variável `ROVER_SIMULATE=1` vale para motores, servos, Lidar e giroscópio, só nas seções com `simulate: auto`; a câmera continua real.
 
 **Configuração fora do código.**
 Pinos, calibração e parâmetros da câmera ficam no `config.yaml`. Trocar a fiação ou o Rover não exige alterar o programa.
 
 **Mensagens de erro voltadas ao aluno.**
-Usar um componente não configurado gera, por exemplo, *"rover.camera não foi configurado. Adicione a seção 'camera:' ao config.yaml."*. Uma falha ao iniciar a câmera ou o Lidar vira um aviso, e o resto do Rover continua funcionando.
+Usar um componente não configurado gera, por exemplo, *"rover.camera não foi configurado. Adicione a seção 'camera:' ao config.yaml."*. Uma falha ao iniciar a câmera, o Lidar ou o giroscópio vira um aviso, e o resto do Rover continua funcionando.
 
-**Um tipo de erro para toda a biblioteca.**
-Todas as exceções herdam de `RoverLibError` (em `roverlib.exceptions`), além da exceção padrão do Python correspondente (`RuntimeError`, `ValueError`...). O aluno pode tratar qualquer erro do Rover com um único `except RoverLibError`. Erros de hardware ausente são `HardwareNotAvailable`.
+**Uma exceção base para os erros da biblioteca.**
+As exceções próprias da RoverLib herdam de `RoverLibError` (em `roverlib.exceptions`), além da exceção padrão do Python correspondente (`RuntimeError`, `ValueError`...). Um único `except RoverLibError` trata esses erros. Erros de hardware ausente são `HardwareNotAvailable`. Alguns erros usam só as exceções padrão do Python e não são pegos por `except RoverLibError`: arquivo não encontrado (`FileNotFoundError`, por exemplo no `Rover.from_config`) e valores inválidos (`ValueError`) nos limites do `PanTilt`, no brilho, contraste e saturação da câmera, no foco da `AfCamera`, no formato de cor e na unidade e nas configurações do Lidar.
 
 **Liberação de recursos garantida.**
-`Rover`, `Robot`, `PanTilt` e `Lidar` funcionam com `with`: ao sair do bloco, inclusive por erro ou Ctrl+C, os motores param e as portas são fechadas.
+`Rover`, `Robot`, `PanTilt`, `Lidar` e `MPU6050` funcionam com `with`: ao sair do bloco, inclusive por erro ou Ctrl+C, os motores param e as portas são fechadas.
 
 **Importação sob demanda.**
-`from roverlib import Rover` não carrega OpenCV, câmera nem GPIO até que sejam usados. Isso mantém o `rover hello` e o `rover new` rápidos e permite usar partes da biblioteca sem todas as dependências.
+`from roverlib import Rover` carrega os motores (e, com eles, o módulo de GPIO), mas não carrega o OpenCV, a câmera, o Lidar nem os servos até que sejam usados. Isso mantém o `rover hello` e o `rover new` rápidos e permite usar partes da biblioteca sem todas as dependências.
 
 ## Fluxo de um programa
 
@@ -100,9 +105,9 @@ Um laço típico de "seguir um objeto" passa pelas camadas assim:
 rover.camera.get_frame()                       plugin de câmera  → frame (BGR)
         ↓
 ProcessingImage.color_segmentation(frame)      processamento     → máscara da cor
-VisionModule.houghCircleDetect(mascara)        visão             → (x, y, raio)
-        ↓
-erro = x - centro_da_imagem
+VisionModule.houghCircleDetect(mascara)        visão             → (circulo, bordas)
+        ↓                                      circulo = (x, y, raio), ou None
+erro = x - centro_da_imagem                    (só se circulo não for None)
 correcao = pid.controller_P(erro)              controle          → ajuste de velocidade
         ↓
 rover.move.move(speed_right=..., speed_left=...)   Robot         → velocidade por lado
@@ -127,7 +132,9 @@ roverlib/src/roverlib/
 │   └── vision/          # VisionModule
 ├── plugins/
 │   ├── camera/          # Camera, AfCamera, Webcam, open_camera
+│   ├── base/            # L298NBase
 │   ├── lidar/           # Lidar
+│   ├── imu/             # MPU6050 (giroscópio)
 │   ├── motor/           # MotorDriver, VirtualMotor
 │   ├── pin/             # GPIO/PWM nativo (C++)
 │   └── PCAServos/       # servos via PCA9685 (e simulados)
@@ -135,7 +142,7 @@ roverlib/src/roverlib/
 └── tests/               # testes da classe Rover
 ```
 
-Cada plugin e módulo tem um `README.md` próprio com detalhes de hardware e exemplos, e testes em uma pasta `tests/` ao lado do código.
+Cada plugin tem um `README.md` próprio, que explica como ele foi implementado (esta documentação ensina a usar), e testes em uma pasta `tests/` ao lado do código. Entre os módulos, `movement`, `processing` e `vision` têm `README.md`, e `movement`, `pan_tilt` e `vision` têm `tests/`.
 
 ## Estendendo a biblioteca
 
@@ -144,10 +151,10 @@ Todo plugin segue o mesmo padrão, descrito no [guia de plugins](https://github.
 ```
 plugins/<nome>/
 ├── __init__.py      # API pública (from roverlib.plugins.<nome> import ...)
-├── README.md        # Hardware · Ligação · Uso · Simulação · Exceções · Testes
+├── README.md        # como foi implementado
+├── interface.py     # classe abstrata: os métodos obrigatórios
 ├── <driver>.py      # driver real: import tolerante + HARDWARE_AVAILABLE
 ├── virtual.py       # versão simulada, com a mesma interface
-├── interface.py     # (opcional) classe abstrata
 ├── exceptions.py    # exceções herdando de RoverLibError
 ├── examples/        # (opcional) scripts para testar o hardware
 └── tests/           # rodam no PC; os de hardware com @pytest.mark.hardware
@@ -155,7 +162,7 @@ plugins/<nome>/
 
 Para adicionar um novo sensor ou atuador:
 
-1. Crie o plugin seguindo o padrão acima (o guia tem um checklist).
+1. Crie o plugin seguindo o padrão acima, começando pela interface (o guia tem um checklist). O teste `tests/test_plugins.py` confere o padrão sozinho.
 2. Dê a ele leituras ou comandos de alto nível, como `get_distance()` e `is_obstacle()` no Lidar.
 3. Escreva testes que simulem o hardware (veja `plugins/lidar/tests/`, que simula a porta serial).
 4. Para disponibilizá-lo pelo `Rover`, adicione a seção correspondente em `Rover.__init__` e em `from_config`, e documente a seção em [Configuração](configuracao.md).

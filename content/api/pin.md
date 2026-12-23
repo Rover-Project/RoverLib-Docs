@@ -11,7 +11,7 @@ with Pin(17, PinMode.DIGITAL_OUT) as led:
 
 O trabalho é feito por um módulo nativo em C++ (`_pin_native`), compilado durante o `pip install` na Raspberry Pi. A classe `Pin` em Python repassa os comandos para ele. No PC, ou na Raspberry Pi sem o módulo compilado, o plugin continua importável, mas criar um `Pin` ou chamar `gpio_base()` gera `PinNotAvailable`. Os erros do módulo nativo (pino inválido, modo errado, valor fora da faixa) chegam como `RuntimeError`.
 
-Mais detalhes sobre a compilação e exemplos no [README do plugin pin](https://github.com/Rover-Project/Rover/tree/main/roverlib/src/roverlib/plugins/pin).
+A explicação de como ele foi implementado e compilado está no [README do plugin pin](https://github.com/Rover-Project/Rover/tree/main/roverlib/src/roverlib/plugins/pin).
 
 ## Disponibilidade
 
@@ -45,6 +45,49 @@ Na Raspberry Pi, `PinMode` vem do módulo nativo; sem ele, é usada uma versão 
 ## Pin
 
 ::: roverlib.plugins.pin.pin.Pin
+
+## Exemplos
+
+```python
+from roverlib.plugins.pin import Pin, PinMode
+
+with Pin(4, PinMode.DIGITAL_IN) as botao:       # entrada digital
+    print(botao.read())                         # 0 ou 1
+
+with Pin(18, PinMode.PWM) as servo:             # servo ligado direto à GPIO
+    servo.pwm(0.075)                            # 1,5 ms a 50 Hz: posição central
+```
+
+### Pinos com PWM por hardware
+
+Os pinos 12, 13, 18 e 19 precisam de um overlay no `/boot/firmware/config.txt` (ex.: `dtoverlay=pwm-2chan`). Na Pi 4 e anteriores, 12 e 18 dividem o mesmo canal, assim como 13 e 19, e não podem ter sinais diferentes ao mesmo tempo. Na Pi 5, os quatro são independentes. Para usar outros pinos, veja [PWM dos motores](../pwm-motores.md).
+
+### Permissão negada
+
+O usuário precisa estar no grupo `gpio`. O `rover_setup.sh` faz isso; à mão, rode o comando abaixo e entre de novo na sessão:
+
+```bash
+sudo usermod -aG gpio $USER
+```
+
+## Pino simulado
+
+O `VirtualPin` tem os mesmos métodos do `Pin` e funciona em qualquer computador. Ele imprime as mudanças e gera os mesmos erros de uso. Em uma entrada, `set_input()` faz o papel do botão:
+
+```python
+from roverlib.plugins.pin import HARDWARE_AVAILABLE, Pin, PinMode, VirtualPin
+
+Pino = Pin if HARDWARE_AVAILABLE else VirtualPin    # o mesmo programa no PC e no Rover
+
+with Pino(22, PinMode.DIGITAL_OUT) as led:
+    led.on()
+```
+
+::: roverlib.plugins.pin.virtual.VirtualPin
+
+## Interface
+
+::: roverlib.plugins.pin.interface.PinInterface
 
 ## Funções
 

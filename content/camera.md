@@ -94,6 +94,17 @@ Em uma câmera de foco fixo, `has_autofocus()` devolve `False` e os métodos de 
 
 Só o formato de cor funciona também na webcam. A exposição fixa evita que as cores mudem entre um frame e outro, o que ajuda na segmentação por cor.
 
+## Foto e vídeo
+
+Só na câmera da Raspberry Pi:
+
+```python
+cam.get_picture("foto.jpg")                       # abre uma janela; aperte "s" para salvar
+cam.get_video("video.h264", t=10, preview=False)  # grava 10 s, sem janela
+```
+
+`get_picture()` e `preview=True` precisam de tela (monitor ou VNC). Para salvar um frame por SSH, use `cv2.imwrite("foto.jpg", cam.get_frame())`. Para converter o vídeo em `.mp4`: `ffmpeg -i video.h264 -c copy video.mp4`.
+
 ## Sem o `config.yaml`
 
 `open_camera()` faz a mesma escolha automática e devolve a câmera já iniciada:

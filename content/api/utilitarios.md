@@ -20,6 +20,7 @@ Todas as exceções da RoverLib herdam de `RoverLibError` e também da exceção
 | `LidarNotAvailable` | `HardwareNotAvailable`, `ModuleNotFoundError` | `pyserial` ausente |
 | `PCANotAvailable` | `HardwareNotAvailable` | PCA9685 inacessível pelo I²C |
 | `CameraNotStart` | `RoverLibError`, `RuntimeError` | Captura antes de `start()` |
+| `BaseNotMeasured` | `RoverLibError`, `RuntimeError` | `set_velocity()` sem `max_speed` e `track_width` no config |
 | `AutofocusModeInvalid` | `RoverLibError`, `RuntimeError` | Comando de foco incompatível com o modo atual |
 | `LidarNotStart`, `LidarDoNotRespond` | `RoverLibError`, `RuntimeError` | Lidar não iniciado ou sem resposta na porta serial |
 | `UninitializedMotorError` | `RoverLibError`, `RuntimeError` | Motor usado antes de `initialize()` |

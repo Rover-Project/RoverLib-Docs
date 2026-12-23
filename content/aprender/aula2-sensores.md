@@ -23,7 +23,7 @@ O TF-Luna mede distância pelo **tempo de voo** de um pulso de luz infravermelha
 | força do sinal | intensidade da luz refletida; abaixo de 100 ou saturada (65535), a leitura não é confiável |
 | temperatura (°C) | temperatura do chip; o plugin desliga o sensor se ela passar do limite |
 
-`rover.lidar.get_distance()` devolve `None` quando a força do sinal indica uma leitura inválida, e `is_obstacle(limite)` só responde `True` para leituras válidas. Mesmo as leituras válidas têm **ruído** (variações de alguns centímetros) e, ocasionalmente, **outliers**: reflexos em superfícies brilhantes ou escuras que produzem valores absurdos.
+`rover.lidar.get_distance()` devolve `None` quando a força do sinal indica uma leitura inválida ou quando o sensor para de responder. `is_obstacle(limite)` responde `True` para uma leitura válida dentro do limite e também quando o sensor não está respondendo: sem leitura, o seguro é parar. Mesmo as leituras válidas têm **ruído** (variações de alguns centímetros) e, ocasionalmente, **outliers**: reflexos em superfícies brilhantes ou escuras que produzem valores absurdos.
 
 ### Filtros
 
@@ -46,14 +46,17 @@ Com um único limite ("obstáculo se $d < 30$ cm"), uma leitura que oscila entre
 Um comportamento reativo pode ser descrito por um conjunto de **estados**, uma **ação** associada a cada estado e **transições** disparadas pelas leituras:
 
 ```
-               d < 30 cm
-   AVANCAR  ─────────────▶  GIRAR
-      ▲                       │
-      └───────────────────────┘
-               d > 45 cm
+               d > 45 cm      PARADO      d < 30 cm
+      ┌─────────────── (estado inicial) ────────────────┐
+      ▼                                                 ▼
+   AVANCAR  ─────────────── d < 30 cm ──────────────▶ GIRAR
+      ▲                                                 │
+      └─────────────────── d > 45 cm ───────────────────┘
 
    leitura inválida (de qualquer estado) ─▶ PARADO
 ```
+
+O robô começa em PARADO e sai dele com a primeira leitura válida: para AVANCAR se o caminho estiver livre ($d > 45$ cm) ou para GIRAR se houver obstáculo ($d < 30$ cm). Entre 30 e 45 cm, ele continua parado até a leitura sair dessa faixa.
 
 Separar a decisão (`decidir(estado, leitura)`) da ação (`agir(estado)`) deixa o comportamento fácil de testar e de estender.
 
@@ -109,13 +112,15 @@ def decidir(estado, distancia):
     return estado
 ```
 
-No PC, a classe `MundoSimulado` faz o papel do ambiente: a distância diminui enquanto o Rover avança e, ao girar, aparece um novo caminho. O terminal mostra cada transição:
+No PC, a classe `MundoSimulado` faz o papel do ambiente: a distância diminui enquanto o Rover avança e, ao girar, aparece um novo caminho. O terminal mostra cada transição (início da saída):
 
 ```
 t=  0.0 s  d=120 cm  PARADO -> AVANCAR
 t=  3.7 s  d=28 cm  AVANCAR -> GIRAR
-t=  4.8 s  d=118 cm  GIRAR -> AVANCAR
+t=  4.7 s  d=118 cm  GIRAR -> AVANCAR
 ```
+
+Os tempos são aproximados: o laço usa o relógio real, e eles variam um pouco de uma execução e de uma máquina para outra.
 
 ## Exercícios
 

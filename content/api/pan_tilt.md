@@ -23,12 +23,42 @@ O exemplo `examples/cameraTracking` usa o pan-tilt para a câmera acompanhar um 
 
 ::: roverlib.modules.pan_tilt.pan_tilt.PanTilt
 
+## Ligação
+
+| PCA9685 | Raspberry Pi 5 |
+|---|---|
+| VCC | 3,3 V (lógica) |
+| GND | GND |
+| SDA | GPIO 2 (pino 3) |
+| SCL | GPIO 3 (pino 5) |
+| V+ | fonte externa de 5 a 6 V para os servos; não os alimente pela Raspberry Pi |
+
+O servo PAN vai no canal 0 e o TILT, no canal 1. Para ativar e conferir o I²C, veja [Instalação](../instalacao.md).
+
 ## Drivers de servo
 
-Usados internamente pelo `PanTilt`.
+Usados internamente pelo `PanTilt`. Use-os diretamente para controlar outros servos ligados à placa:
 
-::: roverlib.plugins.PCAServos.pca9685.servos.PCAServos
+```python
+from roverlib.plugins.PCAServos import PCAServos, Servo, ContinuousServo
 
-::: roverlib.plugins.PCAServos.pca9685.servos.Servo
+with PCAServos() as pca:
+    garra = Servo(pca, channel=2)              # servo de posição
+    garra.angle = 60                           # 0 a 180 graus
 
-::: roverlib.plugins.PCAServos.pca9685.servos.ContinuousServo
+    esteira = ContinuousServo(pca, channel=3)  # servo de rotação contínua
+    esteira.throttle = 0.3                     # -1.0 a 1.0
+    esteira.stop()
+```
+
+No PC, use `VirtualServo(channel=2)` e `VirtualContinuousServo(channel=3)`, que não precisam da placa.
+
+::: roverlib.plugins.PCAServos.interface.ServoInterface
+
+::: roverlib.plugins.PCAServos.interface.ContinuousServoInterface
+
+::: roverlib.plugins.PCAServos.servos.PCAServos
+
+::: roverlib.plugins.PCAServos.servos.Servo
+
+::: roverlib.plugins.PCAServos.servos.ContinuousServo

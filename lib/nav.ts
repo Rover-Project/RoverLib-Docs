@@ -22,6 +22,7 @@ export const nav: NavSection[] = [
       { title: "Arquitetura", file: "arquitetura.md" },
       { title: "PWM dos motores", file: "pwm-motores.md" },
       { title: "Câmera e foco", file: "camera.md" },
+      { title: "Giroscópio", file: "giroscopio.md" },
       { title: "Exemplos", file: "exemplos.md" },
     ],
   },

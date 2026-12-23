@@ -134,6 +134,113 @@
    }
   ]
  },
+ "roverlib.plugins.camera.interface.CameraInterface": {
+  "name": "CameraInterface",
+  "path": "roverlib.plugins.camera.interface.CameraInterface",
+  "kind": "class",
+  "labels": [],
+  "lineno": 4,
+  "filepath": "roverlib/plugins/camera/interface.py",
+  "bases": [
+   "ABC"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Fonte de imagens: a câmera do Rover, uma webcam, um vídeo gravado...\n\nUm programa que usa só estes métodos funciona com qualquer implementação."
+   }
+  ],
+  "members": [
+   {
+    "name": "start",
+    "path": "roverlib.plugins.camera.interface.CameraInterface.start",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 11,
+    "filepath": "roverlib/plugins/camera/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Inicia a captura. Chamar de novo não faz nada."
+     }
+    ]
+   },
+   {
+    "name": "stop",
+    "path": "roverlib.plugins.camera.interface.CameraInterface.stop",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 15,
+    "filepath": "roverlib/plugins/camera/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Interrompe a captura, que pode ser retomada com `start()`."
+     }
+    ]
+   },
+   {
+    "name": "get_frame",
+    "path": "roverlib.plugins.camera.interface.CameraInterface.get_frame",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 19,
+    "filepath": "roverlib/plugins/camera/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Captura um frame."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "numpy.ndarray | None: a imagem, em BGR se outro formato não foi escolhido. None se não"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "houver frame disponível."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cleanup",
+    "path": "roverlib.plugins.camera.interface.CameraInterface.cleanup",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 29,
+    "filepath": "roverlib/plugins/camera/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Encerra a captura e libera a câmera para outros programas."
+     }
+    ]
+   }
+  ]
+ },
  "roverlib.plugins.camera.camera.Camera": {
   "name": "Camera",
   "path": "roverlib.plugins.camera.camera.Camera",
@@ -866,13 +973,13 @@
    }
   ]
  },
- "roverlib.plugins.camera.autoFocus.AfCamera": {
+ "roverlib.plugins.camera.auto_focus.AfCamera": {
   "name": "AfCamera",
-  "path": "roverlib.plugins.camera.autoFocus.AfCamera",
+  "path": "roverlib.plugins.camera.auto_focus.AfCamera",
   "kind": "class",
   "labels": [],
   "lineno": 35,
-  "filepath": "roverlib/plugins/camera/autoFocus.py",
+  "filepath": "roverlib/plugins/camera/auto_focus.py",
   "bases": [
    "Camera"
   ],
@@ -1010,11 +1117,11 @@
   "members": [
    {
     "name": "start",
-    "path": "roverlib.plugins.camera.autoFocus.AfCamera.start",
+    "path": "roverlib.plugins.camera.auto_focus.AfCamera.start",
     "kind": "function",
     "labels": [],
     "lineno": 98,
-    "filepath": "roverlib/plugins/camera/autoFocus.py",
+    "filepath": "roverlib/plugins/camera/auto_focus.py",
     "parameters": [],
     "returns": null,
     "docstring": [
@@ -1026,11 +1133,11 @@
    },
    {
     "name": "has_autofocus",
-    "path": "roverlib.plugins.camera.autoFocus.AfCamera.has_autofocus",
+    "path": "roverlib.plugins.camera.auto_focus.AfCamera.has_autofocus",
     "kind": "function",
     "labels": [],
     "lineno": 103,
-    "filepath": "roverlib/plugins/camera/autoFocus.py",
+    "filepath": "roverlib/plugins/camera/auto_focus.py",
     "parameters": [],
     "returns": "bool",
     "docstring": [
@@ -1052,11 +1159,11 @@
    },
    {
     "name": "autofocus_cycle",
-    "path": "roverlib.plugins.camera.autoFocus.AfCamera.autofocus_cycle",
+    "path": "roverlib.plugins.camera.auto_focus.AfCamera.autofocus_cycle",
     "kind": "function",
     "labels": [],
     "lineno": 143,
-    "filepath": "roverlib/plugins/camera/autoFocus.py",
+    "filepath": "roverlib/plugins/camera/auto_focus.py",
     "parameters": [],
     "returns": null,
     "docstring": [
@@ -1078,11 +1185,11 @@
    },
    {
     "name": "stop_autofocus_cycle",
-    "path": "roverlib.plugins.camera.autoFocus.AfCamera.stop_autofocus_cycle",
+    "path": "roverlib.plugins.camera.auto_focus.AfCamera.stop_autofocus_cycle",
     "kind": "function",
     "labels": [],
     "lineno": 163,
-    "filepath": "roverlib/plugins/camera/autoFocus.py",
+    "filepath": "roverlib/plugins/camera/auto_focus.py",
     "parameters": [],
     "returns": null,
     "docstring": [
@@ -1109,11 +1216,11 @@
    },
    {
     "name": "set_focus_position",
-    "path": "roverlib.plugins.camera.autoFocus.AfCamera.set_focus_position",
+    "path": "roverlib.plugins.camera.auto_focus.AfCamera.set_focus_position",
     "kind": "function",
     "labels": [],
     "lineno": 183,
-    "filepath": "roverlib/plugins/camera/autoFocus.py",
+    "filepath": "roverlib/plugins/camera/auto_focus.py",
     "parameters": [
      {
       "name": "position",
@@ -1158,11 +1265,11 @@
    },
    {
     "name": "set_afMode",
-    "path": "roverlib.plugins.camera.autoFocus.AfCamera.set_afMode",
+    "path": "roverlib.plugins.camera.auto_focus.AfCamera.set_afMode",
     "kind": "function",
     "labels": [],
     "lineno": 213,
-    "filepath": "roverlib/plugins/camera/autoFocus.py",
+    "filepath": "roverlib/plugins/camera/auto_focus.py",
     "parameters": [
      {
       "name": "mode",
@@ -1202,11 +1309,11 @@
    },
    {
     "name": "set_afSpeed",
-    "path": "roverlib.plugins.camera.autoFocus.AfCamera.set_afSpeed",
+    "path": "roverlib.plugins.camera.auto_focus.AfCamera.set_afSpeed",
     "kind": "function",
     "labels": [],
     "lineno": 233,
-    "filepath": "roverlib/plugins/camera/autoFocus.py",
+    "filepath": "roverlib/plugins/camera/auto_focus.py",
     "parameters": [
      {
       "name": "speed",
@@ -1246,11 +1353,11 @@
    },
    {
     "name": "lock_focus",
-    "path": "roverlib.plugins.camera.autoFocus.AfCamera.lock_focus",
+    "path": "roverlib.plugins.camera.auto_focus.AfCamera.lock_focus",
     "kind": "function",
     "labels": [],
     "lineno": 253,
-    "filepath": "roverlib/plugins/camera/autoFocus.py",
+    "filepath": "roverlib/plugins/camera/auto_focus.py",
     "parameters": [],
     "returns": null,
     "docstring": [
@@ -1272,11 +1379,11 @@
    },
    {
     "name": "unlock_focus",
-    "path": "roverlib.plugins.camera.autoFocus.AfCamera.unlock_focus",
+    "path": "roverlib.plugins.camera.auto_focus.AfCamera.unlock_focus",
     "kind": "function",
     "labels": [],
     "lineno": 264,
-    "filepath": "roverlib/plugins/camera/autoFocus.py",
+    "filepath": "roverlib/plugins/camera/auto_focus.py",
     "parameters": [],
     "returns": null,
     "docstring": [
@@ -1298,11 +1405,11 @@
    },
    {
     "name": "focus_time",
-    "path": "roverlib.plugins.camera.autoFocus.AfCamera.focus_time",
+    "path": "roverlib.plugins.camera.auto_focus.AfCamera.focus_time",
     "kind": "function",
     "labels": [],
     "lineno": 274,
-    "filepath": "roverlib/plugins/camera/autoFocus.py",
+    "filepath": "roverlib/plugins/camera/auto_focus.py",
     "parameters": [
      {
       "name": "duration",
@@ -1342,13 +1449,13 @@
    }
   ]
  },
- "roverlib.plugins.camera.autoFocus.AfModeEnum": {
+ "roverlib.plugins.camera.auto_focus.AfModeEnum": {
   "name": "AfModeEnum",
-  "path": "roverlib.plugins.camera.autoFocus.AfModeEnum",
+  "path": "roverlib.plugins.camera.auto_focus.AfModeEnum",
   "kind": "class",
   "labels": [],
   "lineno": 23,
-  "filepath": "roverlib/plugins/camera/autoFocus.py",
+  "filepath": "roverlib/plugins/camera/auto_focus.py",
   "bases": [
    "IntEnum"
   ],
@@ -1361,13 +1468,13 @@
   ],
   "members": []
  },
- "roverlib.plugins.camera.autoFocus.AfSpeedEnum": {
+ "roverlib.plugins.camera.auto_focus.AfSpeedEnum": {
   "name": "AfSpeedEnum",
-  "path": "roverlib.plugins.camera.autoFocus.AfSpeedEnum",
+  "path": "roverlib.plugins.camera.auto_focus.AfSpeedEnum",
   "kind": "class",
   "labels": [],
   "lineno": 30,
-  "filepath": "roverlib/plugins/camera/autoFocus.py",
+  "filepath": "roverlib/plugins/camera/auto_focus.py",
   "bases": [
    "IntEnum"
   ],
@@ -1660,7 +1767,7 @@
   "path": "roverlib.modules.movement.robot.Robot",
   "kind": "class",
   "labels": [],
-  "lineno": 15,
+  "lineno": 14,
   "filepath": "roverlib/modules/movement/robot.py",
   "bases": [],
   "parameters": [
@@ -1668,13 +1775,13 @@
     "name": "right",
     "kind": "positional or keyword",
     "annotation": "tuple[int, int]",
-    "default": null
+    "default": "None"
    },
    {
     "name": "left",
     "kind": "positional or keyword",
     "annotation": "tuple[int, int]",
-    "default": null
+    "default": "None"
    },
    {
     "name": "calibration",
@@ -1693,12 +1800,42 @@
     "kind": "positional or keyword",
     "annotation": "bool",
     "default": "None"
+   },
+   {
+    "name": "command_timeout",
+    "kind": "positional or keyword",
+    "annotation": "float",
+    "default": "None"
+   },
+   {
+    "name": "min_power",
+    "kind": "positional or keyword",
+    "annotation": "float",
+    "default": "None"
+   },
+   {
+    "name": "max_speed",
+    "kind": "positional or keyword",
+    "annotation": "float",
+    "default": "None"
+   },
+   {
+    "name": "track_width",
+    "kind": "positional or keyword",
+    "annotation": "float",
+    "default": "None"
+   },
+   {
+    "name": "base",
+    "kind": "positional or keyword",
+    "annotation": "BaseInterface",
+    "default": "None"
    }
   ],
   "docstring": [
    {
     "kind": "text",
-    "value": "Comandos básicos de movimento do Rover.\nFornece métodos intuitivos para controlar o movimento.\n\nFora da Raspberry Pi (ou com simulate=True / ROVER_SIMULATE=1) os motores\nsão simulados: os comandos são exibidos no terminal e nada é enviado à GPIO."
+    "value": "Comandos básicos de movimento do Rover.\nFornece métodos intuitivos para controlar o movimento.\n\nFora da Raspberry Pi (ou com simulate=True / ROVER_SIMULATE=1) os motores\nsão simulados: os comandos são exibidos no terminal e nada é enviado à GPIO.\n\nOs motores são comandados por uma base móvel (`robot.base`). Por padrão, é a `L298NBase`,\ncriada com os pinos informados; outra base pode ser passada em `base`."
    },
    {
     "kind": "text",
@@ -1711,13 +1848,13 @@
       "name": "left",
       "annotation": "tuple[int, int]",
       "description": "Pinos da GPIO conectados a ponte-H para o motor da esquerda.",
-      "default": null
+      "default": "None"
      },
      {
       "name": "right",
       "annotation": "tuple[int, int]",
       "description": "Pinos da GPIO conectados a ponte-H para o motor da direita.",
-      "default": null
+      "default": "None"
      },
      {
       "name": "calibration",
@@ -1736,17 +1873,135 @@
       "annotation": "bool",
       "description": "\nNone (padrão) -> usa os motores reais se a GPIO estiver disponível; senão, simula.\nTrue -> sempre simula.\nFalse -> exige os motores reais (erro se a GPIO não estiver disponível).",
       "default": "None"
+     },
+     {
+      "name": "command_timeout",
+      "annotation": "float",
+      "description": "segurança contra programas travados. Se passar esse tempo,\nem segundos, sem um novo comando, o Rover para sozinho. Nos programas com laço de controle,\nque repetem o comando a cada ciclo, use algo como 0.5. Movimentos com `duration`\nnão são interrompidos. Padrão None: o movimento continua até o próximo comando.",
+      "default": "None"
+     },
+     {
+      "name": "min_power",
+      "annotation": "float",
+      "description": "menor PWM, em %, que faz as rodas girarem (zona morta).\nPor padrão, sem compensação.",
+      "default": "None"
+     },
+     {
+      "name": "max_speed",
+      "annotation": "float",
+      "description": "velocidade de uma roda, em m/s, com potência 100.\nNecessária para `set_velocity`.",
+      "default": "None"
+     },
+     {
+      "name": "track_width",
+      "annotation": "float",
+      "description": "distância entre as rodas esquerda e direita, em metros.\nNecessária para `set_velocity`.",
+      "default": "None"
+     },
+     {
+      "name": "base",
+      "annotation": "BaseInterface",
+      "description": "base móvel já criada, no lugar da L298N. Os pinos e as outras\nopções dos motores pertencem à L298N e não podem ser usados junto. O `Robot` passa a\nser o dono da base: `cleanup()` também a libera.",
+      "default": "None"
+     }
+    ]
+   },
+   {
+    "kind": "raises",
+    "value": [
+     {
+      "name": "",
+      "annotation": "ValueError",
+      "description": "`command_timeout` inválido, pinos ausentes ou opções da L298N junto com `base`."
+     },
+     {
+      "name": "",
+      "annotation": "MotorCreationError",
+      "description": "`simulate=False`, mas a GPIO (plugin `pin`) não está disponível."
      }
     ]
    }
   ],
   "members": [
    {
+    "name": "simulated",
+    "path": "roverlib.modules.movement.robot.Robot.simulated",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 100,
+    "filepath": "roverlib/modules/movement/robot.py",
+    "annotation": "bool",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "True se os motores são simulados."
+     }
+    ]
+   },
+   {
+    "name": "left_motor",
+    "path": "roverlib.modules.movement.robot.Robot.left_motor",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 105,
+    "filepath": "roverlib/modules/movement/robot.py",
+    "annotation": null,
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Motor esquerdo (só em bases com motores ligados à Raspberry Pi, como a `L298NBase`)."
+     }
+    ]
+   },
+   {
+    "name": "right_motor",
+    "path": "roverlib.modules.movement.robot.Robot.right_motor",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 110,
+    "filepath": "roverlib/modules/movement/robot.py",
+    "annotation": null,
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Motor direito (só em bases com motores ligados à Raspberry Pi, como a `L298NBase`)."
+     }
+    ]
+   },
+   {
+    "name": "calibration",
+    "path": "roverlib.modules.movement.robot.Robot.calibration",
+    "kind": "attribute",
+    "labels": [
+     "property",
+     "writable"
+    ],
+    "lineno": 115,
+    "filepath": "roverlib/modules/movement/robot.py",
+    "annotation": "Calibration",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Calibração dos motores (só em bases que a usam, como a `L298NBase`)."
+     }
+    ]
+   },
+   {
     "name": "forward",
     "path": "roverlib.modules.movement.robot.Robot.forward",
     "kind": "function",
     "labels": [],
-    "lineno": 72,
+    "lineno": 176,
     "filepath": "roverlib/modules/movement/robot.py",
     "parameters": [
      {
@@ -1792,7 +2047,7 @@
     "path": "roverlib.modules.movement.robot.Robot.backward",
     "kind": "function",
     "labels": [],
-    "lineno": 93,
+    "lineno": 187,
     "filepath": "roverlib/modules/movement/robot.py",
     "parameters": [
      {
@@ -1838,7 +2093,7 @@
     "path": "roverlib.modules.movement.robot.Robot.turn_left",
     "kind": "function",
     "labels": [],
-    "lineno": 114,
+    "lineno": 198,
     "filepath": "roverlib/modules/movement/robot.py",
     "parameters": [
      {
@@ -1858,7 +2113,7 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Gira o Rover para a esquerda no próprio eixo."
+      "value": "Gira o Rover para a esquerda no próprio eixo.\n\nA calibração (`Calibration`) é aplicada, como em `forward`, `backward` e `move`."
      },
      {
       "kind": "parameters",
@@ -1884,7 +2139,7 @@
     "path": "roverlib.modules.movement.robot.Robot.turn_right",
     "kind": "function",
     "labels": [],
-    "lineno": 131,
+    "lineno": 211,
     "filepath": "roverlib/modules/movement/robot.py",
     "parameters": [
      {
@@ -1904,7 +2159,7 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Gira o Rover para a direita no próprio eixo."
+      "value": "Gira o Rover para a direita no próprio eixo.\n\nA calibração (`Calibration`) é aplicada, como em `forward`, `backward` e `move`."
      },
      {
       "kind": "parameters",
@@ -1930,7 +2185,7 @@
     "path": "roverlib.modules.movement.robot.Robot.move",
     "kind": "function",
     "labels": [],
-    "lineno": 148,
+    "lineno": 224,
     "filepath": "roverlib/modules/movement/robot.py",
     "parameters": [
      {
@@ -1984,11 +2239,79 @@
     ]
    },
    {
+    "name": "set_velocity",
+    "path": "roverlib.modules.movement.robot.Robot.set_velocity",
+    "kind": "function",
+    "labels": [],
+    "lineno": 238,
+    "filepath": "roverlib/modules/movement/robot.py",
+    "parameters": [
+     {
+      "name": "linear",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     },
+     {
+      "name": "angular",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": "0"
+     },
+     {
+      "name": "duration",
+      "kind": "positional or keyword",
+      "annotation": null,
+      "default": "None"
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Move o Rover com uma velocidade em unidades físicas.\n\nNa `L298NBase`, é uma estimativa a partir de `max_speed` e `track_width`: o Rover atual não\ntem encoders para medir a velocidade real."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "linear",
+        "annotation": "float",
+        "description": "velocidade para a frente, em m/s. Negativa anda para trás.",
+        "default": null
+       },
+       {
+        "name": "angular",
+        "annotation": "float",
+        "description": "velocidade de giro, em rad/s. Positiva gira para a **esquerda**\n(ao contrário de `turn_degrees`, em que positivo é a direita). Padrão 0.",
+        "default": "0"
+       },
+       {
+        "name": "duration",
+        "annotation": "float",
+        "description": "duração do movimento, em segundos; ao final, o Rover para.\nSe None (padrão), o movimento continua até o próximo comando.",
+        "default": "None"
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "BaseNotMeasured",
+        "description": "faltam `max_speed` ou `track_width`."
+       }
+      ]
+     }
+    ]
+   },
+   {
     "name": "turn_degrees",
     "path": "roverlib.modules.movement.robot.Robot.turn_degrees",
     "kind": "function",
     "labels": [],
-    "lineno": 196,
+    "lineno": 257,
     "filepath": "roverlib/modules/movement/robot.py",
     "parameters": [
      {
@@ -2014,7 +2337,7 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Gira o robô no próprio eixo por uma quantidade de graus, estimada por tempo.\nPositivo para a direita, negativo para a esquerda."
+      "value": "Gira o robô no próprio eixo por uma quantidade de graus, estimada por tempo.\nPositivo para a direita, negativo para a esquerda. Com `degrees=0`, nada acontece.\n\nUsa `turn_right`/`turn_left`, que aplicam a calibração (`Calibration`).\nO comando bloqueia o programa durante o giro e para os motores ao final."
      },
      {
       "kind": "parameters",
@@ -2046,14 +2369,14 @@
     "path": "roverlib.modules.movement.robot.Robot.stop",
     "kind": "function",
     "labels": [],
-    "lineno": 214,
+    "lineno": 278,
     "filepath": "roverlib/modules/movement/robot.py",
     "parameters": [],
     "returns": null,
     "docstring": [
      {
       "kind": "text",
-      "value": "Para o Rover imediatamente."
+      "value": "Para o Rover imediatamente. Se um motor falhar, o outro é parado mesmo assim."
      }
     ]
    },
@@ -2062,14 +2385,14 @@
     "path": "roverlib.modules.movement.robot.Robot.cleanup",
     "kind": "function",
     "labels": [],
-    "lineno": 219,
+    "lineno": 284,
     "filepath": "roverlib/modules/movement/robot.py",
     "parameters": [],
     "returns": null,
     "docstring": [
      {
       "kind": "text",
-      "value": "Libera recursos do driver."
+      "value": "Libera recursos do driver. Se um motor falhar, o outro é liberado mesmo assim."
      }
     ]
    }
@@ -2265,30 +2588,34 @@
     "value": "Controlador P, PD ou PID discreto.\n\nA cada chamada, o controlador recebe o erro atual (referência menos medida) e\ndevolve a correção:\n\n    u = kp * e  +  ki * integral(e dt)  +  kd * de/dt\n\nO intervalo entre chamadas (dt) é medido com o relógio do sistema, ou pode ser\ninformado (útil em simulações, que não rodam em tempo real).\n\nExemplo:\n\n```python\nfrom roverlib import PID\n\npid = PID(kp=0.4, ki=0.1, kd=0.05)\ncorrecao = pid.controller_PID(erro)\nrobot.move(speed_right=base + correcao, speed_left=base - correcao)\n```"
    },
    {
+    "kind": "text",
+    "value": "Atenção: os três ganhos valem 1 por padrão. `PID(kp=40)` cria um controlador com\n`ki=1` e `kd=1`, e não um controlador só proporcional. Informe `ki=0` e/ou `kd=0`\npara desligar essas parcelas (ou use `controller_P`/`controller_PD`)."
+   },
+   {
     "kind": "parameters",
     "value": [
      {
       "name": "kp",
       "annotation": "float",
-      "description": "ganho proporcional.",
+      "description": "ganho proporcional. Padrão 1.",
       "default": "1"
      },
      {
       "name": "ki",
       "annotation": "float",
-      "description": "ganho integral.",
+      "description": "ganho integral. Padrão 1.",
       "default": "1"
      },
      {
       "name": "kd",
       "annotation": "float",
-      "description": "ganho derivativo.",
+      "description": "ganho derivativo. Padrão 1.",
       "default": "1"
      },
      {
       "name": "max_I",
       "annotation": "float",
-      "description": "limite do valor absoluto da integral do erro (anti-windup):\na integral fica entre -max_I e max_I.",
+      "description": "limite do valor absoluto da integral do erro (anti-windup):\na integral fica entre -max_I e max_I. Padrão 100.",
       "default": "100"
      }
     ]
@@ -2300,7 +2627,7 @@
     "path": "roverlib.modules.movement.PID.PID.controller_P",
     "kind": "function",
     "labels": [],
-    "lineno": 58,
+    "lineno": 62,
     "filepath": "roverlib/modules/movement/PID.py",
     "parameters": [
      {
@@ -2344,7 +2671,7 @@
     "path": "roverlib.modules.movement.PID.PID.controller_PD",
     "kind": "function",
     "labels": [],
-    "lineno": 70,
+    "lineno": 74,
     "filepath": "roverlib/modules/movement/PID.py",
     "parameters": [
      {
@@ -2400,7 +2727,7 @@
     "path": "roverlib.modules.movement.PID.PID.controller_PID",
     "kind": "function",
     "labels": [],
-    "lineno": 91,
+    "lineno": 95,
     "filepath": "roverlib/modules/movement/PID.py",
     "parameters": [
      {
@@ -2456,7 +2783,7 @@
     "path": "roverlib.modules.movement.PID.PID.set_kp",
     "kind": "function",
     "labels": [],
-    "lineno": 118,
+    "lineno": 122,
     "filepath": "roverlib/modules/movement/PID.py",
     "parameters": [
      {
@@ -2471,6 +2798,17 @@
      {
       "kind": "text",
       "value": "Troca o ganho proporcional."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "kp",
+        "annotation": "float",
+        "description": "novo ganho proporcional.",
+        "default": null
+       }
+      ]
      }
     ]
    },
@@ -2479,7 +2817,7 @@
     "path": "roverlib.modules.movement.PID.PID.set_ki",
     "kind": "function",
     "labels": [],
-    "lineno": 122,
+    "lineno": 131,
     "filepath": "roverlib/modules/movement/PID.py",
     "parameters": [
      {
@@ -2493,7 +2831,18 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Troca o ganho integral."
+      "value": "Troca o ganho integral. A integral já acumulada é mantida (use `reset()` para zerá-la)."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "ki",
+        "annotation": "float",
+        "description": "novo ganho integral.",
+        "default": null
+       }
+      ]
      }
     ]
    },
@@ -2502,7 +2851,7 @@
     "path": "roverlib.modules.movement.PID.PID.set_kd",
     "kind": "function",
     "labels": [],
-    "lineno": 126,
+    "lineno": 140,
     "filepath": "roverlib/modules/movement/PID.py",
     "parameters": [
      {
@@ -2517,6 +2866,17 @@
      {
       "kind": "text",
       "value": "Troca o ganho derivativo."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "kd",
+        "annotation": "float",
+        "description": "novo ganho derivativo.",
+        "default": null
+       }
+      ]
      }
     ]
    },
@@ -2525,7 +2885,7 @@
     "path": "roverlib.modules.movement.PID.PID.reset",
     "kind": "function",
     "labels": [],
-    "lineno": 130,
+    "lineno": 149,
     "filepath": "roverlib/modules/movement/PID.py",
     "parameters": [],
     "returns": null,
@@ -2538,13 +2898,647 @@
    }
   ]
  },
- "roverlib.plugins.motor.motorDriver.MotorDriver": {
+ "roverlib.plugins.base.interface.BaseInterface": {
+  "name": "BaseInterface",
+  "path": "roverlib.plugins.base.interface.BaseInterface",
+  "kind": "class",
+  "labels": [],
+  "lineno": 4,
+  "filepath": "roverlib/plugins/base/interface.py",
+  "bases": [
+   "ABC"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Base móvel com um lado esquerdo e um lado direito.\n\nÉ o que o `Robot` usa para mover o Rover, sem saber como os motores estão ligados. Para usar\noutra eletrônica (por exemplo, um microcontrolador que comanda as rodas), crie uma classe com\nestes métodos e passe-a ao `Robot`:\n\n```python\nrobot = Robot(base=MinhaBase())\n```\n\nA base recebe um comando por vez: é o `Robot` que cuida da duração, do tempo limite dos\ncomandos (`command_timeout`) e de chamar `stop()` se um comando falhar."
+   }
+  ],
+  "members": [
+   {
+    "name": "simulated",
+    "path": "roverlib.plugins.base.interface.BaseInterface.simulated",
+    "kind": "attribute",
+    "labels": [
+     "class-attribute",
+     "instance-attribute"
+    ],
+    "lineno": 20,
+    "filepath": "roverlib/plugins/base/interface.py",
+    "annotation": null,
+    "value": "False",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "True se os motores são simulados."
+     }
+    ]
+   },
+   {
+    "name": "set_power",
+    "path": "roverlib.plugins.base.interface.BaseInterface.set_power",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 23,
+    "filepath": "roverlib/plugins/base/interface.py",
+    "parameters": [
+     {
+      "name": "left",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     },
+     {
+      "name": "right",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Define a potência de cada lado. Vale até o próximo comando."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "left",
+        "annotation": "float",
+        "description": "lado esquerdo, de -100 a 100. Negativo gira para trás e 0 para.",
+        "default": null
+       },
+       {
+        "name": "right",
+        "annotation": "float",
+        "description": "lado direito, de -100 a 100.",
+        "default": null
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "ValueError",
+        "description": "valor que não é um número finito (NaN ou infinito)."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "set_velocity",
+    "path": "roverlib.plugins.base.interface.BaseInterface.set_velocity",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 36,
+    "filepath": "roverlib/plugins/base/interface.py",
+    "parameters": [
+     {
+      "name": "linear",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     },
+     {
+      "name": "angular",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Define a velocidade da base. Vale até o próximo comando."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "linear",
+        "annotation": "float",
+        "description": "velocidade para a frente, em m/s. Negativa anda para trás.",
+        "default": null
+       },
+       {
+        "name": "angular",
+        "annotation": "float",
+        "description": "velocidade de giro, em rad/s. Positiva gira para a **esquerda**\n(anti-horário, vista de cima), a convenção usada em robótica e no ROS.",
+        "default": null
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "ValueError",
+        "description": "valor que não é um número finito (NaN ou infinito)."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "stop",
+    "path": "roverlib.plugins.base.interface.BaseInterface.stop",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 50,
+    "filepath": "roverlib/plugins/base/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Para os dois lados. Uma falha em um lado não pode impedir a parada do outro."
+     }
+    ]
+   },
+   {
+    "name": "cleanup",
+    "path": "roverlib.plugins.base.interface.BaseInterface.cleanup",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 54,
+    "filepath": "roverlib/plugins/base/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Para e libera o hardware. Pode ser chamado mais de uma vez."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.base.l298n.L298NBase": {
+  "name": "L298NBase",
+  "path": "roverlib.plugins.base.l298n.L298NBase",
+  "kind": "class",
+  "labels": [],
+  "lineno": 21,
+  "filepath": "roverlib/plugins/base/l298n.py",
+  "bases": [
+   "BaseInterface"
+  ],
+  "parameters": [
+   {
+    "name": "right",
+    "kind": "positional or keyword",
+    "annotation": "tuple[int, int]",
+    "default": null
+   },
+   {
+    "name": "left",
+    "kind": "positional or keyword",
+    "annotation": "tuple[int, int]",
+    "default": null
+   },
+   {
+    "name": "pwm_frequency",
+    "kind": "positional or keyword",
+    "annotation": "int",
+    "default": "1000"
+   },
+   {
+    "name": "simulate",
+    "kind": "positional or keyword",
+    "annotation": "bool",
+    "default": "None"
+   },
+   {
+    "name": "calibration",
+    "kind": "positional or keyword",
+    "annotation": null,
+    "default": "None"
+   },
+   {
+    "name": "min_power",
+    "kind": "positional or keyword",
+    "annotation": "float",
+    "default": "0"
+   },
+   {
+    "name": "max_speed",
+    "kind": "positional or keyword",
+    "annotation": "float",
+    "default": "None"
+   },
+   {
+    "name": "track_width",
+    "kind": "positional or keyword",
+    "annotation": "float",
+    "default": "None"
+   }
+  ],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Dois motores DC em uma ponte-H L298N.\n\nFora da Raspberry Pi (ou com simulate=True / ROVER_SIMULATE=1), os motores são simulados.\nOs motores ficam em `left_motor` e `right_motor`.\n\nEste robô não tem encoders. A velocidade em m/s de `set_velocity()` é uma **estimativa**, que\nvaria com a bateria, o piso e o peso."
+   },
+   {
+    "kind": "parameters",
+    "value": [
+     {
+      "name": "right",
+      "annotation": "tuple[int, int]",
+      "description": "pinos da GPIO ligados à ponte-H no motor direito.",
+      "default": null
+     },
+     {
+      "name": "left",
+      "annotation": "tuple[int, int]",
+      "description": "pinos da GPIO ligados à ponte-H no motor esquerdo.",
+      "default": null
+     },
+     {
+      "name": "pwm_frequency",
+      "annotation": "int",
+      "description": "frequência do PWM, em Hz. Padrão 1000.",
+      "default": "1000"
+     },
+     {
+      "name": "simulate",
+      "annotation": "bool",
+      "description": "None (padrão) simula se não houver GPIO; True sempre simula;\nFalse exige os motores reais.",
+      "default": "None"
+     },
+     {
+      "name": "calibration",
+      "annotation": "Calibration",
+      "description": "coeficiente de cada lado. Padrão: sem correção.",
+      "default": "None"
+     },
+     {
+      "name": "min_power",
+      "annotation": "float",
+      "description": "menor PWM, em %, que faz as rodas girarem (zona morta). As potências\nacima de 0 passam a ocupar a faixa de `min_power` a 100. Padrão 0: sem compensação.",
+      "default": "0"
+     },
+     {
+      "name": "max_speed",
+      "annotation": "float",
+      "description": "velocidade de uma roda, em m/s, com potência 100.\nNecessária para `set_velocity()`.",
+      "default": "None"
+     },
+     {
+      "name": "track_width",
+      "annotation": "float",
+      "description": "distância entre as rodas esquerda e direita, em metros.\nNecessária para `set_velocity()`.",
+      "default": "None"
+     }
+    ]
+   },
+   {
+    "kind": "raises",
+    "value": [
+     {
+      "name": "",
+      "annotation": "MotorCreationError",
+      "description": "`simulate=False`, mas a GPIO (plugin `pin`) não está disponível."
+     },
+     {
+      "name": "",
+      "annotation": "ValueError",
+      "description": "`min_power` fora de 0 a 100 (sem incluir o 100), ou `max_speed` ou\n`track_width` que não sejam maiores que zero."
+     }
+    ]
+   }
+  ],
+  "members": [
+   {
+    "name": "set_power",
+    "path": "roverlib.plugins.base.l298n.L298NBase.set_power",
+    "kind": "function",
+    "labels": [],
+    "lineno": 91,
+    "filepath": "roverlib/plugins/base/l298n.py",
+    "parameters": [
+     {
+      "name": "left",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     },
+     {
+      "name": "right",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Define a potência de cada lado, aplicando a calibração e a compensação da zona morta."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "left",
+        "annotation": "float",
+        "description": "lado esquerdo, de -100 a 100. Negativo gira para trás e 0 para.",
+        "default": null
+       },
+       {
+        "name": "right",
+        "annotation": "float",
+        "description": "lado direito, de -100 a 100.",
+        "default": null
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "ValueError",
+        "description": "valor que não é um número finito (NaN ou infinito)."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "set_velocity",
+    "path": "roverlib.plugins.base.l298n.L298NBase.set_velocity",
+    "kind": "function",
+    "labels": [],
+    "lineno": 121,
+    "filepath": "roverlib/plugins/base/l298n.py",
+    "parameters": [
+     {
+      "name": "linear",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     },
+     {
+      "name": "angular",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Define a velocidade da base, estimada a partir de `max_speed` e `track_width`.\n\nSe uma roda precisar passar de `max_speed`, as duas são reduzidas na mesma proporção:\no Rover anda mais devagar, mas faz a mesma curva."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "linear",
+        "annotation": "float",
+        "description": "velocidade para a frente, em m/s. Negativa anda para trás.",
+        "default": null
+       },
+       {
+        "name": "angular",
+        "annotation": "float",
+        "description": "velocidade de giro, em rad/s. Positiva gira para a **esquerda**.",
+        "default": null
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "BaseNotMeasured",
+        "description": "a base foi criada sem `max_speed` ou `track_width`."
+       },
+       {
+        "name": "",
+        "annotation": "ValueError",
+        "description": "valor que não é um número finito (NaN ou infinito)."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "stop",
+    "path": "roverlib.plugins.base.l298n.L298NBase.stop",
+    "kind": "function",
+    "labels": [],
+    "lineno": 148,
+    "filepath": "roverlib/plugins/base/l298n.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Para os dois motores. Se um falhar, o outro é parado mesmo assim."
+     }
+    ]
+   },
+   {
+    "name": "cleanup",
+    "path": "roverlib.plugins.base.l298n.L298NBase.cleanup",
+    "kind": "function",
+    "labels": [],
+    "lineno": 155,
+    "filepath": "roverlib/plugins/base/l298n.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Para e libera os dois motores. Se um falhar, o outro é liberado mesmo assim."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.base.exceptions.BaseNotMeasured": {
+  "name": "BaseNotMeasured",
+  "path": "roverlib.plugins.base.exceptions.BaseNotMeasured",
+  "kind": "class",
+  "labels": [],
+  "lineno": 4,
+  "filepath": "roverlib/plugins/base/exceptions.py",
+  "bases": [
+   "RoverLibError",
+   "RuntimeError"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Comando em m/s em uma base sem `max_speed` e `track_width`, as medidas usadas na conversão."
+   }
+  ],
+  "members": []
+ },
+ "roverlib.plugins.motor.interface.MotorInterface": {
+  "name": "MotorInterface",
+  "path": "roverlib.plugins.motor.interface.MotorInterface",
+  "kind": "class",
+  "labels": [],
+  "lineno": 4,
+  "filepath": "roverlib/plugins/motor/interface.py",
+  "bases": [
+   "ABC"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Um motor DC, com velocidade e sentido.\n\nO ciclo de uso é `initialize()`, `set_movement()` quantas vezes for preciso e `cleanup()`.\nComo o motor está ligado (pinos, frequência) é assunto do construtor de cada implementação."
+   }
+  ],
+  "members": [
+   {
+    "name": "initialize",
+    "path": "roverlib.plugins.motor.interface.MotorInterface.initialize",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 12,
+    "filepath": "roverlib/plugins/motor/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Prepara o hardware, com o motor parado. Chamar de novo não faz nada."
+     }
+    ]
+   },
+   {
+    "name": "set_movement",
+    "path": "roverlib.plugins.motor.interface.MotorInterface.set_movement",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 16,
+    "filepath": "roverlib/plugins/motor/interface.py",
+    "parameters": [
+     {
+      "name": "speed",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     },
+     {
+      "name": "direction",
+      "kind": "positional or keyword",
+      "annotation": null,
+      "default": "'FORWARD'"
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Gira o motor com uma velocidade e um sentido. Vale até o próximo comando."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "speed",
+        "annotation": "float",
+        "description": "velocidade de 0 a 100 (porcentagem do PWM). Valores acima de 100 são limitados.",
+        "default": null
+       },
+       {
+        "name": "direction",
+        "annotation": "str",
+        "description": "`\"FORWARD\"` (frente), `\"BACKWARD\"` (trás) ou `\"STOP\"`. Aceita minúsculas. Padrão `\"FORWARD\"`.",
+        "default": "'FORWARD'"
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "UninitializedMotorError",
+        "description": "o motor não foi inicializado com `initialize()`."
+       },
+       {
+        "name": "",
+        "annotation": "DirectionInvalidMotorError",
+        "description": "sentido diferente dos três aceitos."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "stop",
+    "path": "roverlib.plugins.motor.interface.MotorInterface.stop",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 30,
+    "filepath": "roverlib/plugins/motor/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Para o motor."
+     }
+    ]
+   },
+   {
+    "name": "cleanup",
+    "path": "roverlib.plugins.motor.interface.MotorInterface.cleanup",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 34,
+    "filepath": "roverlib/plugins/motor/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Para o motor e libera o hardware. Pode ser chamado mais de uma vez."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.motor.motor_driver.MotorDriver": {
   "name": "MotorDriver",
-  "path": "roverlib.plugins.motor.motorDriver.MotorDriver",
+  "path": "roverlib.plugins.motor.motor_driver.MotorDriver",
   "kind": "class",
   "labels": [],
   "lineno": 17,
-  "filepath": "roverlib/plugins/motor/motorDriver.py",
+  "filepath": "roverlib/plugins/motor/motor_driver.py",
   "bases": [
    "MotorInterface"
   ],
@@ -2598,11 +3592,11 @@
   "members": [
    {
     "name": "initialize",
-    "path": "roverlib.plugins.motor.motorDriver.MotorDriver.initialize",
+    "path": "roverlib.plugins.motor.motor_driver.MotorDriver.initialize",
     "kind": "function",
     "labels": [],
     "lineno": 59,
-    "filepath": "roverlib/plugins/motor/motorDriver.py",
+    "filepath": "roverlib/plugins/motor/motor_driver.py",
     "parameters": [],
     "returns": null,
     "docstring": [
@@ -2614,11 +3608,11 @@
    },
    {
     "name": "set_movement",
-    "path": "roverlib.plugins.motor.motorDriver.MotorDriver.set_movement",
+    "path": "roverlib.plugins.motor.motor_driver.MotorDriver.set_movement",
     "kind": "function",
     "labels": [],
     "lineno": 78,
-    "filepath": "roverlib/plugins/motor/motorDriver.py",
+    "filepath": "roverlib/plugins/motor/motor_driver.py",
     "parameters": [
      {
       "name": "speed",
@@ -2675,11 +3669,11 @@
    },
    {
     "name": "stop",
-    "path": "roverlib.plugins.motor.motorDriver.MotorDriver.stop",
+    "path": "roverlib.plugins.motor.motor_driver.MotorDriver.stop",
     "kind": "function",
     "labels": [],
     "lineno": 120,
-    "filepath": "roverlib/plugins/motor/motorDriver.py",
+    "filepath": "roverlib/plugins/motor/motor_driver.py",
     "parameters": [],
     "returns": null,
     "docstring": [
@@ -2691,11 +3685,11 @@
    },
    {
     "name": "cleanup",
-    "path": "roverlib.plugins.motor.motorDriver.MotorDriver.cleanup",
+    "path": "roverlib.plugins.motor.motor_driver.MotorDriver.cleanup",
     "kind": "function",
     "labels": [],
     "lineno": 124,
-    "filepath": "roverlib/plugins/motor/motorDriver.py",
+    "filepath": "roverlib/plugins/motor/motor_driver.py",
     "parameters": [],
     "returns": null,
     "docstring": [
@@ -3059,7 +4053,7 @@
      {
       "name": "pan_trim",
       "annotation": "float",
-      "description": "velocidade (-1.0 a 1.0) em que o servo PAN fica realmente parado.\nAjuste se a câmera girar sozinha devagar após `stop_pan()`.",
+      "description": "sinal (-1.0 a 1.0) em que o servo PAN fica realmente parado.\nAjuste se a câmera girar sozinha devagar após `stop_pan()`. Atenção à escala:\n`pan_trim` vai de -1.0 a 1.0 (0.01 é um ajuste pequeno), enquanto a velocidade\nde `pan()` vai de -100 a 100. Valores fora de -1.0 a 1.0 são limitados.",
       "default": "0.0"
      },
      {
@@ -3117,6 +4111,21 @@
       "default": "None"
      }
     ]
+   },
+   {
+    "kind": "raises",
+    "value": [
+     {
+      "name": "",
+      "annotation": "ValueError",
+      "description": "ângulos do TILT fora de `0 <= tilt_min <= tilt_center <= tilt_max <= 180`;\nlimites do PAN que não respeitam `pan_min <= 0 <= pan_max`; ou\n`pan_degrees_per_second`/`pan_calibration_speed` menores ou iguais a zero."
+     },
+     {
+      "name": "",
+      "annotation": "PCANotAvailable",
+      "description": "o hardware é usado (não simulado), mas o PCA9685 não pôde ser\nacessado pelo I²C (por exemplo, `simulate=False` no PC)."
+     }
+    ]
    }
   ],
   "members": [
@@ -3125,7 +4134,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.pan",
     "kind": "function",
     "labels": [],
-    "lineno": 164,
+    "lineno": 173,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [
      {
@@ -3145,7 +4154,7 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Gira a câmera na horizontal. O giro para sozinho ao chegar em `pan_min`/`pan_max`."
+      "value": "Gira a câmera na horizontal. O giro para sozinho ao chegar em `pan_min`/`pan_max`.\n\nCom `duration`, o comando bloqueia o programa até o fim do giro (ou até o limite,\nse chegar antes). Sem `duration`, retorna na hora e o giro continua em segundo plano."
      },
      {
       "kind": "parameters",
@@ -3153,7 +4162,7 @@
        {
         "name": "speed",
         "annotation": "float",
-        "description": "velocidade de -100 a 100. Positivo gira para a direita; negativo, para a esquerda.",
+        "description": "velocidade de -100 a 100. Positivo gira para a direita; negativo, para a esquerda.\nValores fora dessa faixa são limitados; 0 para o giro.",
         "default": null
        },
        {
@@ -3171,7 +4180,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.pan_right",
     "kind": "function",
     "labels": [],
-    "lineno": 204,
+    "lineno": 217,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [
      {
@@ -3191,7 +4200,24 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Gira a câmera para a direita (velocidade de 0 a 100)."
+      "value": "Gira a câmera para a direita. Equivale a `pan(abs(speed), duration)`."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "speed",
+        "annotation": "float",
+        "description": "velocidade de 0 a 100 (o sinal é ignorado). Padrão 30.",
+        "default": "30"
+       },
+       {
+        "name": "duration",
+        "annotation": "float",
+        "description": "tempo em segundos; se informado, bloqueia e para\no giro ao final. Sem duração, gira até `stop_pan()`, outro comando ou o limite.",
+        "default": "None"
+       }
+      ]
      }
     ]
    },
@@ -3200,7 +4226,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.pan_left",
     "kind": "function",
     "labels": [],
-    "lineno": 208,
+    "lineno": 228,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [
      {
@@ -3220,7 +4246,24 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Gira a câmera para a esquerda (velocidade de 0 a 100)."
+      "value": "Gira a câmera para a esquerda. Equivale a `pan(-abs(speed), duration)`."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "speed",
+        "annotation": "float",
+        "description": "velocidade de 0 a 100 (o sinal é ignorado). Padrão 30.",
+        "default": "30"
+       },
+       {
+        "name": "duration",
+        "annotation": "float",
+        "description": "tempo em segundos; se informado, bloqueia e para\no giro ao final. Sem duração, gira até `stop_pan()`, outro comando ou o limite.",
+        "default": "None"
+       }
+      ]
      }
     ]
    },
@@ -3229,7 +4272,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.pan_to",
     "kind": "function",
     "labels": [],
-    "lineno": 212,
+    "lineno": 239,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [
      {
@@ -3249,7 +4292,7 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Gira a câmera até um ângulo estimado (0° = frente, positivo = direita)."
+      "value": "Gira a câmera até um ângulo estimado (0° = frente, positivo = direita).\n\nBloqueia o programa até o fim do giro. Se a câmera já estiver a menos de 0,5° do\ndestino, ou com `speed=0`, não gira."
      },
      {
       "kind": "parameters",
@@ -3272,9 +4315,9 @@
       "kind": "returns",
       "value": [
        {
-        "name": "",
+        "name": "float",
         "annotation": "float",
-        "description": "O ângulo de destino (após o limite)."
+        "description": "o ângulo de destino (após o limite)."
        }
       ]
      }
@@ -3285,7 +4328,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.pan_degrees",
     "kind": "function",
     "labels": [],
-    "lineno": 234,
+    "lineno": 264,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [
      {
@@ -3305,15 +4348,32 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Gira a câmera por um ângulo aproximado, a partir da posição atual.\nPositivo para a direita, negativo para a esquerda."
+      "value": "Gira a câmera por um ângulo aproximado, a partir da posição atual.\nPositivo para a direita, negativo para a esquerda. Usa `pan_to()`, então também\nbloqueia o programa até o fim do giro."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "degrees",
+        "annotation": "float",
+        "description": "quanto girar, em graus. Com 0, nada acontece.",
+        "default": null
+       },
+       {
+        "name": "speed",
+        "annotation": "float",
+        "description": "velocidade do giro (0 a 100). Padrão: a de calibração.",
+        "default": "None"
+       }
+      ]
      },
      {
       "kind": "returns",
       "value": [
        {
-        "name": "",
+        "name": "float",
         "annotation": "float",
-        "description": "O ângulo de destino (após o limite)."
+        "description": "o ângulo de destino (após o limite); com `degrees=0`, a posição atual."
        }
       ]
      }
@@ -3324,7 +4384,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.stop_pan",
     "kind": "function",
     "labels": [],
-    "lineno": 246,
+    "lineno": 281,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [],
     "returns": null,
@@ -3340,7 +4400,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.reset_pan_position",
     "kind": "function",
     "labels": [],
-    "lineno": 255,
+    "lineno": 290,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [
      {
@@ -3365,7 +4425,7 @@
     "labels": [
      "property"
     ],
-    "lineno": 267,
+    "lineno": 302,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "annotation": "float",
     "value": null,
@@ -3383,7 +4443,7 @@
     "labels": [
      "property"
     ],
-    "lineno": 274,
+    "lineno": 309,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "annotation": "float",
     "value": null,
@@ -3399,7 +4459,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.tilt_to",
     "kind": "function",
     "labels": [],
-    "lineno": 280,
+    "lineno": 315,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [
      {
@@ -3445,7 +4505,7 @@
        {
         "name": "smooth",
         "annotation": "bool",
-        "description": "se True, move aos poucos em vez de saltar direto.",
+        "description": "se True, move aos poucos em vez de saltar direto (bloqueia o\nprograma durante o movimento).",
         "default": "False"
        },
        {
@@ -3466,9 +4526,9 @@
       "kind": "returns",
       "value": [
        {
-        "name": "",
+        "name": "float",
         "annotation": null,
-        "description": "O ângulo aplicado (após o limite)."
+        "description": "o ângulo aplicado (após o limite)."
        }
       ]
      }
@@ -3479,7 +4539,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.tilt_up",
     "kind": "function",
     "labels": [],
-    "lineno": 306,
+    "lineno": 342,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [
      {
@@ -3499,7 +4559,34 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Inclina a câmera para cima em `step` graus."
+      "value": "Inclina a câmera para cima em `step` graus, a partir do ângulo atual."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "step",
+        "annotation": "float",
+        "description": "quantos graus subir. Padrão 10.",
+        "default": "10"
+       },
+       {
+        "name": "smooth",
+        "annotation": "bool",
+        "description": "se True, move aos poucos (veja `tilt_to()`).",
+        "default": "False"
+       }
+      ]
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "float",
+        "annotation": null,
+        "description": "o ângulo aplicado (limitado a [tilt_min, tilt_max])."
+       }
+      ]
      }
     ]
    },
@@ -3508,7 +4595,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.tilt_down",
     "kind": "function",
     "labels": [],
-    "lineno": 310,
+    "lineno": 355,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [
      {
@@ -3528,7 +4615,34 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Inclina a câmera para baixo em `step` graus."
+      "value": "Inclina a câmera para baixo em `step` graus, a partir do ângulo atual."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "step",
+        "annotation": "float",
+        "description": "quantos graus descer. Padrão 10.",
+        "default": "10"
+       },
+       {
+        "name": "smooth",
+        "annotation": "bool",
+        "description": "se True, move aos poucos (veja `tilt_to()`).",
+        "default": "False"
+       }
+      ]
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "float",
+        "annotation": null,
+        "description": "o ângulo aplicado (limitado a [tilt_min, tilt_max])."
+       }
+      ]
      }
     ]
    },
@@ -3539,7 +4653,7 @@
     "labels": [
      "property"
     ],
-    "lineno": 315,
+    "lineno": 369,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "annotation": "float",
     "value": null,
@@ -3555,7 +4669,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.center",
     "kind": "function",
     "labels": [],
-    "lineno": 325,
+    "lineno": 379,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [
      {
@@ -3569,7 +4683,18 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Volta a câmera para a frente: PAN em 0° (estimado) e TILT no centro."
+      "value": "Volta a câmera para a frente: PAN em 0° (estimado) e TILT no centro.\n\nBloqueia o programa enquanto o PAN gira até 0° (veja `pan_to()`)."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "smooth",
+        "annotation": "bool",
+        "description": "se True, o TILT volta aos poucos (veja `tilt_to()`).",
+        "default": "False"
+       }
+      ]
      }
     ]
    },
@@ -3578,7 +4703,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.stop",
     "kind": "function",
     "labels": [],
-    "lineno": 330,
+    "lineno": 391,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [],
     "returns": null,
@@ -3594,7 +4719,7 @@
     "path": "roverlib.modules.pan_tilt.pan_tilt.PanTilt.cleanup",
     "kind": "function",
     "labels": [],
-    "lineno": 334,
+    "lineno": 395,
     "filepath": "roverlib/modules/pan_tilt/pan_tilt.py",
     "parameters": [],
     "returns": null,
@@ -3607,13 +4732,171 @@
    }
   ]
  },
- "roverlib.plugins.PCAServos.pca9685.servos.PCAServos": {
-  "name": "PCAServos",
-  "path": "roverlib.plugins.PCAServos.pca9685.servos.PCAServos",
+ "roverlib.plugins.PCAServos.interface.ServoInterface": {
+  "name": "ServoInterface",
+  "path": "roverlib.plugins.PCAServos.interface.ServoInterface",
   "kind": "class",
   "labels": [],
-  "lineno": 27,
-  "filepath": "roverlib/plugins/PCAServos/pca9685/servos.py",
+  "lineno": 4,
+  "filepath": "roverlib/plugins/PCAServos/interface.py",
+  "bases": [
+   "ABC"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Servo de posição (0 a 180°): vai para um ângulo e fica nele."
+   }
+  ],
+  "members": [
+   {
+    "name": "angle",
+    "path": "roverlib.plugins.PCAServos.interface.ServoInterface.angle",
+    "kind": "attribute",
+    "labels": [
+     "abstractmethod",
+     "property",
+     "writable"
+    ],
+    "lineno": 9,
+    "filepath": "roverlib/plugins/PCAServos/interface.py",
+    "annotation": null,
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Ângulo do servo, em graus (0 a 180).\n\nLer devolve o último ângulo enviado (o servo não informa a posição real), ou None se o sinal\nestiver desligado. Atribuir um valor move o servo."
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "ServoAngleError",
+        "description": "ao atribuir um ângulo fora de 0 a 180°."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "detach",
+    "path": "roverlib.plugins.PCAServos.interface.ServoInterface.detach",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 25,
+    "filepath": "roverlib/plugins/PCAServos/interface.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Desliga o sinal do servo, que deixa de fazer força."
+     }
+    ]
+   },
+   {
+    "name": "center",
+    "path": "roverlib.plugins.PCAServos.interface.ServoInterface.center",
+    "kind": "function",
+    "labels": [],
+    "lineno": 29,
+    "filepath": "roverlib/plugins/PCAServos/interface.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Move o servo para o centro (90°)."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.PCAServos.interface.ContinuousServoInterface": {
+  "name": "ContinuousServoInterface",
+  "path": "roverlib.plugins.PCAServos.interface.ContinuousServoInterface",
+  "kind": "class",
+  "labels": [],
+  "lineno": 34,
+  "filepath": "roverlib/plugins/PCAServos/interface.py",
+  "bases": [
+   "ABC"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Servo de rotação contínua (360°): gira com uma velocidade até receber outra."
+   }
+  ],
+  "members": [
+   {
+    "name": "throttle",
+    "path": "roverlib.plugins.PCAServos.interface.ContinuousServoInterface.throttle",
+    "kind": "attribute",
+    "labels": [
+     "abstractmethod",
+     "property",
+     "writable"
+    ],
+    "lineno": 39,
+    "filepath": "roverlib/plugins/PCAServos/interface.py",
+    "annotation": "float",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Velocidade do servo, de -1.0 a 1.0 (0 = parado; o sinal indica o sentido).\n\nAtribuir um valor muda a velocidade; valores fora de -1.0 a 1.0 são limitados."
+     }
+    ]
+   },
+   {
+    "name": "detach",
+    "path": "roverlib.plugins.PCAServos.interface.ContinuousServoInterface.detach",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 51,
+    "filepath": "roverlib/plugins/PCAServos/interface.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Desliga o sinal do servo."
+     }
+    ]
+   },
+   {
+    "name": "stop",
+    "path": "roverlib.plugins.PCAServos.interface.ContinuousServoInterface.stop",
+    "kind": "function",
+    "labels": [],
+    "lineno": 55,
+    "filepath": "roverlib/plugins/PCAServos/interface.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Para o servo."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.PCAServos.servos.PCAServos": {
+  "name": "PCAServos",
+  "path": "roverlib.plugins.PCAServos.servos.PCAServos",
+  "kind": "class",
+  "labels": [],
+  "lineno": 28,
+  "filepath": "roverlib/plugins/PCAServos/servos.py",
   "bases": [],
   "parameters": [
    {
@@ -3638,17 +4921,50 @@
   "docstring": [
    {
     "kind": "text",
-    "value": "Interface de alto nível para controle de servos via módulo PCA9685.\nUtiliza as bibliotecas oficiais da Adafruit para resolver problemas de travamento."
+    "value": "Placa PCA9685, que gera os sinais PWM dos servos pelo barramento I²C.\n\nUsa as bibliotecas da Adafruit e só funciona na Raspberry Pi. Normalmente quem cria\nesta classe é o `PanTilt`; use-a diretamente só para controlar outros servos ligados\nà placa, junto com `Servo` e `ContinuousServo`."
+   },
+   {
+    "kind": "parameters",
+    "value": [
+     {
+      "name": "address",
+      "annotation": "int",
+      "description": "endereço I²C da placa. Padrão 0x40.",
+      "default": "64"
+     },
+     {
+      "name": "bus",
+      "annotation": "int",
+      "description": "ignorado hoje: o barramento I²C é escolhido automaticamente\n(pinos SCL/SDA da Raspberry Pi).",
+      "default": "1"
+     },
+     {
+      "name": "frequency",
+      "annotation": "float",
+      "description": "frequência do PWM, em Hz. Padrão 50, o valor usado\npelos servos comuns.",
+      "default": "_DEFAULT_FREQ_HZ"
+     }
+    ]
+   },
+   {
+    "kind": "raises",
+    "value": [
+     {
+      "name": "",
+      "annotation": "PCANotAvailable",
+      "description": "as bibliotecas da Adafruit não puderam ser carregadas (por\nexemplo, no PC) ou a placa não respondeu no endereço informado."
+     }
+    ]
    }
   ],
   "members": [
    {
     "name": "get_servo",
-    "path": "roverlib.plugins.PCAServos.pca9685.servos.PCAServos.get_servo",
+    "path": "roverlib.plugins.PCAServos.servos.PCAServos.get_servo",
     "kind": "function",
     "labels": [],
-    "lineno": 53,
-    "filepath": "roverlib/plugins/PCAServos/pca9685/servos.py",
+    "lineno": 69,
+    "filepath": "roverlib/plugins/PCAServos/servos.py",
     "parameters": [
      {
       "name": "channel",
@@ -3673,17 +4989,50 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Retorna a instância do servo Adafruit para o canal especificado."
+      "value": "Devolve o servo (de posição) da Adafruit ligado a um canal, criando-o na primeira vez.\n\nNormalmente não é preciso chamar este método: use a classe `Servo`."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "channel",
+        "annotation": "int",
+        "description": "canal da placa (0 a 15).",
+        "default": null
+       },
+       {
+        "name": "min_pulse",
+        "annotation": "int",
+        "description": "pulso mínimo, em microssegundos (ângulo 0°). Padrão 500.",
+        "default": "_DEFAULT_MIN_PULSE"
+       },
+       {
+        "name": "max_pulse",
+        "annotation": "int",
+        "description": "pulso máximo, em microssegundos (ângulo 180°). Padrão 2500.\nOs pulsos só valem na primeira chamada para o canal; depois, o servo já\ncriado é devolvido sem mudanças.",
+        "default": "_DEFAULT_MAX_PULSE"
+       }
+      ]
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "adafruit_motor.servo.Servo: o servo da Adafruit para o canal."
+       }
+      ]
      }
     ]
    },
    {
     "name": "close",
-    "path": "roverlib.plugins.PCAServos.pca9685.servos.PCAServos.close",
+    "path": "roverlib.plugins.PCAServos.servos.PCAServos.close",
     "kind": "function",
     "labels": [],
-    "lineno": 63,
-    "filepath": "roverlib/plugins/PCAServos/pca9685/servos.py",
+    "lineno": 93,
+    "filepath": "roverlib/plugins/PCAServos/servos.py",
     "parameters": [
      {
       "name": "keep_channels",
@@ -3713,14 +5062,16 @@
    }
   ]
  },
- "roverlib.plugins.PCAServos.pca9685.servos.Servo": {
+ "roverlib.plugins.PCAServos.servos.Servo": {
   "name": "Servo",
-  "path": "roverlib.plugins.PCAServos.pca9685.servos.Servo",
+  "path": "roverlib.plugins.PCAServos.servos.Servo",
   "kind": "class",
   "labels": [],
-  "lineno": 88,
-  "filepath": "roverlib/plugins/PCAServos/pca9685/servos.py",
-  "bases": [],
+  "lineno": 118,
+  "filepath": "roverlib/plugins/PCAServos/servos.py",
+  "bases": [
+   "ServoInterface"
+  ],
   "parameters": [
    {
     "name": "pca",
@@ -3750,17 +5101,75 @@
   "docstring": [
    {
     "kind": "text",
-    "value": "Abstração compatível com a sua interface antiga, mas que usa a Adafruit por trás."
+    "value": "Servo de posição (0 a 180°) ligado a um canal do PCA9685, como o TILT da câmera.\n\nExemplo:\n\n```python\nwith PCAServos() as pca:\n    tilt = Servo(pca, channel=1)\n    tilt.angle = 60     # vai para 60°\n    tilt.center()       # volta para 90°\n```"
+   },
+   {
+    "kind": "parameters",
+    "value": [
+     {
+      "name": "pca",
+      "annotation": "PCAServos",
+      "description": "a placa em que o servo está ligado.",
+      "default": null
+     },
+     {
+      "name": "channel",
+      "annotation": "int",
+      "description": "canal da placa (0 a 15).",
+      "default": null
+     },
+     {
+      "name": "min_pulse_us",
+      "annotation": "int",
+      "description": "pulso do ângulo 0°, em microssegundos. Padrão 500.",
+      "default": "_DEFAULT_MIN_PULSE"
+     },
+     {
+      "name": "max_pulse_us",
+      "annotation": "int",
+      "description": "pulso do ângulo 180°, em microssegundos. Padrão 2500.",
+      "default": "_DEFAULT_MAX_PULSE"
+     }
+    ]
    }
   ],
   "members": [
    {
+    "name": "angle",
+    "path": "roverlib.plugins.PCAServos.servos.Servo.angle",
+    "kind": "attribute",
+    "labels": [
+     "property",
+     "writable"
+    ],
+    "lineno": 150,
+    "filepath": "roverlib/plugins/PCAServos/servos.py",
+    "annotation": "Optional[float]",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Ângulo do servo, em graus (0 a 180).\n\nLer devolve o último ângulo enviado (ou None se o sinal estiver desligado).\nAtribuir um valor move o servo."
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "ServoAngleError",
+        "description": "ao atribuir um ângulo fora de 0 a 180°."
+       }
+      ]
+     }
+    ]
+   },
+   {
     "name": "detach",
-    "path": "roverlib.plugins.PCAServos.pca9685.servos.Servo.detach",
+    "path": "roverlib.plugins.PCAServos.servos.Servo.detach",
     "kind": "function",
     "labels": [],
-    "lineno": 114,
-    "filepath": "roverlib/plugins/PCAServos/pca9685/servos.py",
+    "lineno": 169,
+    "filepath": "roverlib/plugins/PCAServos/servos.py",
     "parameters": [],
     "returns": "None",
     "docstring": [
@@ -3769,33 +5178,19 @@
       "value": "Desativa o sinal PWM do servo (corta o torque)."
      }
     ]
-   },
-   {
-    "name": "center",
-    "path": "roverlib.plugins.PCAServos.pca9685.servos.Servo.center",
-    "kind": "function",
-    "labels": [],
-    "lineno": 118,
-    "filepath": "roverlib/plugins/PCAServos/pca9685/servos.py",
-    "parameters": [],
-    "returns": "None",
-    "docstring": [
-     {
-      "kind": "text",
-      "value": "Move o servo para o centro (90°)."
-     }
-    ]
    }
   ]
  },
- "roverlib.plugins.PCAServos.pca9685.servos.ContinuousServo": {
+ "roverlib.plugins.PCAServos.servos.ContinuousServo": {
   "name": "ContinuousServo",
-  "path": "roverlib.plugins.PCAServos.pca9685.servos.ContinuousServo",
+  "path": "roverlib.plugins.PCAServos.servos.ContinuousServo",
   "kind": "class",
   "labels": [],
-  "lineno": 126,
-  "filepath": "roverlib/plugins/PCAServos/pca9685/servos.py",
-  "bases": [],
+  "lineno": 177,
+  "filepath": "roverlib/plugins/PCAServos/servos.py",
+  "bases": [
+   "ContinuousServoInterface"
+  ],
   "parameters": [
    {
     "name": "pca",
@@ -3831,33 +5226,71 @@
   "docstring": [
    {
     "kind": "text",
-    "value": "Abstração para servo de rotação contínua 360° usando a biblioteca Adafruit."
+    "value": "Servo de rotação contínua (360°) ligado a um canal do PCA9685, como o PAN da câmera.\n\nUm servo de rotação contínua não vai para um ângulo: ele gira com a velocidade\ndefinida em `throttle` até receber outro valor."
+   },
+   {
+    "kind": "parameters",
+    "value": [
+     {
+      "name": "pca",
+      "annotation": "PCAServos",
+      "description": "a placa em que o servo está ligado.",
+      "default": null
+     },
+     {
+      "name": "channel",
+      "annotation": "int",
+      "description": "canal da placa (0 a 15).",
+      "default": null
+     },
+     {
+      "name": "min_pulse_us",
+      "annotation": "int",
+      "description": "pulso da velocidade máxima em um sentido, em microssegundos. Padrão 500.",
+      "default": "_DEFAULT_MIN_PULSE"
+     },
+     {
+      "name": "max_pulse_us",
+      "annotation": "int",
+      "description": "pulso da velocidade máxima no outro sentido, em microssegundos. Padrão 2500.",
+      "default": "_DEFAULT_MAX_PULSE"
+     },
+     {
+      "name": "neutral_pulse_us",
+      "annotation": "int",
+      "description": "ignorado hoje. O ponto parado fica no meio entre\n`min_pulse_us` e `max_pulse_us`; para corrigir um servo que gira sozinho,\nuse o `pan_trim` do `PanTilt`.",
+      "default": "1500"
+     }
+    ]
    }
   ],
   "members": [
    {
-    "name": "stop",
-    "path": "roverlib.plugins.PCAServos.pca9685.servos.ContinuousServo.stop",
-    "kind": "function",
-    "labels": [],
-    "lineno": 158,
-    "filepath": "roverlib/plugins/PCAServos/pca9685/servos.py",
-    "parameters": [],
-    "returns": "None",
+    "name": "throttle",
+    "path": "roverlib.plugins.PCAServos.servos.ContinuousServo.throttle",
+    "kind": "attribute",
+    "labels": [
+     "property",
+     "writable"
+    ],
+    "lineno": 214,
+    "filepath": "roverlib/plugins/PCAServos/servos.py",
+    "annotation": "float",
+    "value": null,
     "docstring": [
      {
       "kind": "text",
-      "value": "Para o servo."
+      "value": "Velocidade do servo, de -1.0 a 1.0 (0 = parado; o sinal indica o sentido).\n\nAtribuir um valor muda a velocidade; valores fora de -1.0 a 1.0 são limitados."
      }
     ]
    },
    {
     "name": "detach",
-    "path": "roverlib.plugins.PCAServos.pca9685.servos.ContinuousServo.detach",
+    "path": "roverlib.plugins.PCAServos.servos.ContinuousServo.detach",
     "kind": "function",
     "labels": [],
-    "lineno": 162,
-    "filepath": "roverlib/plugins/PCAServos/pca9685/servos.py",
+    "lineno": 227,
+    "filepath": "roverlib/plugins/PCAServos/servos.py",
     "parameters": [],
     "returns": "None",
     "docstring": [
@@ -3874,7 +5307,7 @@
   "path": "roverlib.plugins.pin.pin.PinMode",
   "kind": "class",
   "labels": [],
-  "lineno": 57,
+  "lineno": 58,
   "filepath": "roverlib/plugins/pin/pin.py",
   "bases": [
    "_IntEnum"
@@ -3893,9 +5326,11 @@
   "path": "roverlib.plugins.pin.pin.Pin",
   "kind": "class",
   "labels": [],
-  "lineno": 143,
+  "lineno": 144,
   "filepath": "roverlib/plugins/pin/pin.py",
-  "bases": [],
+  "bases": [
+   "PinInterface"
+  ],
   "parameters": [
    {
     "name": "number",
@@ -3954,43 +5389,11 @@
   ],
   "members": [
    {
-    "name": "on",
-    "path": "roverlib.plugins.pin.pin.Pin.on",
-    "kind": "function",
-    "labels": [],
-    "lineno": 205,
-    "filepath": "roverlib/plugins/pin/pin.py",
-    "parameters": [],
-    "returns": "None",
-    "docstring": [
-     {
-      "kind": "text",
-      "value": "Coloca o pino em nível alto (HIGH). Requer modo DIGITAL_OUT."
-     }
-    ]
-   },
-   {
-    "name": "off",
-    "path": "roverlib.plugins.pin.pin.Pin.off",
-    "kind": "function",
-    "labels": [],
-    "lineno": 209,
-    "filepath": "roverlib/plugins/pin/pin.py",
-    "parameters": [],
-    "returns": "None",
-    "docstring": [
-     {
-      "kind": "text",
-      "value": "Coloca o pino em nível baixo (LOW). Requer modo DIGITAL_OUT."
-     }
-    ]
-   },
-   {
     "name": "write",
     "path": "roverlib.plugins.pin.pin.Pin.write",
     "kind": "function",
     "labels": [],
-    "lineno": 213,
+    "lineno": 206,
     "filepath": "roverlib/plugins/pin/pin.py",
     "parameters": [
      {
@@ -4034,7 +5437,7 @@
     "path": "roverlib.plugins.pin.pin.Pin.read",
     "kind": "function",
     "labels": [],
-    "lineno": 226,
+    "lineno": 219,
     "filepath": "roverlib/plugins/pin/pin.py",
     "parameters": [],
     "returns": "int",
@@ -4070,7 +5473,7 @@
     "path": "roverlib.plugins.pin.pin.Pin.pwm",
     "kind": "function",
     "labels": [],
-    "lineno": 242,
+    "lineno": 235,
     "filepath": "roverlib/plugins/pin/pin.py",
     "parameters": [
      {
@@ -4130,7 +5533,7 @@
     "path": "roverlib.plugins.pin.pin.Pin.stop_pwm",
     "kind": "function",
     "labels": [],
-    "lineno": 277,
+    "lineno": 270,
     "filepath": "roverlib/plugins/pin/pin.py",
     "parameters": [],
     "returns": "None",
@@ -4146,7 +5549,7 @@
     "path": "roverlib.plugins.pin.pin.Pin.release",
     "kind": "function",
     "labels": [],
-    "lineno": 285,
+    "lineno": 278,
     "filepath": "roverlib/plugins/pin/pin.py",
     "parameters": [],
     "returns": "None",
@@ -4162,14 +5565,24 @@
     "path": "roverlib.plugins.pin.pin.Pin.protect",
     "kind": "function",
     "labels": [],
-    "lineno": 292,
+    "lineno": 285,
     "filepath": "roverlib/plugins/pin/pin.py",
     "parameters": [],
     "returns": "bool",
     "docstring": [
      {
       "kind": "text",
-      "value": "Garante que o pino vá para 0 se o programa morrer sem chamar `release()`.\n\nSem isso, um pino em HIGH continua em HIGH depois que o processo termina (por\nexemplo, com `kill`), e um motor ligado a ele não para. A proteção é feita por um\npequeno processo auxiliar (ver `guard.py`). O `MotorDriver` já chama este método.\n\nNão protege contra o travamento do sistema operacional ou da Raspberry Pi.\n\nRetorna\n-------\nbool\n    ``True`` se a proteção está ativa; ``False`` (com um aviso) se não pôde ser iniciada."
+      "value": "Garante que o pino vá para 0 se o programa morrer sem chamar `release()`.\n\nSem isso, um pino em HIGH continua em HIGH depois que o processo termina (por\nexemplo, com `kill`), e um motor ligado a ele não para. A proteção é feita por um\npequeno processo auxiliar (ver `guard.py`). O `MotorDriver` já chama este método.\n\nNão protege contra o travamento do sistema operacional ou da Raspberry Pi."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "bool",
+        "annotation": "bool",
+        "description": "True se a proteção está ativa; False (com um aviso) se não pôde ser iniciada."
+       }
+      ]
      }
     ]
    },
@@ -4180,7 +5593,7 @@
     "labels": [
      "property"
     ],
-    "lineno": 325,
+    "lineno": 316,
     "filepath": "roverlib/plugins/pin/pin.py",
     "annotation": "float",
     "value": null,
@@ -4198,7 +5611,7 @@
     "labels": [
      "property"
     ],
-    "lineno": 330,
+    "lineno": 321,
     "filepath": "roverlib/plugins/pin/pin.py",
     "annotation": "float",
     "value": null,
@@ -4216,7 +5629,7 @@
     "labels": [
      "property"
     ],
-    "lineno": 335,
+    "lineno": 326,
     "filepath": "roverlib/plugins/pin/pin.py",
     "annotation": "PinMode",
     "value": null,
@@ -4234,7 +5647,7 @@
     "labels": [
      "property"
     ],
-    "lineno": 340,
+    "lineno": 331,
     "filepath": "roverlib/plugins/pin/pin.py",
     "annotation": "int",
     "value": null,
@@ -4252,14 +5665,755 @@
     "labels": [
      "property"
     ],
-    "lineno": 345,
+    "lineno": 336,
     "filepath": "roverlib/plugins/pin/pin.py",
     "annotation": "bool",
     "value": null,
     "docstring": [
      {
       "kind": "text",
-      "value": "``True`` se o pino está inicializado e não foi liberado."
+      "value": "`True` se o pino está inicializado e não foi liberado."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.pin.virtual.VirtualPin": {
+  "name": "VirtualPin",
+  "path": "roverlib.plugins.pin.virtual.VirtualPin",
+  "kind": "class",
+  "labels": [],
+  "lineno": 11,
+  "filepath": "roverlib/plugins/pin/virtual.py",
+  "bases": [
+   "PinInterface"
+  ],
+  "parameters": [
+   {
+    "name": "number",
+    "kind": "positional or keyword",
+    "annotation": "int",
+    "default": null
+   },
+   {
+    "name": "mode",
+    "kind": "positional or keyword",
+    "annotation": "PinMode",
+    "default": null
+   },
+   {
+    "name": "verbose",
+    "kind": "positional or keyword",
+    "annotation": "bool",
+    "default": "True"
+   }
+  ],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Simula um pino GPIO. Imprime as mudanças da saída e guarda o estado em `value`, `duty` e\n`frequency`. Em uma entrada, `set_input()` faz o papel do botão ou do sensor:\n\n    botao = VirtualPin(4, PinMode.DIGITAL_IN)\n    botao.set_input(1)\n    botao.read()              # 1\n\nOs usos que o `Pin` real recusa também geram `RuntimeError` aqui."
+   },
+   {
+    "kind": "parameters",
+    "value": [
+     {
+      "name": "number",
+      "annotation": "int",
+      "description": "número BCM do pino (0 a 27).",
+      "default": null
+     },
+     {
+      "name": "mode",
+      "annotation": "PinMode",
+      "description": "`PinMode.DIGITAL_IN`, `PinMode.DIGITAL_OUT` ou `PinMode.PWM`.",
+      "default": null
+     },
+     {
+      "name": "verbose",
+      "annotation": "bool",
+      "description": "se True, imprime quando a saída muda.",
+      "default": "True"
+     }
+    ]
+   },
+   {
+    "kind": "raises",
+    "value": [
+     {
+      "name": "",
+      "annotation": "RuntimeError",
+      "description": "pino fora de 0 a 27, ou `PinMode.PWM` em um pino sem PWM por hardware."
+     }
+    ]
+   }
+  ],
+  "members": [
+   {
+    "name": "value",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.value",
+    "kind": "attribute",
+    "labels": [
+     "instance-attribute"
+    ],
+    "lineno": 39,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "annotation": null,
+    "value": "0",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Nível atual do pino: 0 ou 1. Durante o PWM, vale 0."
+     }
+    ]
+   },
+   {
+    "name": "write",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.write",
+    "kind": "function",
+    "labels": [],
+    "lineno": 59,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "parameters": [
+     {
+      "name": "value",
+      "kind": "positional or keyword",
+      "annotation": "int",
+      "default": null
+     }
+    ],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Escreve um valor digital no pino. Requer modo DIGITAL_OUT."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "value",
+        "annotation": "int",
+        "description": "`0` (LOW) ou `1` (HIGH).",
+        "default": null
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "RuntimeError",
+        "description": "modo diferente de DIGITAL_OUT, pino liberado ou valor diferente de 0 e 1."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "read",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.read",
+    "kind": "function",
+    "labels": [],
+    "lineno": 76,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "parameters": [],
+    "returns": "int",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Lê o valor definido por `set_input()`. Requer modo DIGITAL_IN."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "int",
+        "annotation": "int",
+        "description": "`0` ou `1`."
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "RuntimeError",
+        "description": "modo diferente de DIGITAL_IN ou pino liberado."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "set_input",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.set_input",
+    "kind": "function",
+    "labels": [],
+    "lineno": 89,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "parameters": [
+     {
+      "name": "value",
+      "kind": "positional or keyword",
+      "annotation": "int",
+      "default": null
+     }
+    ],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Define o que `read()` devolve, como se algo ligado ao pino mudasse."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "value",
+        "annotation": "int",
+        "description": "`0` ou `1`.",
+        "default": null
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "RuntimeError",
+        "description": "modo diferente de DIGITAL_IN, pino liberado ou valor diferente de 0 e 1."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "pwm",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.pwm",
+    "kind": "function",
+    "labels": [],
+    "lineno": 104,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "parameters": [
+     {
+      "name": "duty",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     },
+     {
+      "name": "frequency",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": "50.0"
+     }
+    ],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Inicia ou altera o PWM simulado. Requer modo PWM ou DIGITAL_OUT."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "duty",
+        "annotation": "float",
+        "description": "ciclo de trabalho, entre `0.0` (0 %) e `1.0` (100 %).",
+        "default": null
+       },
+       {
+        "name": "frequency",
+        "annotation": "float",
+        "description": "frequência em Hz. Padrão `50.0`.",
+        "default": "50.0"
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "RuntimeError",
+        "description": "modo DIGITAL_IN, pino liberado, `duty` fora de 0.0 a 1.0 ou `frequency`\nque não é maior que zero."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "stop_pwm",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.stop_pwm",
+    "kind": "function",
+    "labels": [],
+    "lineno": 126,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Para o PWM simulado sem liberar o pino."
+     }
+    ]
+   },
+   {
+    "name": "release",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.release",
+    "kind": "function",
+    "labels": [],
+    "lineno": 132,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Libera o pino, com a saída em 0. Pode ser chamado mais de uma vez."
+     }
+    ]
+   },
+   {
+    "name": "protect",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.protect",
+    "kind": "function",
+    "labels": [],
+    "lineno": 140,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "parameters": [],
+    "returns": "bool",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Não faz nada: um pino simulado não fica ligado quando o programa termina."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "bool",
+        "annotation": "bool",
+        "description": "sempre True."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "number",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.number",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 150,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "annotation": "int",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Número BCM do pino."
+     }
+    ]
+   },
+   {
+    "name": "mode",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.mode",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 155,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "annotation": "PinMode",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Modo de operação configurado."
+     }
+    ]
+   },
+   {
+    "name": "active",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.active",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 160,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "annotation": "bool",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "`True` se o pino não foi liberado."
+     }
+    ]
+   },
+   {
+    "name": "duty",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.duty",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 165,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "annotation": "float",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Duty cycle atual (0.0–1.0)."
+     }
+    ]
+   },
+   {
+    "name": "frequency",
+    "path": "roverlib.plugins.pin.virtual.VirtualPin.frequency",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 170,
+    "filepath": "roverlib/plugins/pin/virtual.py",
+    "annotation": "float",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Frequência PWM atual em Hz."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.pin.interface.PinInterface": {
+  "name": "PinInterface",
+  "path": "roverlib.plugins.pin.interface.PinInterface",
+  "kind": "class",
+  "labels": [],
+  "lineno": 4,
+  "filepath": "roverlib/plugins/pin/interface.py",
+  "bases": [
+   "ABC"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Um pino GPIO, digital ou com PWM.\n\nErros de uso (modo errado, valor fora da faixa, pino já liberado) geram `RuntimeError`."
+   }
+  ],
+  "members": [
+   {
+    "name": "write",
+    "path": "roverlib.plugins.pin.interface.PinInterface.write",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 11,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "parameters": [
+     {
+      "name": "value",
+      "kind": "positional or keyword",
+      "annotation": "int",
+      "default": null
+     }
+    ],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Escreve um valor digital no pino. Requer modo DIGITAL_OUT."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "value",
+        "annotation": "int",
+        "description": "`0` (LOW) ou `1` (HIGH).",
+        "default": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "read",
+    "path": "roverlib.plugins.pin.interface.PinInterface.read",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 20,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "parameters": [],
+    "returns": "int",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Lê o valor digital do pino. Requer modo DIGITAL_IN."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "int",
+        "annotation": "int",
+        "description": "`0` ou `1`."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "pwm",
+    "path": "roverlib.plugins.pin.interface.PinInterface.pwm",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 29,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "parameters": [
+     {
+      "name": "duty",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     },
+     {
+      "name": "frequency",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": "50.0"
+     }
+    ],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Inicia ou altera o sinal PWM. Requer modo PWM (por hardware) ou DIGITAL_OUT (por software)."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "duty",
+        "annotation": "float",
+        "description": "ciclo de trabalho, entre `0.0` (0 %) e `1.0` (100 %).",
+        "default": null
+       },
+       {
+        "name": "frequency",
+        "annotation": "float",
+        "description": "frequência em Hz. Padrão `50.0`.",
+        "default": "50.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "stop_pwm",
+    "path": "roverlib.plugins.pin.interface.PinInterface.stop_pwm",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 39,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Para o sinal PWM sem liberar o pino."
+     }
+    ]
+   },
+   {
+    "name": "release",
+    "path": "roverlib.plugins.pin.interface.PinInterface.release",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 43,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Libera o pino, com a saída em 0. Pode ser chamado mais de uma vez."
+     }
+    ]
+   },
+   {
+    "name": "protect",
+    "path": "roverlib.plugins.pin.interface.PinInterface.protect",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 47,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "parameters": [],
+    "returns": "bool",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Garante que o pino vá para 0 se o programa morrer sem chamar `release()`."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "bool",
+        "annotation": "bool",
+        "description": "True se a proteção está ativa."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "number",
+    "path": "roverlib.plugins.pin.interface.PinInterface.number",
+    "kind": "attribute",
+    "labels": [
+     "abstractmethod",
+     "property"
+    ],
+    "lineno": 58,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "annotation": "int",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Número BCM do pino."
+     }
+    ]
+   },
+   {
+    "name": "mode",
+    "path": "roverlib.plugins.pin.interface.PinInterface.mode",
+    "kind": "attribute",
+    "labels": [
+     "abstractmethod",
+     "property"
+    ],
+    "lineno": 63,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "annotation": null,
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Modo de operação configurado (`PinMode`)."
+     }
+    ]
+   },
+   {
+    "name": "active",
+    "path": "roverlib.plugins.pin.interface.PinInterface.active",
+    "kind": "attribute",
+    "labels": [
+     "abstractmethod",
+     "property"
+    ],
+    "lineno": 68,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "annotation": "bool",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "`True` se o pino está inicializado e não foi liberado."
+     }
+    ]
+   },
+   {
+    "name": "duty",
+    "path": "roverlib.plugins.pin.interface.PinInterface.duty",
+    "kind": "attribute",
+    "labels": [
+     "abstractmethod",
+     "property"
+    ],
+    "lineno": 73,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "annotation": "float",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Duty cycle atual (0.0–1.0)."
+     }
+    ]
+   },
+   {
+    "name": "frequency",
+    "path": "roverlib.plugins.pin.interface.PinInterface.frequency",
+    "kind": "attribute",
+    "labels": [
+     "abstractmethod",
+     "property"
+    ],
+    "lineno": 78,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "annotation": "float",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Frequência PWM atual em Hz."
+     }
+    ]
+   },
+   {
+    "name": "on",
+    "path": "roverlib.plugins.pin.interface.PinInterface.on",
+    "kind": "function",
+    "labels": [],
+    "lineno": 81,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Coloca o pino em nível alto (HIGH). Requer modo DIGITAL_OUT."
+     }
+    ]
+   },
+   {
+    "name": "off",
+    "path": "roverlib.plugins.pin.interface.PinInterface.off",
+    "kind": "function",
+    "labels": [],
+    "lineno": 85,
+    "filepath": "roverlib/plugins/pin/interface.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Coloca o pino em nível baixo (LOW). Requer modo DIGITAL_OUT."
      }
     ]
    }
@@ -4270,7 +6424,7 @@
   "path": "roverlib.plugins.pin.pin.gpio_base",
   "kind": "function",
   "labels": [],
-  "lineno": 109,
+  "lineno": 110,
   "filepath": "roverlib/plugins/pin/pin.py",
   "parameters": [],
   "returns": "int",
@@ -4306,7 +6460,7 @@
   "path": "roverlib.plugins.pin.pin.has_pio_pwm",
   "kind": "function",
   "labels": [],
-  "lineno": 125,
+  "lineno": 126,
   "filepath": "roverlib/plugins/pin/pin.py",
   "parameters": [
    {
@@ -4355,7 +6509,7 @@
   "path": "roverlib.plugins.pin.pin.is_raspberry_pi",
   "kind": "function",
   "labels": [],
-  "lineno": 72,
+  "lineno": 73,
   "filepath": "roverlib/plugins/pin/pin.py",
   "parameters": [],
   "returns": "bool",
@@ -4427,16 +6581,22 @@
     "kind": "positional or keyword",
     "annotation": "dict",
     "default": "None"
+   },
+   {
+    "name": "imu",
+    "kind": "positional or keyword",
+    "annotation": "dict",
+    "default": "None"
    }
   ],
   "docstring": [
    {
     "kind": "text",
-    "value": "Reúne os componentes do Rover em um único objeto:\n\n    rover.move    -> Robot (forward, backward, turn_left, turn_right, move, turn_degrees, stop)\n    rover.camera  -> Camera (Raspberry Pi) ou Webcam (PC)\n    rover.lidar   -> Lidar TF-Luna\n    rover.pan_tilt -> PanTilt (servos da câmera: PAN 360°, TILT 180°)\n\nSó são criados os componentes presentes na configuração. Acessar um componente\nnão configurado gera ComponentNotAvailable com a explicação do que falta."
+    "value": "Reúne os componentes do Rover em um único objeto:\n\n    rover.move    -> Robot (forward, backward, turn_left, turn_right, move, turn_degrees,\n                     set_velocity, stop)\n    rover.camera  -> Camera (Raspberry Pi) ou Webcam (PC)\n    rover.lidar   -> Lidar TF-Luna\n    rover.imu     -> giroscópio MPU6050 (quanto o Rover girou)\n    rover.pan_tilt -> PanTilt (servos da câmera: PAN 360°, TILT 180°)\n\nSó são criados os componentes presentes na configuração. Acessar um componente\nnão configurado gera ComponentNotAvailable com a explicação do que falta."
    },
    {
     "kind": "text",
-    "value": "Monta o Rover a partir de dicionários de configuração (as mesmas seções do config.yaml).\nPasse None para não usar o componente."
+    "value": "Monta o Rover a partir de dicionários de configuração (as mesmas seções do config.yaml).\nPasse None para não usar o componente.\n\nA câmera, o Lidar, o giroscópio e o pan-tilt são opcionais: se um deles falhar ao iniciar, um aviso\né exibido e o acesso a ele (`rover.camera`, por exemplo) gera `ComponentNotAvailable`.\nOs motores são diferentes: uma falha ao criá-los não é convertida em\n`ComponentNotAvailable`; o erro original é lançado pelo construtor."
    },
    {
     "kind": "parameters",
@@ -4444,13 +6604,13 @@
      {
       "name": "motors",
       "annotation": "dict",
-      "description": "right, left, calibration {right, left}, pwm_frequency, simulate",
+      "description": "right, left, calibration {right, left}, pwm_frequency, simulate, command_timeout,\n           min_power, max_speed, track_width",
       "default": "None"
      },
      {
       "name": "camera",
       "annotation": "dict",
-      "description": "width, height, fps, index, webcam, horizontal_flip, vertical_flip,\n           format, brightness, contrast, saturation",
+      "description": "width, height, fps, index, webcam, horizontal_flip, vertical_flip,\n           format, brightness, contrast, saturation, focus",
       "default": "None"
      },
      {
@@ -4462,8 +6622,24 @@
      {
       "name": "pan_tilt",
       "annotation": "dict",
-      "description": "address, simulate,\n             pan {channel, trim, invert, min, max, degrees_per_second, calibration_speed},\n             tilt {channel, min, max, center, invert, hold}",
+      "description": "address, simulate,\n             pan {channel, trim, invert, min, max, degrees_per_second,\n             calibration_speed, pulse},\n             tilt {channel, min, max, center, invert, hold, pulse}",
       "default": "None"
+     },
+     {
+      "name": "imu",
+      "annotation": "dict",
+      "description": "address, bus, gyro_range, axis, invert, simulate. O giroscópio é calibrado\n        aqui, por cerca de 1 s: o Rover precisa estar parado.",
+      "default": "None"
+     }
+    ]
+   },
+   {
+    "kind": "raises",
+    "value": [
+     {
+      "name": "",
+      "annotation": "MotorCreationError",
+      "description": "`motors` pede os motores reais (`simulate: false`), mas a GPIO\nnão está disponível. Outros erros ao criar os motores também são lançados\nsem conversão."
      }
     ]
    }
@@ -4476,7 +6652,7 @@
     "labels": [
      "classmethod"
     ],
-    "lineno": 99,
+    "lineno": 119,
     "filepath": "roverlib/rover.py",
     "parameters": [
      {
@@ -4490,7 +6666,43 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Cria o Rover a partir de um arquivo YAML.\n\nSeções reconhecidas (todas opcionais):\n\n    motors:\n      right: [17, 26]\n      left: [25, 16]\n      calibration: {right: 1, left: 1}\n      simulate: auto        # auto | true | false\n    camera:\n      width: 640\n      height: 480\n      fps: 30\n      webcam: auto          # auto | true | false\n    lidar:\n      port: /dev/ttyAMA0\n    pan_tilt:\n      pan: {channel: 0}     # servo 360°\n      tilt: {channel: 1}    # servo 180°\n\nPor compatibilidade com os exemplos, também aceita os motores em `gpio: motor:`."
+      "value": "Cria o Rover a partir de um arquivo YAML.\n\nSeções reconhecidas (todas opcionais):\n\n    motors:\n      right: [17, 26]\n      left: [25, 16]\n      calibration: {right: 1, left: 1}\n      simulate: auto        # auto | true | false\n    camera:\n      width: 640\n      height: 480\n      fps: 30\n      webcam: auto          # auto | true | false\n    lidar:\n      port: /dev/ttyAMA0\n    pan_tilt:\n      pan: {channel: 0}     # servo 360°\n      tilt: {channel: 1}    # servo 180°\n    imu:                    # giroscópio MPU6050\n      invert: false\n\nPor compatibilidade com os exemplos, também aceita os motores em `gpio: motor:`.\n\nUma seção ausente desliga o componente; uma seção vazia (por exemplo, `camera:`)\nusa os valores padrão. As chaves de cada seção estão descritas no construtor."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "path",
+        "annotation": "str | Path",
+        "description": "caminho do arquivo YAML. Padrão: `\"config.yaml\"`.",
+        "default": "'config.yaml'"
+       }
+      ]
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "Rover",
+        "annotation": null,
+        "description": "o Rover com os componentes configurados."
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "FileNotFoundError",
+        "description": "o arquivo `path` não existe."
+       },
+       {
+        "name": "",
+        "annotation": "MotorCreationError",
+        "description": "a seção `motors` pede os motores reais, mas a GPIO não está\ndisponível (veja o construtor)."
+       }
+      ]
      }
     ]
    },
@@ -4501,7 +6713,7 @@
     "labels": [
      "property"
     ],
-    "lineno": 260,
+    "lineno": 337,
     "filepath": "roverlib/rover.py",
     "annotation": "Robot",
     "value": null,
@@ -4519,7 +6731,7 @@
     "labels": [
      "property"
     ],
-    "lineno": 265,
+    "lineno": 342,
     "filepath": "roverlib/rover.py",
     "annotation": null,
     "value": null,
@@ -4537,7 +6749,7 @@
     "labels": [
      "property"
     ],
-    "lineno": 270,
+    "lineno": 347,
     "filepath": "roverlib/rover.py",
     "annotation": null,
     "value": null,
@@ -4549,13 +6761,31 @@
     ]
    },
    {
+    "name": "imu",
+    "path": "roverlib.rover.Rover.imu",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 352,
+    "filepath": "roverlib/rover.py",
+    "annotation": null,
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Giroscópio e acelerômetro MPU6050."
+     }
+    ]
+   },
+   {
     "name": "pan_tilt",
     "path": "roverlib.rover.Rover.pan_tilt",
     "kind": "attribute",
     "labels": [
      "property"
     ],
-    "lineno": 275,
+    "lineno": 357,
     "filepath": "roverlib/rover.py",
     "annotation": null,
     "value": null,
@@ -4571,7 +6801,7 @@
     "path": "roverlib.rover.Rover.has",
     "kind": "function",
     "labels": [],
-    "lineno": 279,
+    "lineno": 361,
     "filepath": "roverlib/rover.py",
     "parameters": [
      {
@@ -4585,7 +6815,7 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Indica se um componente ('move', 'camera', 'lidar' ou 'pan_tilt') está disponível."
+      "value": "Indica se um componente ('move', 'camera', 'lidar', 'imu' ou 'pan_tilt') está disponível."
      }
     ]
    },
@@ -4596,7 +6826,7 @@
     "labels": [
      "property"
     ],
-    "lineno": 284,
+    "lineno": 366,
     "filepath": "roverlib/rover.py",
     "annotation": "bool",
     "value": null,
@@ -4612,7 +6842,7 @@
     "path": "roverlib.rover.Rover.stop",
     "kind": "function",
     "labels": [],
-    "lineno": 290,
+    "lineno": 372,
     "filepath": "roverlib/rover.py",
     "parameters": [],
     "returns": null,
@@ -4628,7 +6858,7 @@
     "path": "roverlib.rover.Rover.cleanup",
     "kind": "function",
     "labels": [],
-    "lineno": 297,
+    "lineno": 379,
     "filepath": "roverlib/rover.py",
     "parameters": [],
     "returns": null,
@@ -4646,9 +6876,11 @@
   "path": "roverlib.plugins.lidar.lidar.Lidar",
   "kind": "class",
   "labels": [],
-  "lineno": 27,
+  "lineno": 31,
   "filepath": "roverlib/plugins/lidar/lidar.py",
-  "bases": [],
+  "bases": [
+   "LidarInterface"
+  ],
   "parameters": [
    {
     "name": "port",
@@ -4685,16 +6917,22 @@
     "kind": "positional or keyword",
     "annotation": "int",
     "default": "1"
+   },
+   {
+    "name": "max_age",
+    "kind": "positional or keyword",
+    "annotation": "float",
+    "default": "_MAX_AGE"
    }
   ],
   "docstring": [
    {
     "kind": "text",
-    "value": "Plugin do Lidar TF-Luna. Realiza sua configuração e controle.\n\nO TF-Luna mede a distância de um único ponto (à frente do sensor),\nentre 0,2 m e 8 m.\n\nExemplo:\n\n```python\nwith Lidar() as lidar:\n    print(lidar.get_distance())\n    if lidar.is_obstacle(30):\n        print(\"Obstáculo a menos de 30 cm!\")\n```"
+    "value": "Plugin do Lidar TF-Luna. Realiza sua configuração e controle.\n\nO TF-Luna mede a distância de um único ponto (à frente do sensor),\nentre 0,2 m e 8 m.\n\nAs leituras chegam por uma thread em segundo plano, iniciada por `start()`.\nLogo após `start()` ainda não há leitura: `get_distance()` devolve None,\n`is_obstacle()` devolve True (sem leitura, não dá para saber se o caminho está livre)\ne `get_read()` devolve (-1, -1, -1). Espere a primeira leitura (cerca de 0,1 s) antes\nde tomar decisões. O mesmo vale se o sensor parar de responder por mais de `max_age`\nsegundos; `is_responding()` diferencia esse caso de um obstáculo real.\n\nSe a temperatura do chip passar de 65 °C, a leitura é encerrada e a porta é\nfechada (como em `stop()`), com um aviso no terminal. A partir daí, não há leitura;\nchame `start()` de novo para voltar a ler.\n\nExemplo:\n\n```python\nimport time\n\nwith Lidar() as lidar:\n    time.sleep(0.1)     # espera a primeira leitura\n    print(lidar.get_distance())\n    if lidar.is_obstacle(30):\n        print(\"Obstáculo a menos de 30 cm!\")\n```"
    },
    {
     "kind": "text",
-    "value": "Realiza a configuração inicial do Lidar."
+    "value": "Realiza a configuração inicial do Lidar. A porta só é aberta em `start()`\n(ou ao entrar no bloco `with`)."
    },
    {
     "kind": "parameters",
@@ -4702,38 +6940,54 @@
      {
       "name": "port",
       "annotation": "str",
-      "description": "recebe o arquivo de dispositivo com os pinos da GPIO",
+      "description": "arquivo de dispositivo da porta serial em que o Lidar está ligado.\nPadrão `'/dev/ttyAMA0'` (UART dos pinos GPIO da Raspberry Pi).",
       "default": "'/dev/ttyAMA0'"
      },
      {
       "name": "baudrate",
       "annotation": "int",
-      "description": "Define a velocidade do sinal. Ambos os dispositivos devem trabalhar na mesma velocidade",
+      "description": "velocidade da comunicação, em bits por segundo. Deve ser a mesma\nconfigurada no sensor. Padrão 115200.",
       "default": "115200"
+     },
+     {
+      "name": "bytesize",
+      "annotation": "int",
+      "description": "quantidade de bits de dados em cada byte enviado. Padrão 8.",
+      "default": "8"
      },
      {
       "name": "parity",
       "annotation": "str",
-      "description": "Não adiciona bit de paridade",
+      "description": "bit de paridade: `'N'` (nenhum, padrão), `'E'` (par) ou `'O'` (ímpar).",
       "default": "'N'"
      },
      {
       "name": "stopbits",
       "annotation": "float",
-      "description": "Um bit de duração lógica alta ao final de cada pacote",
+      "description": "quantidade de bits de parada ao final de cada byte. Padrão 1.",
       "default": "1"
-     },
-     {
-      "name": "bytesize",
-      "annotation": "int",
-      "description": "Tamanho de cada pacote",
-      "default": "8"
      },
      {
       "name": "timeout",
       "annotation": "int",
-      "description": "Tempo máximo de espera pelo próximo pacote (segundos)",
+      "description": "tempo máximo de espera por dados em cada leitura, em segundos. Padrão 1.",
       "default": "1"
+     },
+     {
+      "name": "max_age",
+      "annotation": "float",
+      "description": "idade máxima de uma leitura, em segundos. Passado esse tempo sem um quadro\nnovo (cabo solto, sensor desligado), a leitura antiga deixa de valer. Padrão 0.2.",
+      "default": "_MAX_AGE"
+     }
+    ]
+   },
+   {
+    "kind": "raises",
+    "value": [
+     {
+      "name": "",
+      "annotation": "LidarNotAvailable",
+      "description": "a biblioteca `pyserial` não está instalada."
      }
     ]
    }
@@ -4744,14 +6998,24 @@
     "path": "roverlib.plugins.lidar.lidar.Lidar.start",
     "kind": "function",
     "labels": [],
-    "lineno": 92,
+    "lineno": 113,
     "filepath": "roverlib/plugins/lidar/lidar.py",
     "parameters": [],
     "returns": null,
     "docstring": [
      {
       "kind": "text",
-      "value": "Inicia o funcionamento do Lidar com as configurações estabelecidas"
+      "value": "Abre a porta serial e inicia a leitura em segundo plano.\n\nRetorna logo em seguida, antes da primeira leitura chegar (veja a descrição da classe)."
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "LidarNotStart",
+        "description": "a porta serial não pôde ser aberta (não existe, está ocupada\nou houve falha física)."
+       }
+      ]
      }
     ]
    },
@@ -4760,22 +7024,48 @@
     "path": "roverlib.plugins.lidar.lidar.Lidar.is_open",
     "kind": "function",
     "labels": [],
-    "lineno": 117,
+    "lineno": 145,
     "filepath": "roverlib/plugins/lidar/lidar.py",
     "parameters": [],
     "returns": null,
     "docstring": [
      {
       "kind": "text",
-      "value": "Verifica o estado do Lidar"
+      "value": "Verifica se a porta serial do Lidar está aberta."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "bool",
+        "annotation": null,
+        "description": "True se a porta estiver aberta; False se o Lidar não foi iniciado ou foi encerrado."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "is_responding",
+    "path": "roverlib.plugins.lidar.lidar.Lidar.is_responding",
+    "kind": "function",
+    "labels": [],
+    "lineno": 213,
+    "filepath": "roverlib/plugins/lidar/lidar.py",
+    "parameters": [],
+    "returns": "bool",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Indica se o sensor está enviando leituras (a última tem no máximo `max_age` segundos)."
      },
      {
       "kind": "returns",
       "value": [
        {
         "name": "",
-        "annotation": null,
-        "description": "Valor Bool: (True se ativo, false se nao)"
+        "annotation": "bool",
+        "description": "False antes da primeira leitura, com o cabo solto ou com o Lidar desligado."
        }
       ]
      }
@@ -4786,27 +7076,32 @@
     "path": "roverlib.plugins.lidar.lidar.Lidar.get_read",
     "kind": "function",
     "labels": [],
-    "lineno": 183,
+    "lineno": 223,
     "filepath": "roverlib/plugins/lidar/lidar.py",
     "parameters": [],
     "returns": null,
     "docstring": [
      {
       "kind": "text",
-      "value": "Getter das leituras do Lidar"
+      "value": "Devolve a última leitura completa do Lidar.\n\nNão lança erro se o Lidar não foi iniciado (diferente do `VirtualLidar`)."
      },
      {
       "kind": "returns",
       "value": [
        {
-        "name": "",
+        "name": "tuple",
         "annotation": null,
-        "description": "Distância da superfície (cm), força do sinal e temperatura do chip (°C)"
+        "description": "distância da superfície (cm), força do sinal e temperatura do chip (°C),"
        },
        {
         "name": "",
         "annotation": null,
-        "description": "Nessa ordem. Retorna (-1, -1, -1) enquanto nenhuma leitura foi feita."
+        "description": "nessa ordem. Retorna (-1, -1, -1) sem leitura recente: antes da primeira, ou se o"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "sensor parou de responder."
        }
       ]
      }
@@ -4817,7 +7112,7 @@
     "path": "roverlib.plugins.lidar.lidar.Lidar.get_distance",
     "kind": "function",
     "labels": [],
-    "lineno": 193,
+    "lineno": 236,
     "filepath": "roverlib/plugins/lidar/lidar.py",
     "parameters": [
      {
@@ -4839,7 +7134,7 @@
        {
         "name": "unit",
         "annotation": "str",
-        "description": "Unidade da distância: \"cm\" (padrão), \"m\" ou \"mm\"",
+        "description": "unidade da distância: `\"cm\"` (padrão), `\"m\"` ou `\"mm\"`.",
         "default": "'cm'"
        }
       ]
@@ -4850,56 +7145,27 @@
        {
         "name": "",
         "annotation": null,
-        "description": "A distância na unidade escolhida, ou None se ainda não houver leitura"
+        "description": "float | None: a distância na unidade escolhida, ou None se não houver"
        },
        {
         "name": "",
         "annotation": null,
-        "description": "ou se a leitura não for confiável (sinal fraco ou saturado)."
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "name": "is_obstacle",
-    "path": "roverlib.plugins.lidar.lidar.Lidar.is_obstacle",
-    "kind": "function",
-    "labels": [],
-    "lineno": 214,
-    "filepath": "roverlib/plugins/lidar/lidar.py",
-    "parameters": [
-     {
-      "name": "limit_cm",
-      "kind": "positional or keyword",
-      "annotation": "float",
-      "default": "30"
-     }
-    ],
-    "returns": "bool",
-    "docstring": [
-     {
-      "kind": "text",
-      "value": "Indica se existe um obstáculo à frente, mais perto que o limite."
-     },
-     {
-      "kind": "parameters",
-      "value": [
+        "description": "leitura recente (logo após `start()`, ou se o sensor parou de responder) ou se ela"
+       },
        {
-        "name": "limit_cm",
-        "annotation": "float",
-        "description": "Distância limite em centímetros (padrão: 30 cm)",
-        "default": "30"
+        "name": "",
+        "annotation": null,
+        "description": "não for confiável (sinal fraco ou saturado)."
        }
       ]
      },
      {
-      "kind": "returns",
+      "kind": "raises",
       "value": [
        {
         "name": "",
-        "annotation": "bool",
-        "description": "True se houver uma leitura válida menor ou igual ao limite, False caso contrário."
+        "annotation": "ValueError",
+        "description": "`unit` não é \"cm\", \"m\" nem \"mm\"."
        }
       ]
      }
@@ -4910,7 +7176,7 @@
     "path": "roverlib.plugins.lidar.lidar.Lidar.stop",
     "kind": "function",
     "labels": [],
-    "lineno": 227,
+    "lineno": 261,
     "filepath": "roverlib/plugins/lidar/lidar.py",
     "parameters": [],
     "returns": null,
@@ -4926,7 +7192,7 @@
     "path": "roverlib.plugins.lidar.lidar.Lidar.change_config",
     "kind": "function",
     "labels": [],
-    "lineno": 243,
+    "lineno": 278,
     "filepath": "roverlib/plugins/lidar/lidar.py",
     "parameters": [
      {
@@ -4948,7 +7214,7 @@
        {
         "name": "**settings",
         "annotation": null,
-        "description": "Configurações a alterar (ex.: timeout=2, baudrate=115200).\n         Sem argumentos, apenas retorna as configurações atuais.",
+        "description": "configurações a alterar (ex.: timeout=2, baudrate=115200).\nSem argumentos, apenas retorna as configurações atuais.",
         "default": "{}"
        }
       ]
@@ -4957,9 +7223,24 @@
       "kind": "returns",
       "value": [
        {
-        "name": "",
+        "name": "dict",
         "annotation": null,
-        "description": "dict com as configurações atuais (após a alteração)"
+        "description": "as configurações atuais (após a alteração)."
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "LidarNotStart",
+        "description": "o Lidar não foi iniciado, ou a porta falhou ao aplicar as configurações."
+       },
+       {
+        "name": "",
+        "annotation": "ValueError",
+        "description": "algum nome em `settings` não é uma configuração da porta serial."
        }
       ]
      }
@@ -4970,7 +7251,7 @@
     "path": "roverlib.plugins.lidar.lidar.Lidar.clean_in_buffer",
     "kind": "function",
     "labels": [],
-    "lineno": 270,
+    "lineno": 309,
     "filepath": "roverlib/plugins/lidar/lidar.py",
     "parameters": [],
     "returns": null,
@@ -4986,7 +7267,7 @@
     "path": "roverlib.plugins.lidar.lidar.Lidar.clean_out_buffer",
     "kind": "function",
     "labels": [],
-    "lineno": 277,
+    "lineno": 316,
     "filepath": "roverlib/plugins/lidar/lidar.py",
     "parameters": [],
     "returns": null,
@@ -5002,7 +7283,7 @@
     "path": "roverlib.plugins.lidar.lidar.Lidar.get_in_buffer",
     "kind": "function",
     "labels": [],
-    "lineno": 284,
+    "lineno": 323,
     "filepath": "roverlib/plugins/lidar/lidar.py",
     "parameters": [],
     "returns": null,
@@ -5015,9 +7296,9 @@
       "kind": "returns",
       "value": [
        {
-        "name": "in_buffer",
+        "name": "",
         "annotation": null,
-        "description": "Quantidade de bytes no buffer de entrada"
+        "description": "int | None: quantidade de bytes no buffer de entrada, ou None se o Lidar não estiver aberto."
        }
       ]
      }
@@ -5028,7 +7309,7 @@
     "path": "roverlib.plugins.lidar.lidar.Lidar.get_out_buffer",
     "kind": "function",
     "labels": [],
-    "lineno": 294,
+    "lineno": 333,
     "filepath": "roverlib/plugins/lidar/lidar.py",
     "parameters": [],
     "returns": null,
@@ -5041,9 +7322,9 @@
       "kind": "returns",
       "value": [
        {
-        "name": "out_buffer",
+        "name": "",
         "annotation": null,
-        "description": "Quantidade de bytes no buffer de saida"
+        "description": "int | None: quantidade de bytes no buffer de saída, ou None se o Lidar não estiver aberto."
        }
       ]
      }
@@ -5054,7 +7335,7 @@
     "path": "roverlib.plugins.lidar.lidar.Lidar.get_reads_until",
     "kind": "function",
     "labels": [],
-    "lineno": 304,
+    "lineno": 343,
     "filepath": "roverlib/plugins/lidar/lidar.py",
     "parameters": [
      {
@@ -5076,7 +7357,7 @@
        {
         "name": "quant",
         "annotation": "int",
-        "description": "Quantidade de bytes esperados para encerrar a leitura",
+        "description": "quantidade de bytes esperados para encerrar a leitura.",
         "default": null
        }
       ]
@@ -5085,9 +7366,9 @@
       "kind": "returns",
       "value": [
        {
-        "name": "",
+        "name": "bytes",
         "annotation": null,
-        "description": "Os bytes lidos até satisfeita a quantidade desejada"
+        "description": "os bytes lidos (podem ser menos que `quant` se o timeout acabar antes)."
        }
       ]
      },
@@ -5097,12 +7378,12 @@
        {
         "name": "",
         "annotation": "LidarNotStart",
-        "description": "RunTimeError pois o Lidar não foi iniciado corretamente"
+        "description": "o Lidar não foi iniciado."
        },
        {
         "name": "",
-        "annotation": "LidarNotRespond",
-        "description": "O Lidar foi iniciado, mas não envia nenhum dado"
+        "annotation": "LidarDoNotRespond",
+        "description": "o Lidar foi iniciado, mas nenhum byte chegou até o timeout."
        }
       ]
      }
@@ -5117,7 +7398,9 @@
   "labels": [],
   "lineno": 12,
   "filepath": "roverlib/plugins/lidar/virtual.py",
-  "bases": [],
+  "bases": [
+   "LidarInterface"
+  ],
   "parameters": [
    {
     "name": "distance",
@@ -5153,7 +7436,7 @@
   "docstring": [
    {
     "kind": "text",
-    "value": "Simula o Lidar TF-Luna. A distância \"medida\" é a que você definir:\n\n    lidar = VirtualLidar(distance=200)\n    lidar.start()\n    lidar.is_obstacle(30)     # False\n    lidar.set_distance(20)    # simula um obstáculo a 20 cm\n    lidar.is_obstacle(30)     # True"
+    "value": "Simula o Lidar TF-Luna. A distância \"medida\" é a que você definir:\n\n    lidar = VirtualLidar(distance=200)\n    lidar.start()\n    lidar.is_obstacle(30)     # False\n    lidar.set_distance(20)    # simula um obstáculo a 20 cm\n    lidar.is_obstacle(30)     # True\n\nComo no `Lidar` real, antes de `start()` e depois de `stop()` não há leitura: `get_read()`\ndevolve (-1, -1, -1), `get_distance()` devolve None e `is_obstacle()` devolve True. A única\ndiferença é que a leitura simulada está disponível logo após `start()`, sem esperar o\nprimeiro quadro."
    },
    {
     "kind": "parameters",
@@ -5197,7 +7480,7 @@
     "path": "roverlib.plugins.lidar.virtual.VirtualLidar.start",
     "kind": "function",
     "labels": [],
-    "lineno": 49,
+    "lineno": 46,
     "filepath": "roverlib/plugins/lidar/virtual.py",
     "parameters": [],
     "returns": null,
@@ -5213,7 +7496,7 @@
     "path": "roverlib.plugins.lidar.virtual.VirtualLidar.stop",
     "kind": "function",
     "labels": [],
-    "lineno": 54,
+    "lineno": 51,
     "filepath": "roverlib/plugins/lidar/virtual.py",
     "parameters": [],
     "returns": null,
@@ -5225,11 +7508,37 @@
     ]
    },
    {
+    "name": "is_open",
+    "path": "roverlib.plugins.lidar.virtual.VirtualLidar.is_open",
+    "kind": "function",
+    "labels": [],
+    "lineno": 55,
+    "filepath": "roverlib/plugins/lidar/virtual.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Indica se a simulação está ativa."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "bool",
+        "annotation": null,
+        "description": "True entre `start()` e `stop()`."
+       }
+      ]
+     }
+    ]
+   },
+   {
     "name": "set_distance",
     "path": "roverlib.plugins.lidar.virtual.VirtualLidar.set_distance",
     "kind": "function",
     "labels": [],
-    "lineno": 61,
+    "lineno": 64,
     "filepath": "roverlib/plugins/lidar/virtual.py",
     "parameters": [
      {
@@ -5249,7 +7558,40 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Define a distância (cm) que o Lidar simulado vai informar."
+      "value": "Define a distância que o Lidar simulado vai informar.\n\nPode ser chamado antes ou depois de `start()`."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "distance",
+        "annotation": "float",
+        "description": "distância simulada, em cm (é convertida para inteiro).",
+        "default": null
+       },
+       {
+        "name": "strength",
+        "annotation": "int",
+        "description": "nova força do sinal simulada. Se None, mantém a atual.",
+        "default": "None"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "is_responding",
+    "path": "roverlib.plugins.lidar.virtual.VirtualLidar.is_responding",
+    "kind": "function",
+    "labels": [],
+    "lineno": 79,
+    "filepath": "roverlib/plugins/lidar/virtual.py",
+    "parameters": [],
+    "returns": "bool",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "True enquanto a simulação está ativa."
      }
     ]
    },
@@ -5258,14 +7600,24 @@
     "path": "roverlib.plugins.lidar.virtual.VirtualLidar.get_read",
     "kind": "function",
     "labels": [],
-    "lineno": 68,
+    "lineno": 83,
     "filepath": "roverlib/plugins/lidar/virtual.py",
     "parameters": [],
     "returns": null,
     "docstring": [
      {
       "kind": "text",
-      "value": "Retorna (distância em cm, força do sinal, temperatura do chip)."
+      "value": "Devolve a leitura simulada."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "tuple",
+        "annotation": null,
+        "description": "(distância em cm, força do sinal, temperatura do chip em °C), ou\n(-1, -1, -1) se a simulação não está ativa, como no `Lidar` real."
+       }
+      ]
      }
     ]
    },
@@ -5274,7 +7626,7 @@
     "path": "roverlib.plugins.lidar.virtual.VirtualLidar.get_distance",
     "kind": "function",
     "labels": [],
-    "lineno": 74,
+    "lineno": 95,
     "filepath": "roverlib/plugins/lidar/virtual.py",
     "parameters": [
      {
@@ -5288,17 +7640,1139 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Distância em \"cm\", \"m\" ou \"mm\"; None se a leitura não for confiável."
+      "value": "Devolve a distância simulada."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "unit",
+        "annotation": "str",
+        "description": "unidade: `\"cm\"` (padrão), `\"m\"` ou `\"mm\"`.",
+        "default": "'cm'"
+       }
+      ]
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "float | None: a distância na unidade escolhida, ou None se ainda não houver"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "leitura (simulação parada) ou se ela não for confiável (força do sinal abaixo"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "de 100 ou igual a 65535, ou distância negativa)."
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "ValueError",
+        "description": "`unit` não é \"cm\", \"m\" nem \"mm\"."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.imu.mpu6050.MPU6050": {
+  "name": "MPU6050",
+  "path": "roverlib.plugins.imu.mpu6050.MPU6050",
+  "kind": "class",
+  "labels": [],
+  "lineno": 46,
+  "filepath": "roverlib/plugins/imu/mpu6050.py",
+  "bases": [
+   "ImuInterface"
+  ],
+  "parameters": [
+   {
+    "name": "address",
+    "kind": "positional or keyword",
+    "annotation": "int",
+    "default": "104"
+   },
+   {
+    "name": "bus",
+    "kind": "positional or keyword",
+    "annotation": "int",
+    "default": "1"
+   },
+   {
+    "name": "gyro_range",
+    "kind": "positional or keyword",
+    "annotation": "int",
+    "default": "500"
+   },
+   {
+    "name": "accel_range",
+    "kind": "positional or keyword",
+    "annotation": "int",
+    "default": "2"
+   },
+   {
+    "name": "rate",
+    "kind": "positional or keyword",
+    "annotation": "float",
+    "default": "100"
+   },
+   {
+    "name": "axis",
+    "kind": "positional or keyword",
+    "annotation": "str",
+    "default": "'z'"
+   },
+   {
+    "name": "invert",
+    "kind": "positional or keyword",
+    "annotation": "bool",
+    "default": "False"
+   },
+   {
+    "name": "max_age",
+    "kind": "positional or keyword",
+    "annotation": "float",
+    "default": "0.2"
+   },
+   {
+    "name": "calibration_seconds",
+    "kind": "positional or keyword",
+    "annotation": "float",
+    "default": "1.0"
+   }
+  ],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Giroscópio e acelerômetro MPU6050, ligado ao barramento I²C.\n\nAs leituras chegam por uma thread em segundo plano, que também soma o giro para calcular\n`get_yaw()`. Esse ângulo acumula um pequeno erro com o tempo: chame `reset_yaw()` antes de\ncada movimento que vai medir.\n\nExemplo:\n\n```python\nwith MPU6050() as imu:        # o Rover precisa estar parado: calibra por 1 s\n    print(imu.get_yaw())      # graus girados desde o início (positivo = direita)\n    print(imu.get_gyro())     # (x, y, z) em graus/s\n```"
+   },
+   {
+    "kind": "text",
+    "value": "Guarda a configuração. O sensor só é acessado em `start()` (ou ao entrar no bloco `with`)."
+   },
+   {
+    "kind": "parameters",
+    "value": [
+     {
+      "name": "address",
+      "annotation": "int",
+      "description": "endereço I²C: 0x68 (padrão) ou 0x69, com o pino AD0 em 3,3 V.",
+      "default": "104"
+     },
+     {
+      "name": "bus",
+      "annotation": "int",
+      "description": "barramento I²C. Padrão 1 (GPIO 2 e 3), o mesmo do PCA9685.",
+      "default": "1"
+     },
+     {
+      "name": "gyro_range",
+      "annotation": "int",
+      "description": "maior giro medido, em graus/s: 250, 500 (padrão), 1000 ou 2000.",
+      "default": "500"
+     },
+     {
+      "name": "accel_range",
+      "annotation": "int",
+      "description": "maior aceleração medida, em g: 2 (padrão), 4, 8 ou 16.",
+      "default": "2"
+     },
+     {
+      "name": "rate",
+      "annotation": "float",
+      "description": "leituras por segundo, de 10 a 200. Padrão 100.",
+      "default": "100"
+     },
+     {
+      "name": "axis",
+      "annotation": "str",
+      "description": "eixo do sensor que fica na vertical: `\"x\"`, `\"y\"` ou `\"z\"` (padrão, com a\nplaca deitada).",
+      "default": "'z'"
+     },
+     {
+      "name": "invert",
+      "annotation": "bool",
+      "description": "True se esse eixo aponta para baixo (placa de cabeça para baixo).",
+      "default": "False"
+     },
+     {
+      "name": "max_age",
+      "annotation": "float",
+      "description": "idade máxima de uma leitura, em segundos. Depois disso ela deixa de valer.",
+      "default": "0.2"
+     },
+     {
+      "name": "calibration_seconds",
+      "annotation": "float",
+      "description": "duração da calibração feita em `start()`.",
+      "default": "1.0"
+     }
+    ]
+   },
+   {
+    "kind": "raises",
+    "value": [
+     {
+      "name": "",
+      "annotation": "ImuNotAvailable",
+      "description": "a biblioteca `smbus2` não está instalada."
+     },
+     {
+      "name": "",
+      "annotation": "ValueError",
+      "description": "opção fora dos valores aceitos."
+     }
+    ]
+   }
+  ],
+  "members": [
+   {
+    "name": "start",
+    "path": "roverlib.plugins.imu.mpu6050.MPU6050.start",
+    "kind": "function",
+    "labels": [],
+    "lineno": 129,
+    "filepath": "roverlib/plugins/imu/mpu6050.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Configura o sensor, inicia as leituras e calibra o giroscópio (leva cerca de 1 s).\n\nMantenha o Rover parado até este método retornar. Chamar de novo não faz nada."
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "ImuNotAvailable",
+        "description": "o barramento I²C não existe ou o sensor não respondeu."
+       },
+       {
+        "name": "",
+        "annotation": "ImuMoving",
+        "description": "o Rover se mexeu durante a calibração."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "stop",
+    "path": "roverlib.plugins.imu.mpu6050.MPU6050.stop",
+    "kind": "function",
+    "labels": [],
+    "lineno": 162,
+    "filepath": "roverlib/plugins/imu/mpu6050.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Encerra as leituras e fecha o barramento. Pode ser chamado mais de uma vez."
+     }
+    ]
+   },
+   {
+    "name": "calibrate",
+    "path": "roverlib.plugins.imu.mpu6050.MPU6050.calibrate",
+    "kind": "function",
+    "labels": [],
+    "lineno": 278,
+    "filepath": "roverlib/plugins/imu/mpu6050.py",
+    "parameters": [
+     {
+      "name": "seconds",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": "1.0"
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Mede o erro do giroscópio parado (`bias`), que passa a ser descontado das leituras.\n\n`start()` já faz isto. Repita se o ângulo começar a andar sozinho com o Rover parado: o erro\nmuda com a temperatura do chip. O ângulo de `get_yaw()` volta a 0."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "seconds",
+        "annotation": "float",
+        "description": "duração da medição. O Rover não pode se mexer nesse tempo.",
+        "default": "1.0"
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "ImuMoving",
+        "description": "o Rover se mexeu durante a medição. A calibração anterior é mantida."
+       },
+       {
+        "name": "",
+        "annotation": "ImuNotStart",
+        "description": "as leituras não foram iniciadas, ou pararam."
+       },
+       {
+        "name": "",
+        "annotation": "ValueError",
+        "description": "`seconds` não é maior que zero."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "is_responding",
+    "path": "roverlib.plugins.imu.mpu6050.MPU6050.is_responding",
+    "kind": "function",
+    "labels": [],
+    "lineno": 323,
+    "filepath": "roverlib/plugins/imu/mpu6050.py",
+    "parameters": [],
+    "returns": "bool",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Indica se há leituras recentes (a última tem no máximo `max_age` segundos)."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "bool",
+        "annotation": "bool",
+        "description": "False antes de `start()`, depois de `stop()` ou com o sensor desconectado."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_gyro",
+    "path": "roverlib.plugins.imu.mpu6050.MPU6050.get_gyro",
+    "kind": "function",
+    "labels": [],
+    "lineno": 333,
+    "filepath": "roverlib/plugins/imu/mpu6050.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Velocidade de giro em cada eixo do sensor, já calibrada."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "tuple | None: `(x, y, z)` em graus por segundo, ou None sem leitura recente. O sentido segue"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "a regra da mão direita: com o eixo Z para cima, positivo é para a esquerda. Para o giro do"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "Rover, prefira `get_turn_rate()`."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_acceleration",
+    "path": "roverlib.plugins.imu.mpu6050.MPU6050.get_acceleration",
+    "kind": "function",
+    "labels": [],
+    "lineno": 346,
+    "filepath": "roverlib/plugins/imu/mpu6050.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Aceleração em cada eixo do sensor, incluindo a gravidade."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "tuple | None: `(x, y, z)` em g (parado e nivelado: cerca de `(0, 0, 1)`), ou None sem"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "leitura recente."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_temperature",
+    "path": "roverlib.plugins.imu.mpu6050.MPU6050.get_temperature",
+    "kind": "function",
+    "labels": [],
+    "lineno": 358,
+    "filepath": "roverlib/plugins/imu/mpu6050.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Temperatura do chip (não é a do ambiente)."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "float | None: temperatura em °C, ou None sem leitura recente."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_turn_rate",
+    "path": "roverlib.plugins.imu.mpu6050.MPU6050.get_turn_rate",
+    "kind": "function",
+    "labels": [],
+    "lineno": 369,
+    "filepath": "roverlib/plugins/imu/mpu6050.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Velocidade com que o Rover está girando."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "float | None: graus por segundo, positivo para a direita, ou None sem leitura recente."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_yaw",
+    "path": "roverlib.plugins.imu.mpu6050.MPU6050.get_yaw",
+    "kind": "function",
+    "labels": [],
+    "lineno": 380,
+    "filepath": "roverlib/plugins/imu/mpu6050.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Quanto o Rover girou desde `start()` ou o último `reset_yaw()`.\n\nNão volta a 0 ao completar uma volta: duas voltas para a direita dão 720."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "float | None: ângulo em graus, positivo para a direita. None sem leitura recente, ou se as"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "leituras falharam por mais de `max_age`: o giro desse intervalo é desconhecido, e o ângulo"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "só volta a valer depois de `reset_yaw()`."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reset_yaw",
+    "path": "roverlib.plugins.imu.mpu6050.MPU6050.reset_yaw",
+    "kind": "function",
+    "labels": [],
+    "lineno": 394,
+    "filepath": "roverlib/plugins/imu/mpu6050.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Faz a direção atual ser o 0 de `get_yaw()`."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.imu.virtual.VirtualImu": {
+  "name": "VirtualImu",
+  "path": "roverlib.plugins.imu.virtual.VirtualImu",
+  "kind": "class",
+  "labels": [],
+  "lineno": 11,
+  "filepath": "roverlib/plugins/imu/virtual.py",
+  "bases": [
+   "ImuInterface"
+  ],
+  "parameters": [
+   {
+    "name": "verbose",
+    "kind": "positional or keyword",
+    "annotation": "bool",
+    "default": "True"
+   },
+   {
+    "name": "_hardware_options",
+    "kind": "variadic keyword",
+    "annotation": null,
+    "default": "{}"
+   }
+  ],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Simula o MPU6050. O giro \"medido\" é o que você definir, e o ângulo avança com o tempo:\n\n    imu = VirtualImu()\n    imu.start()\n    imu.set_turn_rate(90)     # girando a 90 graus/s para a direita\n    time.sleep(1)\n    imu.get_yaw()             # cerca de 90\n\nComo no sensor real, antes de `start()` e depois de `stop()` as leituras são None. Ele não\nacompanha os motores simulados: `rover.move` não muda o ângulo."
+   },
+   {
+    "kind": "parameters",
+    "value": [
+     {
+      "name": "verbose",
+      "annotation": "bool",
+      "description": "se True, imprime quando o giro simulado muda.",
+      "default": "True"
+     },
+     {
+      "name": "**_hardware_options",
+      "annotation": null,
+      "description": "opções do MPU6050 (address, bus...), aceitas e ignoradas.",
+      "default": "{}"
+     }
+    ]
+   }
+  ],
+  "members": [
+   {
+    "name": "start",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.start",
+    "kind": "function",
+    "labels": [],
+    "lineno": 42,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Inicia a simulação, com o ângulo em 0. Chamar de novo não faz nada."
+     }
+    ]
+   },
+   {
+    "name": "stop",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.stop",
+    "kind": "function",
+    "labels": [],
+    "lineno": 49,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Encerra a simulação. Pode ser chamado mais de uma vez."
+     }
+    ]
+   },
+   {
+    "name": "is_responding",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.is_responding",
+    "kind": "function",
+    "labels": [],
+    "lineno": 53,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [],
+    "returns": "bool",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Indica se a simulação está ativa."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "bool",
+        "annotation": "bool",
+        "description": "True entre `start()` e `stop()`."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "calibrate",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.calibrate",
+    "kind": "function",
+    "labels": [],
+    "lineno": 62,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [
+     {
+      "name": "seconds",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": "1.0"
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Zera o ângulo, como no sensor real, mas sem esperar."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "seconds",
+        "annotation": "float",
+        "description": "ignorado.",
+        "default": "1.0"
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "ImuNotStart",
+        "description": "a simulação não foi iniciada."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "set_turn_rate",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.set_turn_rate",
+    "kind": "function",
+    "labels": [],
+    "lineno": 78,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [
+     {
+      "name": "rate",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Define a velocidade com que o Rover simulado está girando. O ângulo avança a partir de agora."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "rate",
+        "annotation": "float",
+        "description": "graus por segundo, positivo para a direita. 0 para o giro.",
+        "default": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "set_yaw",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.set_yaw",
+    "kind": "function",
+    "labels": [],
+    "lineno": 91,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [
+     {
+      "name": "yaw",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Define o ângulo atual, sem esperar o giro acontecer."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "yaw",
+        "annotation": "float",
+        "description": "ângulo em graus, positivo para a direita.",
+        "default": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "set_acceleration",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.set_acceleration",
+    "kind": "function",
+    "labels": [],
+    "lineno": 100,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [
+     {
+      "name": "x",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     },
+     {
+      "name": "y",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     },
+     {
+      "name": "z",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Define a aceleração simulada."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "x",
+        "annotation": "float",
+        "description": "eixo X, em g.",
+        "default": null
+       },
+       {
+        "name": "y",
+        "annotation": "float",
+        "description": "eixo Y, em g.",
+        "default": null
+       },
+       {
+        "name": "z",
+        "annotation": "float",
+        "description": "eixo Z, em g (1 com o Rover parado e nivelado).",
+        "default": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_gyro",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.get_gyro",
+    "kind": "function",
+    "labels": [],
+    "lineno": 116,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Giro simulado em cada eixo, com o eixo Z para cima."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "tuple | None: `(x, y, z)` em graus por segundo (z positivo = esquerda), ou None com a"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "simulação parada."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_acceleration",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.get_acceleration",
+    "kind": "function",
+    "labels": [],
+    "lineno": 126,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Aceleração simulada."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "tuple | None: `(x, y, z)` em g, ou None com a simulação parada."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_temperature",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.get_temperature",
+    "kind": "function",
+    "labels": [],
+    "lineno": 135,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Temperatura simulada do chip."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "float | None: sempre 30 °C, ou None com a simulação parada."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_turn_rate",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.get_turn_rate",
+    "kind": "function",
+    "labels": [],
+    "lineno": 144,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Giro simulado do Rover."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "float | None: graus por segundo, positivo para a direita, ou None com a simulação parada."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_yaw",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.get_yaw",
+    "kind": "function",
+    "labels": [],
+    "lineno": 153,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Ângulo simulado desde `start()` ou o último `reset_yaw()`."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "float | None: graus, positivo para a direita, ou None com a simulação parada."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reset_yaw",
+    "path": "roverlib.plugins.imu.virtual.VirtualImu.reset_yaw",
+    "kind": "function",
+    "labels": [],
+    "lineno": 162,
+    "filepath": "roverlib/plugins/imu/virtual.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Faz a direção atual ser o 0 de `get_yaw()`."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.lidar.interface.LidarInterface": {
+  "name": "LidarInterface",
+  "path": "roverlib.plugins.lidar.interface.LidarInterface",
+  "kind": "class",
+  "labels": [],
+  "lineno": 4,
+  "filepath": "roverlib/plugins/lidar/interface.py",
+  "bases": [
+   "ABC"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Sensor de distância de um ponto, à frente do Rover.\n\nSem leitura recente, `get_distance()` devolve None e `is_obstacle()` devolve True: se não dá\npara saber se o caminho está livre, o Rover deve parar."
+   }
+  ],
+  "members": [
+   {
+    "name": "start",
+    "path": "roverlib.plugins.lidar.interface.LidarInterface.start",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 12,
+    "filepath": "roverlib/plugins/lidar/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Inicia as leituras."
+     }
+    ]
+   },
+   {
+    "name": "stop",
+    "path": "roverlib.plugins.lidar.interface.LidarInterface.stop",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 16,
+    "filepath": "roverlib/plugins/lidar/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Encerra as leituras. Pode ser chamado mais de uma vez."
+     }
+    ]
+   },
+   {
+    "name": "is_open",
+    "path": "roverlib.plugins.lidar.interface.LidarInterface.is_open",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 20,
+    "filepath": "roverlib/plugins/lidar/interface.py",
+    "parameters": [],
+    "returns": "bool",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Indica se o sensor foi iniciado."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "bool",
+        "annotation": "bool",
+        "description": "True entre `start()` e `stop()`."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "is_responding",
+    "path": "roverlib.plugins.lidar.interface.LidarInterface.is_responding",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 29,
+    "filepath": "roverlib/plugins/lidar/interface.py",
+    "parameters": [],
+    "returns": "bool",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Indica se há leituras recentes do sensor."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "bool",
+        "annotation": "bool",
+        "description": "False antes da primeira leitura, com o cabo solto ou com o sensor desligado."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_read",
+    "path": "roverlib.plugins.lidar.interface.LidarInterface.get_read",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 38,
+    "filepath": "roverlib/plugins/lidar/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Última leitura completa."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "tuple",
+        "annotation": null,
+        "description": "(distância em cm, força do sinal, temperatura do chip em °C), ou (-1, -1, -1) sem"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "leitura recente."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_distance",
+    "path": "roverlib.plugins.lidar.interface.LidarInterface.get_distance",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 48,
+    "filepath": "roverlib/plugins/lidar/interface.py",
+    "parameters": [
+     {
+      "name": "unit",
+      "kind": "positional or keyword",
+      "annotation": "str",
+      "default": "'cm'"
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Distância medida."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "unit",
+        "annotation": "str",
+        "description": "unidade: `\"cm\"` (padrão), `\"m\"` ou `\"mm\"`.",
+        "default": "'cm'"
+       }
+      ]
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "float | None: a distância, ou None sem leitura recente ou confiável."
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "ValueError",
+        "description": "`unit` não é \"cm\", \"m\" nem \"mm\"."
+       }
+      ]
      }
     ]
    },
    {
     "name": "is_obstacle",
-    "path": "roverlib.plugins.lidar.virtual.VirtualLidar.is_obstacle",
+    "path": "roverlib.plugins.lidar.interface.LidarInterface.is_obstacle",
     "kind": "function",
     "labels": [],
-    "lineno": 84,
-    "filepath": "roverlib/plugins/lidar/virtual.py",
+    "lineno": 63,
+    "filepath": "roverlib/plugins/lidar/interface.py",
     "parameters": [
      {
       "name": "limit_cm",
@@ -5311,7 +8785,341 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "True se houver uma leitura válida menor ou igual ao limite."
+      "value": "Indica se existe um obstáculo à frente, mais perto que o limite.\n\nSe o sensor não está respondendo, também retorna True: sem leitura não dá para saber\nse o caminho está livre, e o Rover deve parar. Use `is_responding()` para diferenciar."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "limit_cm",
+        "annotation": "float",
+        "description": "distância limite, em centímetros. Padrão 30.",
+        "default": "30"
+       }
+      ]
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "bool",
+        "annotation": "bool",
+        "description": "True se houver uma leitura válida menor ou igual ao limite, ou nenhuma leitura"
+       },
+       {
+        "name": "",
+        "annotation": "bool",
+        "description": "recente. False caso contrário, inclusive com sinal fraco (em geral, nada no alcance)."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.imu.interface.ImuInterface": {
+  "name": "ImuInterface",
+  "path": "roverlib.plugins.imu.interface.ImuInterface",
+  "kind": "class",
+  "labels": [],
+  "lineno": 4,
+  "filepath": "roverlib/plugins/imu/interface.py",
+  "bases": [
+   "ABC"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Sensor de movimento: giroscópio (giro) e acelerômetro.\n\nConvenções que toda implementação segue:\n\n- `get_yaw()` e `get_turn_rate()` são **positivos para a direita**, como em\n  `rover.move.turn_degrees()` e `rover.pan_tilt.pan_to()`.\n- `get_gyro()` e `get_acceleration()` devolvem os eixos do sensor sem tratamento de sentido: o\n  giro segue a regra da mão direita (com o eixo Z para cima, positivo é para a *esquerda*).\n- Sem leitura recente, os métodos devolvem None. O programa nunca recebe um valor velho."
+   }
+  ],
+  "members": [
+   {
+    "name": "start",
+    "path": "roverlib.plugins.imu.interface.ImuInterface.start",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 17,
+    "filepath": "roverlib/plugins/imu/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Inicia as leituras. O Rover precisa estar parado: é aqui que o giroscópio é calibrado."
+     }
+    ]
+   },
+   {
+    "name": "stop",
+    "path": "roverlib.plugins.imu.interface.ImuInterface.stop",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 21,
+    "filepath": "roverlib/plugins/imu/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Encerra as leituras. Pode ser chamado mais de uma vez."
+     }
+    ]
+   },
+   {
+    "name": "is_responding",
+    "path": "roverlib.plugins.imu.interface.ImuInterface.is_responding",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 25,
+    "filepath": "roverlib/plugins/imu/interface.py",
+    "parameters": [],
+    "returns": "bool",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Indica se há leituras recentes do sensor."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "bool",
+        "annotation": "bool",
+        "description": "False antes de `start()`, depois de `stop()` ou se o sensor parou de responder."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "calibrate",
+    "path": "roverlib.plugins.imu.interface.ImuInterface.calibrate",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 34,
+    "filepath": "roverlib/plugins/imu/interface.py",
+    "parameters": [
+     {
+      "name": "seconds",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": "1.0"
+     }
+    ],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Mede o erro do giroscópio parado, que passa a ser descontado das leituras.\n\nO ângulo de `get_yaw()` volta a 0."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "seconds",
+        "annotation": "float",
+        "description": "duração da medição. O Rover não pode se mexer nesse tempo.",
+        "default": "1.0"
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "ImuMoving",
+        "description": "o sensor se mexeu durante a medição."
+       },
+       {
+        "name": "",
+        "annotation": "ImuNotStart",
+        "description": "as leituras não foram iniciadas, ou pararam."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_gyro",
+    "path": "roverlib.plugins.imu.interface.ImuInterface.get_gyro",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 49,
+    "filepath": "roverlib/plugins/imu/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Velocidade de giro em cada eixo do sensor."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "tuple | None: `(x, y, z)` em graus por segundo, já calibrada, ou None sem leitura recente."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_acceleration",
+    "path": "roverlib.plugins.imu.interface.ImuInterface.get_acceleration",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 58,
+    "filepath": "roverlib/plugins/imu/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Aceleração em cada eixo do sensor, incluindo a gravidade."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "tuple | None: `(x, y, z)` em g (parado e nivelado: cerca de `(0, 0, 1)`), ou None sem"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "leitura recente."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_temperature",
+    "path": "roverlib.plugins.imu.interface.ImuInterface.get_temperature",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 68,
+    "filepath": "roverlib/plugins/imu/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Temperatura do chip (não é a do ambiente)."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "float | None: temperatura em °C, ou None sem leitura recente."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_turn_rate",
+    "path": "roverlib.plugins.imu.interface.ImuInterface.get_turn_rate",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 77,
+    "filepath": "roverlib/plugins/imu/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Velocidade com que o Rover está girando."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "float | None: graus por segundo, positivo para a direita, ou None sem leitura recente."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "get_yaw",
+    "path": "roverlib.plugins.imu.interface.ImuInterface.get_yaw",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 86,
+    "filepath": "roverlib/plugins/imu/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Quanto o Rover girou desde `start()` ou o último `reset_yaw()`.\n\nNão volta a 0 ao completar uma volta: duas voltas para a direita dão 720."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "",
+        "annotation": null,
+        "description": "float | None: ângulo em graus, positivo para a direita. None sem leitura recente, ou se as"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "leituras falharam por um tempo: o giro desse intervalo é desconhecido, e o ângulo só volta"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "a valer depois de `reset_yaw()`."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reset_yaw",
+    "path": "roverlib.plugins.imu.interface.ImuInterface.reset_yaw",
+    "kind": "function",
+    "labels": [
+     "abstractmethod"
+    ],
+    "lineno": 99,
+    "filepath": "roverlib/plugins/imu/interface.py",
+    "parameters": [],
+    "returns": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Faz a direção atual ser o 0 de `get_yaw()`."
      }
     ]
    }
@@ -5432,12 +9240,31 @@
       ]
      },
      {
+      "kind": "text",
+      "value": "Atenção: `default` só é usado quando a seção não existe no arquivo. Uma seção\npresente mas vazia (por exemplo, a linha `camera:` sem nada abaixo) devolve None,\ne não `default`. Para sempre receber um dicionário, use `config.get(\"camera\") or {}`."
+     },
+     {
       "kind": "returns",
       "value": [
        {
         "name": "",
         "annotation": null,
-        "description": "O valor da seção (normalmente um dicionário), ou `default`."
+        "description": "O valor da seção (normalmente um dicionário), None se a seção estiver vazia,"
+       },
+       {
+        "name": "",
+        "annotation": null,
+        "description": "ou `default` se ela não existir."
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "FileNotFoundError",
+        "description": "o arquivo não existe."
        }
       ]
      }
@@ -5448,7 +9275,7 @@
     "path": "roverlib.utils.config_manager.Config.setConfig",
     "kind": "function",
     "labels": [],
-    "lineno": 58,
+    "lineno": 66,
     "filepath": "roverlib/utils/config_manager.py",
     "parameters": [
      {
@@ -5472,6 +9299,16 @@
         "annotation": "dict",
         "description": "seções a gravar, por exemplo `{\"pid\": {\"kp\": 0.5}}`.",
         "default": null
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "FileNotFoundError",
+        "description": "o arquivo não existe (ele é lido antes da gravação, então\n`setConfig` não cria um arquivo novo)."
        }
       ]
      }
@@ -5513,7 +9350,7 @@
   "docstring": [
    {
     "kind": "text",
-    "value": "O hardware, ou a biblioteca que o acessa, não está disponível neste computador.\n\nAcontece, por exemplo, ao exigir o hardware (`simulate=False`) rodando no PC.\nCada plugin tem a sua versão: `PinNotAvailable`, `MotorCreationError`,\n`CameraNotAvailable`, `LidarNotAvailable` e `PCANotAvailable`."
+    "value": "O hardware, ou a biblioteca que o acessa, não está disponível neste computador.\n\nAcontece, por exemplo, ao exigir o hardware (`simulate=False`) rodando no PC.\nCada plugin tem a sua versão: `PinNotAvailable`, `MotorCreationError`,\n`CameraNotAvailable`, `LidarNotAvailable`, `PCANotAvailable` e `ImuNotAvailable`."
    }
   ],
   "members": []
@@ -5715,7 +9552,7 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Separa os pixels de uma cor: a máscara fica branca (255) onde está a cor e preta (0) no resto.\n\nA imagem é convertida para HSV e filtrada por dois intervalos de cor, porque o vermelho\nfica nas duas pontas da escala de matiz (0–10 e 170–180). Depois, a máscara é limpa\n(remoção de ruído, preenchimento de buracos) e suavizada.\n\nPor padrão, segmenta o **vermelho**. Para outra cor, passe os intervalos HSV do OpenCV\n(matiz 0–180, saturação e valor 0–255); por exemplo, para azul use\n`low_color1=(100, 120, 70), upper_color1=(130, 255, 255)` e repita os mesmos valores no segundo par."
+      "value": "Separa os pixels de uma cor: a máscara fica branca onde está a cor e preta no resto.\n\nA imagem é convertida para HSV e filtrada por dois intervalos de cor, porque o vermelho\nfica nas duas pontas da escala de matiz (0–10 e 170–180). Depois, a máscara é limpa\n(remoção de ruído, preenchimento de buracos) e suavizada com um desfoque gaussiano.\n\nPor causa do desfoque, a máscara não é só 0 e 255: as bordas das regiões ficam com\ntons de cinza intermediários. Se precisar de uma máscara binária (só 0 e 255), aplique\num limiar, por exemplo `cv2.threshold(mascara, 127, 255, cv2.THRESH_BINARY)`.\n\nPor padrão, segmenta o **vermelho**. Para outra cor, passe os intervalos HSV do OpenCV\n(matiz 0–180, saturação e valor 0–255); por exemplo, para azul use\n`low_color1=(100, 120, 70), upper_color1=(130, 255, 255)` e repita os mesmos valores no segundo par."
      },
      {
       "kind": "parameters",
@@ -5771,7 +9608,7 @@
     "labels": [
      "classmethod"
     ],
-    "lineno": 120,
+    "lineno": 124,
     "filepath": "roverlib/modules/processing/processing_image.py",
     "parameters": [
      {
@@ -5864,7 +9701,7 @@
        {
         "name": "",
         "annotation": null,
-        "description": "numpy.ndarray: máscara do mesmo tamanho da imagem (branco = cor encontrada)."
+        "description": "numpy.ndarray: máscara em tons de cinza, do mesmo tamanho da imagem (branco = cor\nencontrada; as bordas têm tons intermediários, como em `color_segmentation()`)."
        }
       ]
      }
@@ -5877,7 +9714,7 @@
     "labels": [
      "classmethod"
     ],
-    "lineno": 156,
+    "lineno": 161,
     "filepath": "roverlib/modules/processing/processing_image.py",
     "parameters": [
      {
@@ -6214,7 +10051,7 @@
        {
         "name": "tuple",
         "annotation": null,
-        "description": "`(desvio, frame_processado)`. `desvio` vai de -1.0 (linha toda à esquerda)\na 1.0 (toda à direita); 0.0 significa linha centralizada ou não encontrada.\n`frame_processado` é uma cópia com as marcações, para visualização."
+        "description": "`(desvio, frame_processado)`. `desvio` vai de -1.0 (linha toda à esquerda)\na 1.0 (toda à direita); 0.0 significa linha centralizada ou não encontrada.\n`frame_processado` é uma cópia com as marcações, para visualização.\nSe `frame` for None (por exemplo, falha na captura), devolve `(0.0, None)`:\nverifique `frame_processado` antes de mostrá-lo com `cv2.imshow()`."
        }
       ]
      }
@@ -6225,7 +10062,7 @@
     "path": "roverlib.modules.vision.visionModule.VisionModule.detect_obstacle",
     "kind": "function",
     "labels": [],
-    "lineno": 188,
+    "lineno": 190,
     "filepath": "roverlib/modules/vision/visionModule.py",
     "parameters": [
      {
@@ -6282,7 +10119,7 @@
        {
         "name": "tuple",
         "annotation": null,
-        "description": "`(detectado, frame_processado)`. `detectado` é True se houver obstáculo;\n`frame_processado` é uma cópia com o objeto marcado, para visualização."
+        "description": "`(detectado, frame_processado)`. `detectado` é True se houver obstáculo;\n`frame_processado` é uma cópia com o objeto marcado, para visualização.\nSe `frame` for None (por exemplo, falha na captura), devolve `(False, None)`:\nverifique `frame_processado` antes de mostrá-lo com `cv2.imshow()`."
        }
       ]
      }
