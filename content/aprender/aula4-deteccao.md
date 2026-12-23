@@ -132,7 +132,7 @@ Com uma webcam ou no Rover, mostre uma bola ou tampa **vermelha** à câmera. O 
 ## No Rover
 
 - Use um objeto vermelho e fosco; superfícies brilhantes criam reflexos brancos que viram buracos na máscara.
-- Objetos muito próximos ficam desfocados: a câmera do Rover tem autofoco (veja o exemplo `continuousFocus`).
+- Objetos muito próximos podem ficar desfocados. Para uma distância conhecida, fixe o foco com a opção `focus` do `config.yaml` (veja [Câmera e foco](../camera.md)).
 - O tamanho aparente (raio em pixels) diminui com a distância: ele serve para estimar a distância ao objeto, como faz o exemplo `folowCircle`.
 
 ## Para saber mais

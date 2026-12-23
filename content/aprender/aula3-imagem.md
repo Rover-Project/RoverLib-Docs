@@ -109,7 +109,7 @@ Com uma webcam (ou no Rover), o script mostra a máscara ao vivo e controles des
 
 ## No Rover
 
-- A câmera do Rover (Arducam IMX519) tem foco automático; para objetos próximos, use a `AfCamera` ou o exemplo `continuousFocus`.
+- A câmera do Rover (Arducam IMX519) tem foco automático e contínuo. Se a imagem oscilar enquanto a lente se ajusta, trave o foco com `rover.camera.focus_time(3)` ou fixe-o com a opção `focus` do `config.yaml` (veja [Câmera e foco](../camera.md)).
 - O ajuste `brightness` da câmera soma um valor fixo a cada pixel: valores pequenos (±0,1) já mudam bastante a segmentação.
 - Os frames chegam em BGR: confira com um objeto vermelho, que deve aparecer branco na máscara.
 

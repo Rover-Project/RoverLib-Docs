@@ -80,6 +80,10 @@ python -c "from roverlib.plugins.pin import HARDWARE_AVAILABLE, gpio_base; print
 
 O segundo comando deve imprimir `True 571` na Raspberry Pi 5 (`True 512` na Pi 4): o módulo de GPIO foi compilado e encontrou os pinos. Se der erro ou `False`, os motores serão simulados; veja [Problemas comuns](#problemas-comuns).
 
+### PWM por hardware nos motores (opcional)
+
+Na Raspberry Pi 5, o sinal dos motores pode ser gerado pelo hardware, sem gastar CPU e sem mudar a fiação. O passo a passo está em [PWM dos motores](pwm-motores.md).
+
 ### Servos da câmera (PCA9685)
 
 Os servos do pan-tilt usam o barramento I²C. Ative-o em `sudo raspi-config` → *Interface Options* → *I2C* e confira se o PCA9685 aparece no endereço `0x40`:

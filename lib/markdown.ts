@@ -142,7 +142,7 @@ function rehypeDocs(options: { file: string }) {
           properties: { className: ["table-wrap"] },
           children: [node],
         };
-        return SKIP;
+        return index; // visita o contêiner, para tratar também os links dentro da tabela
       }
     });
 

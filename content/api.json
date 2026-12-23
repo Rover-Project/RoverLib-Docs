@@ -4,7 +4,7 @@
   "path": "roverlib.plugins.camera.factory.open_camera",
   "kind": "function",
   "labels": [],
-  "lineno": 14,
+  "lineno": 26,
   "filepath": "roverlib/plugins/camera/factory.py",
   "parameters": [
    {
@@ -35,6 +35,12 @@
     "name": "use_webcam",
     "kind": "positional or keyword",
     "annotation": "bool",
+    "default": "None"
+   },
+   {
+    "name": "focus",
+    "kind": "positional or keyword",
+    "annotation": null,
     "default": "None"
    },
    {
@@ -84,6 +90,12 @@
       "default": "None"
      },
      {
+      "name": "focus",
+      "annotation": "str | float",
+      "description": "foco, em câmeras com autofoco (IMX519, Camera Module 3).\n`\"continuous\"` (o mesmo que None, padrão) ajusta o tempo todo; `\"manual\"` deixa a lente\nparada; um número fixa a lente nessa posição, em dioptrias (1 / distância em metros).\nIgnorado pela webcam e pelas câmeras de foco fixo.",
+      "default": "None"
+     },
+     {
       "name": "**picamera_options",
       "annotation": null,
       "description": "opções extras da `Camera` (ex.: `horizontalFlip=True`,\n`verticalFlip=True`). Ignoradas quando a webcam é usada.",
@@ -97,7 +109,7 @@
      {
       "name": "",
       "annotation": null,
-      "description": "Camera | Webcam: a câmera já iniciada. As duas têm `get_frame()` (frames em BGR),\n`start()`, `stop()` e `cleanup()`."
+      "description": "AfCamera | Webcam: a câmera já iniciada. As duas têm `get_frame()` (frames em BGR),\n`start()`, `stop()` e `cleanup()`. A `AfCamera` é uma `Camera` com controle de foco."
      }
     ]
    },
@@ -108,6 +120,11 @@
       "name": "",
       "annotation": "CameraNotAvailable",
       "description": "`use_webcam=False` fora da Raspberry Pi."
+     },
+     {
+      "name": "",
+      "annotation": "ValueError",
+      "description": "`focus` inválido."
      }
     ]
    },
@@ -317,7 +334,7 @@
      },
      {
       "kind": "text",
-      "value": "Para voltar à exposição automática, use `enable_exposure()`."
+      "value": "Para voltar à exposição automática, use `enable_exposure()`.\n\nAtenção: o nome do primeiro parâmetro é escrito `expousure_us` (com \"ou\"). Se for\npassá-lo pelo nome, use essa grafia: `cam.set_exposure(expousure_us=10000, gain=1.0)`."
      }
     ]
    },
@@ -326,7 +343,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.enable_exposure",
     "kind": "function",
     "labels": [],
-    "lineno": 148,
+    "lineno": 151,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [],
     "returns": null,
@@ -342,7 +359,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.set_FPS",
     "kind": "function",
     "labels": [],
-    "lineno": 156,
+    "lineno": 159,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [
      {
@@ -376,7 +393,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.set_brightness",
     "kind": "function",
     "labels": [],
-    "lineno": 167,
+    "lineno": 170,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [
      {
@@ -420,7 +437,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.set_contrast",
     "kind": "function",
     "labels": [],
-    "lineno": 191,
+    "lineno": 194,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [
      {
@@ -464,7 +481,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.set_saturation",
     "kind": "function",
     "labels": [],
-    "lineno": 213,
+    "lineno": 216,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [
      {
@@ -508,7 +525,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.set_region_interest",
     "kind": "function",
     "labels": [],
-    "lineno": 234,
+    "lineno": 237,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [
      {
@@ -546,7 +563,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.clear_region_interest",
     "kind": "function",
     "labels": [],
-    "lineno": 246,
+    "lineno": 249,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [],
     "returns": null,
@@ -562,7 +579,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.set_format",
     "kind": "function",
     "labels": [],
-    "lineno": 250,
+    "lineno": 253,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [
      {
@@ -610,7 +627,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.get_frame",
     "kind": "function",
     "labels": [],
-    "lineno": 271,
+    "lineno": 274,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [],
     "returns": null,
@@ -646,7 +663,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.get_frame_time",
     "kind": "function",
     "labels": [],
-    "lineno": 294,
+    "lineno": 297,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [],
     "returns": null,
@@ -672,7 +689,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.get_picture",
     "kind": "function",
     "labels": [],
-    "lineno": 304,
+    "lineno": 307,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [
      {
@@ -716,7 +733,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.get_video",
     "kind": "function",
     "labels": [],
-    "lineno": 332,
+    "lineno": 335,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [
      {
@@ -730,13 +747,19 @@
       "kind": "positional or keyword",
       "annotation": "float",
       "default": null
+     },
+     {
+      "name": "preview",
+      "kind": "positional or keyword",
+      "annotation": "bool",
+      "default": "True"
      }
     ],
     "returns": null,
     "docstring": [
      {
       "kind": "text",
-      "value": "Grava um vídeo H.264 por um tempo fixo, com pré-visualização na tela."
+      "value": "Grava um vídeo H.264 por um tempo fixo, em qualidade alta.\n\nBloqueia o programa durante a gravação. Ao terminar, a câmera continua\ncapturando, e `get_frame()` volta a funcionar normalmente."
      },
      {
       "kind": "parameters",
@@ -752,6 +775,12 @@
         "annotation": "float",
         "description": "duração da gravação, em segundos.",
         "default": null
+       },
+       {
+        "name": "preview",
+        "annotation": "bool",
+        "description": "mostra uma janela de pré-visualização durante a gravação.\nPrecisa de tela (monitor ou VNC); por SSH sem tela, use `preview=False`.\nPadrão True.",
+        "default": "True"
        }
       ]
      },
@@ -772,7 +801,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.metadata",
     "kind": "function",
     "labels": [],
-    "lineno": 354,
+    "lineno": 370,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [],
     "returns": null,
@@ -798,7 +827,7 @@
     "path": "roverlib.plugins.camera.camera.Camera.isRunning",
     "kind": "function",
     "labels": [],
-    "lineno": 364,
+    "lineno": 380,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [],
     "returns": "bool",
@@ -824,14 +853,14 @@
     "path": "roverlib.plugins.camera.camera.Camera.cleanup",
     "kind": "function",
     "labels": [],
-    "lineno": 373,
+    "lineno": 389,
     "filepath": "roverlib/plugins/camera/camera.py",
     "parameters": [],
     "returns": null,
     "docstring": [
      {
       "kind": "text",
-      "value": "Para a câmera e libera os recursos. Pode ser chamado mais de uma vez."
+      "value": "Para a captura e fecha a câmera, liberando-a para outros programas.\nPode ser chamado mais de uma vez.\n\nDepois de `cleanup()`, esta instância não pode ser iniciada de novo: crie\noutra `Camera`. Para só pausar a captura, use `stop()`."
      }
     ]
    }
@@ -996,11 +1025,37 @@
     ]
    },
    {
+    "name": "has_autofocus",
+    "path": "roverlib.plugins.camera.autoFocus.AfCamera.has_autofocus",
+    "kind": "function",
+    "labels": [],
+    "lineno": 103,
+    "filepath": "roverlib/plugins/camera/autoFocus.py",
+    "parameters": [],
+    "returns": "bool",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Indica se o módulo de câmera tem lente motorizada."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "bool",
+        "annotation": "bool",
+        "description": "False em módulos de foco fixo (ex.: Camera Module 2). Neles, a `AfCamera` captura\nnormalmente, mas os métodos de foco lançam `AutofocusModeInvalid`."
+       }
+      ]
+     }
+    ]
+   },
+   {
     "name": "autofocus_cycle",
     "path": "roverlib.plugins.camera.autoFocus.AfCamera.autofocus_cycle",
     "kind": "function",
     "labels": [],
-    "lineno": 127,
+    "lineno": 143,
     "filepath": "roverlib/plugins/camera/autoFocus.py",
     "parameters": [],
     "returns": null,
@@ -1026,7 +1081,7 @@
     "path": "roverlib.plugins.camera.autoFocus.AfCamera.stop_autofocus_cycle",
     "kind": "function",
     "labels": [],
-    "lineno": 147,
+    "lineno": 163,
     "filepath": "roverlib/plugins/camera/autoFocus.py",
     "parameters": [],
     "returns": null,
@@ -1057,7 +1112,7 @@
     "path": "roverlib.plugins.camera.autoFocus.AfCamera.set_focus_position",
     "kind": "function",
     "labels": [],
-    "lineno": 167,
+    "lineno": 183,
     "filepath": "roverlib/plugins/camera/autoFocus.py",
     "parameters": [
      {
@@ -1106,7 +1161,7 @@
     "path": "roverlib.plugins.camera.autoFocus.AfCamera.set_afMode",
     "kind": "function",
     "labels": [],
-    "lineno": 195,
+    "lineno": 213,
     "filepath": "roverlib/plugins/camera/autoFocus.py",
     "parameters": [
      {
@@ -1150,7 +1205,7 @@
     "path": "roverlib.plugins.camera.autoFocus.AfCamera.set_afSpeed",
     "kind": "function",
     "labels": [],
-    "lineno": 215,
+    "lineno": 233,
     "filepath": "roverlib/plugins/camera/autoFocus.py",
     "parameters": [
      {
@@ -1194,7 +1249,7 @@
     "path": "roverlib.plugins.camera.autoFocus.AfCamera.lock_focus",
     "kind": "function",
     "labels": [],
-    "lineno": 235,
+    "lineno": 253,
     "filepath": "roverlib/plugins/camera/autoFocus.py",
     "parameters": [],
     "returns": null,
@@ -1202,6 +1257,16 @@
      {
       "kind": "text",
       "value": "Trava o foco na posição atual (modo `Manual`)."
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "CameraNotStart",
+        "description": "a câmera não foi iniciada com `start()`."
+       }
+      ]
      }
     ]
    },
@@ -1210,7 +1275,7 @@
     "path": "roverlib.plugins.camera.autoFocus.AfCamera.unlock_focus",
     "kind": "function",
     "labels": [],
-    "lineno": 241,
+    "lineno": 264,
     "filepath": "roverlib/plugins/camera/autoFocus.py",
     "parameters": [],
     "returns": null,
@@ -1218,6 +1283,16 @@
      {
       "kind": "text",
       "value": "Destrava o foco, voltando ao foco contínuo."
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "CameraNotStart",
+        "description": "a câmera não foi iniciada com `start()`."
+       }
+      ]
      }
     ]
    },
@@ -1226,7 +1301,7 @@
     "path": "roverlib.plugins.camera.autoFocus.AfCamera.focus_time",
     "kind": "function",
     "labels": [],
-    "lineno": 246,
+    "lineno": 274,
     "filepath": "roverlib/plugins/camera/autoFocus.py",
     "parameters": [
      {
@@ -1240,7 +1315,7 @@
     "docstring": [
      {
       "kind": "text",
-      "value": "Deixa o foco contínuo ajustar por um tempo e então trava a posição.\n\nÚtil quando a cena não muda: o foco é ajustado uma vez e não \"respira\" depois."
+      "value": "Deixa o foco contínuo ajustar por um tempo e então trava a posição.\n\nÚtil quando a cena não muda: o foco é ajustado uma vez e não \"respira\" depois.\n\nBloqueia o programa durante `duration` segundos."
      },
      {
       "kind": "parameters",
@@ -1252,10 +1327,58 @@
         "default": "5"
        }
       ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "CameraNotStart",
+        "description": "a câmera não foi iniciada com `start()`."
+       }
+      ]
      }
     ]
    }
   ]
+ },
+ "roverlib.plugins.camera.autoFocus.AfModeEnum": {
+  "name": "AfModeEnum",
+  "path": "roverlib.plugins.camera.autoFocus.AfModeEnum",
+  "kind": "class",
+  "labels": [],
+  "lineno": 23,
+  "filepath": "roverlib/plugins/camera/autoFocus.py",
+  "bases": [
+   "IntEnum"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Modos de foco: `Continuous` (ajusta o tempo todo), `Auto` (um ajuste por pedido) e `Manual` (posição fixa)."
+   }
+  ],
+  "members": []
+ },
+ "roverlib.plugins.camera.autoFocus.AfSpeedEnum": {
+  "name": "AfSpeedEnum",
+  "path": "roverlib.plugins.camera.autoFocus.AfSpeedEnum",
+  "kind": "class",
+  "labels": [],
+  "lineno": 30,
+  "filepath": "roverlib/plugins/camera/autoFocus.py",
+  "bases": [
+   "IntEnum"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Velocidade do autofoco: `Normal` ou `Fast`."
+   }
+  ],
+  "members": []
  },
  "roverlib.plugins.camera.webcam.Webcam": {
   "name": "Webcam",
@@ -2494,7 +2617,7 @@
     "path": "roverlib.plugins.motor.motorDriver.MotorDriver.set_movement",
     "kind": "function",
     "labels": [],
-    "lineno": 70,
+    "lineno": 78,
     "filepath": "roverlib/plugins/motor/motorDriver.py",
     "parameters": [
      {
@@ -2555,7 +2678,7 @@
     "path": "roverlib.plugins.motor.motorDriver.MotorDriver.stop",
     "kind": "function",
     "labels": [],
-    "lineno": 102,
+    "lineno": 120,
     "filepath": "roverlib/plugins/motor/motorDriver.py",
     "parameters": [],
     "returns": null,
@@ -2571,7 +2694,7 @@
     "path": "roverlib.plugins.motor.motorDriver.MotorDriver.cleanup",
     "kind": "function",
     "labels": [],
-    "lineno": 106,
+    "lineno": 124,
     "filepath": "roverlib/plugins/motor/motorDriver.py",
     "parameters": [],
     "returns": null,
@@ -3745,6 +3868,532 @@
     ]
    }
   ]
+ },
+ "roverlib.plugins.pin.pin.PinMode": {
+  "name": "PinMode",
+  "path": "roverlib.plugins.pin.pin.PinMode",
+  "kind": "class",
+  "labels": [],
+  "lineno": 57,
+  "filepath": "roverlib/plugins/pin/pin.py",
+  "bases": [
+   "_IntEnum"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Modo de operação de um pino: `DIGITAL_IN` (entrada digital), `DIGITAL_OUT`\n(saída digital, também aceita PWM por software) ou `PWM` (PWM por hardware,\nnos pinos 12, 13, 18 e 19 ou, na Pi 5, em pinos com o overlay `pwm-pio`).\n\nNa Raspberry Pi com o módulo nativo, `PinMode` vem do módulo nativo, com os\nmesmos nomes e valores. Esta versão em Python é usada quando ele não está\ndisponível, para que o código continue importável."
+   }
+  ],
+  "members": []
+ },
+ "roverlib.plugins.pin.pin.Pin": {
+  "name": "Pin",
+  "path": "roverlib.plugins.pin.pin.Pin",
+  "kind": "class",
+  "labels": [],
+  "lineno": 143,
+  "filepath": "roverlib/plugins/pin/pin.py",
+  "bases": [],
+  "parameters": [
+   {
+    "name": "number",
+    "kind": "positional or keyword",
+    "annotation": "int",
+    "default": null
+   },
+   {
+    "name": "mode",
+    "kind": "positional or keyword",
+    "annotation": "PinMode",
+    "default": null
+   }
+  ],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Controla um pino GPIO da Raspberry Pi.\n\nSó funciona na Raspberry Pi, com o módulo nativo (C++) compilado na instalação.\nOs erros do módulo nativo (pino inválido, modo errado, valor fora da faixa)\nchegam como `RuntimeError`.\n\nExemplos:\n\nSaída digital:\n\n```python\nled = Pin(17, PinMode.DIGITAL_OUT)\nled.on()\nled.off()\nled.release()\n```\n\nPWM por hardware (servo):\n\n```python\nservo = Pin(18, PinMode.PWM)\nservo.pwm(0.075)          # posição central (50 Hz padrão)\nservo.pwm(0.05, 50)       # duty + frequência explícitos\nservo.stop_pwm()\nservo.release()\n```\n\nPWM por software (qualquer pino DIGITAL_OUT):\n\n```python\nmotor = Pin(17, PinMode.DIGITAL_OUT)\nmotor.pwm(0.5, 1000)      # 50 % duty, 1 kHz\nmotor.stop_pwm()\nmotor.release()\n```"
+   },
+   {
+    "kind": "text",
+    "value": "Configura o pino no modo pedido."
+   },
+   {
+    "kind": "parameters",
+    "value": [
+     {
+      "name": "number",
+      "annotation": "int",
+      "description": "número BCM do pino (0 a 27).",
+      "default": null
+     },
+     {
+      "name": "mode",
+      "annotation": "PinMode",
+      "description": "`PinMode.DIGITAL_IN`, `PinMode.DIGITAL_OUT` ou `PinMode.PWM`\n(PWM por hardware nos pinos 12, 13, 18 e 19 ou com o overlay `pwm-pio`).",
+      "default": null
+     }
+    ]
+   },
+   {
+    "kind": "raises",
+    "value": [
+     {
+      "name": "",
+      "annotation": "PinNotAvailable",
+      "description": "o módulo nativo não está disponível (PC, ou não compilado)."
+     },
+     {
+      "name": "",
+      "annotation": "RuntimeError",
+      "description": "pino fora de 0 a 27, `PinMode.PWM` em um pino sem PWM por\nhardware, ou falha ao acessar a GPIO."
+     }
+    ]
+   }
+  ],
+  "members": [
+   {
+    "name": "on",
+    "path": "roverlib.plugins.pin.pin.Pin.on",
+    "kind": "function",
+    "labels": [],
+    "lineno": 205,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Coloca o pino em nível alto (HIGH). Requer modo DIGITAL_OUT."
+     }
+    ]
+   },
+   {
+    "name": "off",
+    "path": "roverlib.plugins.pin.pin.Pin.off",
+    "kind": "function",
+    "labels": [],
+    "lineno": 209,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Coloca o pino em nível baixo (LOW). Requer modo DIGITAL_OUT."
+     }
+    ]
+   },
+   {
+    "name": "write",
+    "path": "roverlib.plugins.pin.pin.Pin.write",
+    "kind": "function",
+    "labels": [],
+    "lineno": 213,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "parameters": [
+     {
+      "name": "value",
+      "kind": "positional or keyword",
+      "annotation": "int",
+      "default": null
+     }
+    ],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Escreve um valor digital no pino. Requer modo DIGITAL_OUT."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "value",
+        "annotation": "int",
+        "description": "`0` (LOW) ou `1` (HIGH).",
+        "default": null
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "RuntimeError",
+        "description": "o pino não está no modo DIGITAL_OUT, já foi liberado, ou o valor\nnão é 0 nem 1."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "read",
+    "path": "roverlib.plugins.pin.pin.Pin.read",
+    "kind": "function",
+    "labels": [],
+    "lineno": 226,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "parameters": [],
+    "returns": "int",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Lê o valor digital do pino. Requer modo DIGITAL_IN."
+     },
+     {
+      "kind": "returns",
+      "value": [
+       {
+        "name": "int",
+        "annotation": "int",
+        "description": "`0` ou `1`."
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "RuntimeError",
+        "description": "o pino não está no modo DIGITAL_IN ou já foi liberado."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "pwm",
+    "path": "roverlib.plugins.pin.pin.Pin.pwm",
+    "kind": "function",
+    "labels": [],
+    "lineno": 242,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "parameters": [
+     {
+      "name": "duty",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": null
+     },
+     {
+      "name": "frequency",
+      "kind": "positional or keyword",
+      "annotation": "float",
+      "default": "50.0"
+     }
+    ],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Configura e inicia o sinal PWM.\n\nEm modo PWM, usa o PWM por hardware; em modo DIGITAL_OUT, usa PWM por software\n(em uma thread), que funciona em qualquer pino, com menos precisão."
+     },
+     {
+      "kind": "parameters",
+      "value": [
+       {
+        "name": "duty",
+        "annotation": "float",
+        "description": "ciclo de trabalho, entre `0.0` (0 %) e `1.0` (100 %).",
+        "default": null
+       },
+       {
+        "name": "frequency",
+        "annotation": "float",
+        "description": "frequência em Hz. Padrão `50.0`.",
+        "default": "50.0"
+       }
+      ]
+     },
+     {
+      "kind": "raises",
+      "value": [
+       {
+        "name": "",
+        "annotation": "RuntimeError",
+        "description": "o pino não está no modo PWM nem DIGITAL_OUT, já foi liberado,\n`duty` está fora de 0.0 a 1.0 ou `frequency` não é maior que zero."
+       }
+      ]
+     },
+     {
+      "kind": "text",
+      "value": "Exemplos:\n\nServo motor (período de 20 ms):\n\n```python\nservo.pwm(0.05)    # 1 ms  → posição mínima\nservo.pwm(0.075)   # 1,5 ms → posição central\nservo.pwm(0.10)    # 2 ms  → posição máxima\n```\n\nESC / motor DC:\n\n```python\nmotor.pwm(0.0)     # parado\nmotor.pwm(0.5)     # 50 % de potência\nmotor.pwm(1.0)     # potência máxima\n```"
+     }
+    ]
+   },
+   {
+    "name": "stop_pwm",
+    "path": "roverlib.plugins.pin.pin.Pin.stop_pwm",
+    "kind": "function",
+    "labels": [],
+    "lineno": 277,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Para o sinal PWM sem liberar o pino."
+     }
+    ]
+   },
+   {
+    "name": "release",
+    "path": "roverlib.plugins.pin.pin.Pin.release",
+    "kind": "function",
+    "labels": [],
+    "lineno": 285,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "parameters": [],
+    "returns": "None",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Libera o pino do sysfs e encerra quaisquer threads ativas."
+     }
+    ]
+   },
+   {
+    "name": "protect",
+    "path": "roverlib.plugins.pin.pin.Pin.protect",
+    "kind": "function",
+    "labels": [],
+    "lineno": 292,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "parameters": [],
+    "returns": "bool",
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Garante que o pino vá para 0 se o programa morrer sem chamar `release()`.\n\nSem isso, um pino em HIGH continua em HIGH depois que o processo termina (por\nexemplo, com `kill`), e um motor ligado a ele não para. A proteção é feita por um\npequeno processo auxiliar (ver `guard.py`). O `MotorDriver` já chama este método.\n\nNão protege contra o travamento do sistema operacional ou da Raspberry Pi.\n\nRetorna\n-------\nbool\n    ``True`` se a proteção está ativa; ``False`` (com um aviso) se não pôde ser iniciada."
+     }
+    ]
+   },
+   {
+    "name": "duty",
+    "path": "roverlib.plugins.pin.pin.Pin.duty",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 325,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "annotation": "float",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Duty cycle atual (0.0–1.0)."
+     }
+    ]
+   },
+   {
+    "name": "frequency",
+    "path": "roverlib.plugins.pin.pin.Pin.frequency",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 330,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "annotation": "float",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Frequência PWM atual em Hz."
+     }
+    ]
+   },
+   {
+    "name": "mode",
+    "path": "roverlib.plugins.pin.pin.Pin.mode",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 335,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "annotation": "PinMode",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Modo de operação configurado."
+     }
+    ]
+   },
+   {
+    "name": "number",
+    "path": "roverlib.plugins.pin.pin.Pin.number",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 340,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "annotation": "int",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "Número BCM do pino."
+     }
+    ]
+   },
+   {
+    "name": "active",
+    "path": "roverlib.plugins.pin.pin.Pin.active",
+    "kind": "attribute",
+    "labels": [
+     "property"
+    ],
+    "lineno": 345,
+    "filepath": "roverlib/plugins/pin/pin.py",
+    "annotation": "bool",
+    "value": null,
+    "docstring": [
+     {
+      "kind": "text",
+      "value": "``True`` se o pino está inicializado e não foi liberado."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.pin.pin.gpio_base": {
+  "name": "gpio_base",
+  "path": "roverlib.plugins.pin.pin.gpio_base",
+  "kind": "function",
+  "labels": [],
+  "lineno": 109,
+  "filepath": "roverlib/plugins/pin/pin.py",
+  "parameters": [],
+  "returns": "int",
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Número do pino BCM 0 no sysfs (Pi 5: 571; Pi 4: 512), descoberto pelo módulo nativo.\nPode ser forçado com a variável de ambiente ROVER_GPIO_BASE."
+   },
+   {
+    "kind": "returns",
+    "value": [
+     {
+      "name": "int",
+      "annotation": "int",
+      "description": "o número no sysfs que corresponde ao pino BCM 0."
+     }
+    ]
+   },
+   {
+    "kind": "raises",
+    "value": [
+     {
+      "name": "",
+      "annotation": "PinNotAvailable",
+      "description": "o módulo nativo não está disponível (PC, ou não compilado)."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.pin.pin.has_pio_pwm": {
+  "name": "has_pio_pwm",
+  "path": "roverlib.plugins.pin.pin.has_pio_pwm",
+  "kind": "function",
+  "labels": [],
+  "lineno": 125,
+  "filepath": "roverlib/plugins/pin/pin.py",
+  "parameters": [
+   {
+    "name": "number",
+    "kind": "positional or keyword",
+    "annotation": "int",
+    "default": null
+   }
+  ],
+  "returns": "bool",
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Indica se um pino tem PWM por hardware pelo PIO da Raspberry Pi 5.\n\nÉ ativado por pino, em até 4 pinos, com `dtoverlay=pwm-pio,gpio=N` no `config.txt`.\nO pino fica reservado para o PWM: abra-o com `PinMode.PWM`."
+   },
+   {
+    "kind": "parameters",
+    "value": [
+     {
+      "name": "number",
+      "annotation": "int",
+      "description": "número BCM do pino (0 a 27).",
+      "default": null
+     }
+    ]
+   },
+   {
+    "kind": "returns",
+    "value": [
+     {
+      "name": "bool",
+      "annotation": "bool",
+      "description": "True se o overlay está ativo para o pino. False sem o módulo nativo, ou com"
+     },
+     {
+      "name": "",
+      "annotation": "bool",
+      "description": "um módulo compilado antes deste recurso."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.pin.pin.is_raspberry_pi": {
+  "name": "is_raspberry_pi",
+  "path": "roverlib.plugins.pin.pin.is_raspberry_pi",
+  "kind": "function",
+  "labels": [],
+  "lineno": 72,
+  "filepath": "roverlib/plugins/pin/pin.py",
+  "parameters": [],
+  "returns": "bool",
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "Indica se o código está rodando em uma Raspberry Pi."
+   },
+   {
+    "kind": "returns",
+    "value": [
+     {
+      "name": "bool",
+      "annotation": "bool",
+      "description": "True se `/proc/device-tree/model` identificar uma Raspberry Pi."
+     }
+    ]
+   }
+  ]
+ },
+ "roverlib.plugins.pin.exceptions.PinNotAvailable": {
+  "name": "PinNotAvailable",
+  "path": "roverlib.plugins.pin.exceptions.PinNotAvailable",
+  "kind": "class",
+  "labels": [],
+  "lineno": 4,
+  "filepath": "roverlib/plugins/pin/exceptions.py",
+  "bases": [
+   "HardwareNotAvailable"
+  ],
+  "parameters": [],
+  "docstring": [
+   {
+    "kind": "text",
+    "value": "O módulo nativo do plugin pin não pôde ser carregado (PC, ou Raspberry Pi em que o módulo não foi compilado)."
+   }
+  ],
+  "members": []
  },
  "roverlib.rover.Rover": {
   "name": "Rover",

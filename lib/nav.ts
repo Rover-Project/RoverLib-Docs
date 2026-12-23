@@ -20,6 +20,8 @@ export const nav: NavSection[] = [
     title: "Guia",
     pages: [
       { title: "Arquitetura", file: "arquitetura.md" },
+      { title: "PWM dos motores", file: "pwm-motores.md" },
+      { title: "Câmera e foco", file: "camera.md" },
       { title: "Exemplos", file: "exemplos.md" },
     ],
   },
@@ -51,6 +53,7 @@ export const nav: NavSection[] = [
       { title: "Pan-tilt da câmera", file: "api/pan_tilt.md" },
       { title: "Sensores", file: "api/sensores.md" },
       { title: "Visão e processamento", file: "api/visao.md" },
+      { title: "GPIO (plugin pin)", file: "api/pin.md" },
       { title: "Configuração e erros", file: "api/utilitarios.md" },
     ],
   },
