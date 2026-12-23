@@ -39,7 +39,7 @@ O extra `[ai]` instala o `ultralytics` e o `mediapipe`. Instale-o a partir do re
 pip install "./Rover/roverlib[ai]"
 ```
 
-O `mediaPiper` não tem `main.py` nem `config.yaml`. Execute-o dentro da pasta dele, porque o script carrega o modelo `gesture_recognizer.task` do diretório atual:
+O `mediaPiper` não tem `main.py` nem `config.yaml`. Execute o script diretamente:
 
 ```bash
 cd examples/mediaPiper
