@@ -25,8 +25,8 @@ Cada aula foi pensada para cerca de **2 horas**: 30 minutos de conceitos, 60 de 
 2. Baixe o repositório da documentação, que contém o código das aulas na pasta `tutoriais/`:
 
     ```bash
-    git clone https://github.com/Rover-Project/roverlib_docs.git
-    cd roverlib_docs/tutoriais
+    git clone https://github.com/Rover-Project/RoverLib-Docs.git
+    cd RoverLib-Docs/tutoriais
     ```
 
 3. Rode o primeiro script para conferir:

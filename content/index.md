@@ -63,4 +63,4 @@ rover run
 
 ## Código aberto
 
-O código da [RoverLib](https://github.com/Rover-Project/RoverLib) e [esta documentação](https://github.com/Rover-Project/roverlib_docs) estão no GitHub, sob a licença MIT. Sugestões e problemas podem ser relatados nas *issues* do repositório.
+O código da [RoverLib](https://github.com/Rover-Project/RoverLib) e [esta documentação](https://github.com/Rover-Project/RoverLib-Docs) estão no GitHub, sob a licença MIT. Sugestões e problemas podem ser relatados nas *issues* do repositório.

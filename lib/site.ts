@@ -7,7 +7,7 @@ export const site = {
   repoLabel: "Rover-Project/RoverLib",
   branch: "main",
   /** Repositório deste site (para o link "Editar esta página"). */
-  siteRepo: "https://github.com/Rover-Project/roverlib_docs",
+  siteRepo: "https://github.com/Rover-Project/RoverLib-Docs",
   /** Pasta que contém o pacote roverlib (para os links de código-fonte da API). */
   srcDir: "src",
   /** Página com a lista completa de componentes (usada pelo visualizador). */

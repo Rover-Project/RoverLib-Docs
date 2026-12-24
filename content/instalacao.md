@@ -123,8 +123,8 @@ Os testes que exigem a Raspberry Pi são marcados com `@pytest.mark.hardware` e 
 Esta documentação fica em outro repositório. Para vê-la localmente (Node.js 20 ou mais recente):
 
 ```bash
-git clone https://github.com/Rover-Project/roverlib_docs.git
-cd roverlib_docs
+git clone https://github.com/Rover-Project/RoverLib-Docs.git
+cd RoverLib-Docs
 npm install
 npm run dev
 ```
