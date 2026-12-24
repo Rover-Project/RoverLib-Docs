@@ -63,7 +63,10 @@ No final, ele confere cada parte e mostra o que falta. Se pedir para reiniciar, 
 | `--dev` | instala também as ferramentas de desenvolvimento (pytest, ruff...) |
 | `--recriar-venv` | apaga o `.venv` e cria outro, por exemplo depois de atualizar o sistema |
 | `--sem-apt` | não instala pacotes do sistema |
+| `--camera imx519` | ativa a Arducam IMX519 no `config.txt` do boot, com cópia de segurança (`imx519,cam0` se ela estiver no conector CAM0) |
 | `--sim` | não faz perguntas |
+
+Os projetos para o Rover criados no [RoverBoot](https://github.com/Rover-Project/RoverBoot) já trazem este script, com o nome `instalar.sh`: ele instala a RoverLib e o `requirements.txt` na pasta do projeto, sem clonar o repositório.
 
 Rode sem `sudo`: ele pede a senha quando precisa. O script também funciona em um PC com Linux, onde o hardware é simulado. Se algo falhar, corrija e rode de novo: ele só faz o que falta.
 
