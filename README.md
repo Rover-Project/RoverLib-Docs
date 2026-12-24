@@ -1,5 +1,7 @@
 # Documentação da RoverLib (Next.js)
 
+**Leia em <https://roverlibdocs.vercel.app>.**
+
 Documentação de uso do ecossistema ROVER: RoverLib, simulador e aulas. Feita com Next.js, no lugar do MkDocs Material.
 As páginas continuam em Markdown, com a mesma sintaxe de antes: avisos (`!!!`),
 abas (`===`), listas de definição, fórmulas em `$...$` e blocos `::: roverlib...`

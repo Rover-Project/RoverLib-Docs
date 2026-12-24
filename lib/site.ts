@@ -8,6 +8,9 @@ export const site = {
   branch: "main",
   /** Repositório deste site (para o link "Editar esta página"). */
   siteRepo: "https://github.com/Rover-Project/RoverLib-Docs",
+  /** Outros sites do ecossistema. */
+  web: "https://roverweb-hazel.vercel.app",
+  boot: "https://roverboot.vercel.app",
   /** Pasta que contém o pacote roverlib (para os links de código-fonte da API). */
   srcDir: "src",
   /** Página com a lista completa de componentes (usada pelo visualizador). */

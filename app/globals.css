@@ -561,6 +561,7 @@ details.admonition > summary::-webkit-details-marker { display: none; }
   .page-nav a.next { grid-column: 1; }
   .lesson-rail .rail-label { display: none; }
 }
+@media (max-width: 700px) { .header-btn.eco { display: none; } }
 @media (max-width: 520px) {
   .header-btn.gh .label { display: none; }
   .hero h1 { font-size: 3rem; }
@@ -570,18 +571,6 @@ details.admonition > summary::-webkit-details-marker { display: none; }
 }
 
 /* ===== Lista de componentes ============================================== */
-.comp-status {
-  display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; line-height: 1.6;
-  color: var(--st); background: color-mix(in srgb, var(--st) 12%, var(--surface));
-  --st: var(--warning);
-}
-.comp-status[data-status="tenho"] { --st: var(--tip); }
-.comp-status[data-status="comprado"] { --st: var(--note); }
-.comp-resumo { margin: 1.6em 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.doc .comp-resumo dl { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 0; }
-.comp-resumo dt { font-size: 0.86rem; color: var(--ink-2); }
-.comp-resumo dd { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
-.doc .comp-aviso { margin: 10px 0 0; font-size: 0.88rem; color: var(--ink-2); }
 .comp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
 .comp-card {
   display: flex; flex-direction: column; overflow: hidden;

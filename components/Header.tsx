@@ -60,6 +60,7 @@ export function Header() {
           <span className="label">Buscar</span>
           <kbd>{isMac ? "⌘ K" : "Ctrl K"}</kbd>
         </button>
+        <a className="header-btn eco" href={site.boot}>RoverBoot</a>
         <ThemeToggle />
         <a className="header-btn gh" href={site.repo} target="_blank" rel="noopener noreferrer">
           <GitHubIcon />
