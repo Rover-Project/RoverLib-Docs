@@ -42,6 +42,8 @@ rover run
 !!! warning "Não use `pip install roverlib`"
     A RoverLib ainda não está publicada no PyPI. O nome `roverlib` no PyPI pertence a outro projeto, e `pip install roverlib` instala esse outro pacote. Instale sempre a partir do repositório, como acima.
 
+Prefere escolher tudo em uma página? O [RoverBoot](roverboot.md) monta o projeto no navegador e entrega um `.zip` pronto.
+
 1. [Instalação](instalacao.md): no PC e na Raspberry Pi.
 2. [Primeiro projeto](primeiro-projeto.md): tutorial de 10 minutos, sem precisar do robô.
 3. [Configuração](configuracao.md): todas as opções do `config.yaml`.

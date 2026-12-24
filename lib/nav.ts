@@ -13,6 +13,7 @@ export const nav: NavSection[] = [
     pages: [
       { title: "Instalação", file: "instalacao.md" },
       { title: "Primeiro projeto", file: "primeiro-projeto.md" },
+      { title: "RoverBoot (gerador)", file: "roverboot.md" },
       { title: "Configuração (config.yaml)", file: "configuracao.md" },
     ],
   },

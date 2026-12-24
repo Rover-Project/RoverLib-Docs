@@ -22,6 +22,9 @@ meu_projeto/
     └── examples/    # exemplos curtos para estudar e adaptar
 ```
 
+!!! tip "Pelo navegador"
+    O [RoverBoot](roverboot.md) monta projetos com outros programas, visão computacional e bibliotecas extras.
+
 ## 2. Execute
 
 ```bash
