@@ -1,6 +1,6 @@
 # Tutoriais da RoverLib
 
-Código das aulas da trilha **Aprender** da documentação (`docs/aprender/`), voltada a disciplinas de visão computacional, robótica e inteligência artificial.
+Código das aulas da trilha **Aprender** da documentação (`content/aprender/`), voltada a disciplinas de visão computacional, robótica e inteligência artificial.
 
 | Pasta | Aula |
 |---|---|

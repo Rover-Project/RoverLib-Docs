@@ -32,8 +32,8 @@ Ative o ambiente virtual:
 Baixe o repositório, instale a biblioteca e confira:
 
 ```bash
-git clone https://github.com/Rover-Project/Rover.git
-pip install "./Rover/roverlib[cli]"
+git clone https://github.com/Rover-Project/RoverLib.git
+pip install "./RoverLib[cli]"
 rover hello
 ```
 
@@ -49,8 +49,8 @@ A saída esperada é `RoverLib foi instalada corretamente.`. Siga para o [Primei
 Na raiz do repositório há o `rover_setup.sh`, que instala as dependências do sistema (incluindo a `picamera2` e o compilador do módulo de GPIO), ativa o I²C e a serial, dá ao usuário acesso ao hardware, cria o ambiente virtual `.venv` e instala a RoverLib em modo de desenvolvimento. Ele pergunta antes de mudar a configuração da Raspberry Pi:
 
 ```bash
-git clone https://github.com/Rover-Project/Rover.git
-cd Rover
+git clone https://github.com/Rover-Project/RoverLib.git
+cd RoverLib
 bash rover_setup.sh
 source .venv/bin/activate
 ```
@@ -71,10 +71,10 @@ Rode sem `sudo`: ele pede a senha quando precisa. O script também funciona em u
 
 ```bash
 sudo apt install -y python3-picamera2 python3-lgpio python3-venv build-essential python3-dev
-git clone https://github.com/Rover-Project/Rover.git
+git clone https://github.com/Rover-Project/RoverLib.git
 python3 -m venv --system-site-packages .venv
 source .venv/bin/activate
-pip install "./Rover/roverlib[cli]"
+pip install "./RoverLib[cli]"
 ```
 
 Não use `pip install roverlib`: esse nome no PyPI pertence a outro projeto. O `build-essential` e o `python3-dev` permitem compilar o módulo de GPIO durante o `pip install`.
@@ -111,20 +111,22 @@ O Lidar usa a UART da Raspberry Pi (`/dev/ttyAMA0`). Ative a porta serial em `su
 ## Para desenvolver a biblioteca
 
 ```bash
-git clone https://github.com/Rover-Project/Rover.git
-cd Rover/roverlib
-pip install -e .[cli,dev]
+git clone https://github.com/Rover-Project/RoverLib.git
+cd RoverLib
+pip install -e ".[dev]"
 python -m pytest                 # testes do PC (sem hardware)
 python -m pytest -m hardware     # na Raspberry Pi
 ```
 
 Os testes que exigem a Raspberry Pi são marcados com `@pytest.mark.hardware` e só rodam com `-m hardware`.
 
-Para visualizar esta documentação localmente:
+Esta documentação fica em outro repositório. Para vê-la localmente (Node.js 20 ou mais recente):
 
 ```bash
-pip install mkdocs-material "mkdocstrings[python]"
-mkdocs serve
+git clone https://github.com/Rover-Project/roverlib_docs.git
+cd roverlib_docs
+npm install
+npm run dev
 ```
 
 ## Problemas comuns
@@ -134,10 +136,10 @@ mkdocs serve
 
     ```bash
     sudo apt install build-essential python3-dev
-    pip install -e roverlib --no-deps --force-reinstall -v
+    pip install -e . --no-deps --force-reinstall -v
     ```
 
-    Rode o `pip install` na raiz do repositório (a pasta `Rover` criada pelo `git clone`). O `-e` deixa a instalação em modo editável: a biblioteca passa a ser lida dessa pasta, como na instalação feita pelo `rover_setup.sh`. Com `-v`, a saída mostra o resultado da compilação. Para conferir: `python -c "from roverlib.plugins.pin import HARDWARE_AVAILABLE, gpio_base; print(HARDWARE_AVAILABLE, gpio_base())"` deve mostrar `True 571` na Pi 5.
+    Rode o `pip install` na raiz do repositório (a pasta `RoverLib` criada pelo `git clone`). O `-e` deixa a instalação em modo editável: a biblioteca passa a ser lida dessa pasta, como na instalação feita pelo `rover_setup.sh`. Com `-v`, a saída mostra o resultado da compilação. Para conferir: `python -c "from roverlib.plugins.pin import HARDWARE_AVAILABLE, gpio_base; print(HARDWARE_AVAILABLE, gpio_base())"` deve mostrar `True 571` na Pi 5.
 
 **"câmera da Raspberry Pi (picamera2) não disponível. Usando a webcam."**
 :   No PC, é o comportamento esperado. Na Raspberry Pi, instale `python3-picamera2` pelo `apt` e crie o ambiente virtual com `--system-site-packages`.

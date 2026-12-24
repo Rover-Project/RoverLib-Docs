@@ -2,7 +2,7 @@
 
 Use `open_camera()` (ou a seção `camera:` do `config.yaml`) para obter a câmera certa automaticamente: `AfCamera` (uma `Camera` com controle de foco) na Raspberry Pi, `Webcam` no PC.
 
-Para escolher o foco e ajustar a imagem, veja o guia [Câmera e foco](../camera.md). Como ela foi implementada está no [README do plugin de câmera](https://github.com/Rover-Project/Rover/tree/main/roverlib/src/roverlib/plugins/camera).
+Para escolher o foco e ajustar a imagem, veja o guia [Câmera e foco](../camera.md). Como ela foi implementada está no [README do plugin de câmera](https://github.com/Rover-Project/RoverLib/tree/main/src/roverlib/plugins/camera).
 
 ::: roverlib.plugins.camera.factory.open_camera
 

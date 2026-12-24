@@ -40,7 +40,7 @@ O código do seu projeto é o mesmo nos dois casos.
 **1. Atualize a RoverLib.** O módulo de GPIO precisa ser recompilado **antes** de ativar o overlay. Na pasta que contém o repositório `Rover`, com o ambiente virtual ativo:
 
 ```bash
-pip install --force-reinstall --no-deps "./Rover/roverlib[cli]"
+pip install --force-reinstall --no-deps "./RoverLib[cli]"
 ```
 
 Se a instalação foi feita com o `rover_setup.sh` (modo de desenvolvimento), rode dentro de `Rover`: `pip install --force-reinstall --no-deps -e "./roverlib[cli]"`.

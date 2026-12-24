@@ -12,7 +12,7 @@ Fora da Raspberry Pi (ou com `simulate=True` / `ROVER_SIMULATE=1`), os motores s
 
 ## Base móvel
 
-O `Robot` comanda as rodas por uma base. A do Rover atual é a `L298NBase`; para usar outra eletrônica, veja o [README do plugin base](https://github.com/Rover-Project/Rover/tree/main/roverlib/src/roverlib/plugins/base).
+O `Robot` comanda as rodas por uma base. A do Rover atual é a `L298NBase`; para usar outra eletrônica, veja o [README do plugin base](https://github.com/Rover-Project/RoverLib/tree/main/src/roverlib/plugins/base).
 
 ::: roverlib.plugins.base.interface.BaseInterface
 

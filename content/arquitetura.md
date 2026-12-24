@@ -120,7 +120,7 @@ Os exemplos `folowCircle` e `lineDetect` seguem esse fluxo com as rodas; o `came
 ## Estrutura de diretórios
 
 ```
-roverlib/src/roverlib/
+src/roverlib/
 ├── __init__.py          # atalhos: from roverlib import Rover, Robot, ...
 ├── rover.py             # classe Rover
 ├── cli/                 # comando `rover` e template do `rover new`
@@ -146,7 +146,7 @@ Cada plugin tem um `README.md` próprio, que explica como ele foi implementado (
 
 ## Estendendo a biblioteca
 
-Todo plugin segue o mesmo padrão, descrito no [guia de plugins](https://github.com/Rover-Project/Rover/blob/main/roverlib/src/roverlib/plugins/README.md):
+Todo plugin segue o mesmo padrão, descrito no [guia de plugins](https://github.com/Rover-Project/RoverLib/blob/main/src/roverlib/plugins/README.md):
 
 ```
 plugins/<nome>/

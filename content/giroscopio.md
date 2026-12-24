@@ -34,10 +34,10 @@ Confira se os dois dispositivos aparecem, com o I²C já ativado ([Instalação]
 i2cdetect -y 1     # 40 = servos, 68 = giroscópio (70 também é da placa dos servos)
 ```
 
-Depois, rode o exemplo que mostra as leituras sem mover o Rover, na raiz do repositório:
+Depois, rode o exemplo que mostra as leituras sem mover o Rover, na raiz do repositório RoverLib:
 
 ```bash
-python roverlib/src/roverlib/plugins/imu/examples/ler_giroscopio.py
+python src/roverlib/plugins/imu/examples/ler_giroscopio.py
 ```
 
 Gire o Rover com a mão um quarto de volta para a direita. O ângulo deve ir a cerca de **+90**. Se for a -90, a placa está de cabeça para baixo: use `invert: true`.

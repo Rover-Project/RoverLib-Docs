@@ -19,6 +19,7 @@ export const nav: NavSection[] = [
   {
     title: "Guia",
     pages: [
+      { title: "Simulador", file: "simulador.md" },
       { title: "Arquitetura", file: "arquitetura.md" },
       { title: "PWM dos motores", file: "pwm-motores.md" },
       { title: "Câmera e foco", file: "camera.md" },

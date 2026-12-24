@@ -6,7 +6,7 @@ no estilo Google e grava um JSON que o site Next.js usa para montar a Referênci
 
 Uso:
     pip install griffe
-    python scripts/gen_api.py --src ../Rover/roverlib/src
+    python scripts/gen_api.py --src ../RoverLib/src
 
 Só são exportados os objetos citados nas páginas (linhas "::: caminho.do.objeto").
 """
@@ -140,7 +140,7 @@ def dump(obj, depth=0):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", required=True, help="pasta que contém o pacote roverlib (ex.: Rover/roverlib/src)")
+    ap.add_argument("--src", required=True, help="pasta que contém o pacote roverlib (ex.: RoverLib/src)")
     ap.add_argument("--out", default=str(CONTENT / "api.json"))
     args = ap.parse_args()
     global SRC

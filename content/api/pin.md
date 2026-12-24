@@ -11,7 +11,7 @@ with Pin(17, PinMode.DIGITAL_OUT) as led:
 
 O trabalho é feito por um módulo nativo em C++ (`_pin_native`), compilado durante o `pip install` na Raspberry Pi. A classe `Pin` em Python repassa os comandos para ele. No PC, ou na Raspberry Pi sem o módulo compilado, o plugin continua importável, mas criar um `Pin` ou chamar `gpio_base()` gera `PinNotAvailable`. Os erros do módulo nativo (pino inválido, modo errado, valor fora da faixa) chegam como `RuntimeError`.
 
-A explicação de como ele foi implementado e compilado está no [README do plugin pin](https://github.com/Rover-Project/Rover/tree/main/roverlib/src/roverlib/plugins/pin).
+A explicação de como ele foi implementado e compilado está no [README do plugin pin](https://github.com/Rover-Project/RoverLib/tree/main/src/roverlib/plugins/pin).
 
 ## Disponibilidade
 

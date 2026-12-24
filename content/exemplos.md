@@ -12,7 +12,7 @@ Todo projeto criado com `rover new` traz exemplos curtos em `src/examples/`, pen
 
 ## Projetos completos
 
-A pasta [`examples/`](https://github.com/Rover-Project/Rover/tree/main/examples) do repositório traz aplicações maiores. Cada uma tem `main.py`, `config.yaml`, `src/` e um `README.md`, e pode ser executada de dois jeitos (a exceção é o `mediaPiper`, descrito abaixo):
+A pasta [`examples/`](https://github.com/Rover-Project/RoverLib/tree/main/examples) do repositório traz aplicações maiores. Cada uma tem `main.py`, `config.yaml`, `src/` e um `README.md`, e pode ser executada de dois jeitos (a exceção é o `mediaPiper`, descrito abaixo):
 
 ```bash
 # dentro da pasta do exemplo
@@ -36,7 +36,7 @@ python -m examples.circleDetect.main
 O extra `[ai]` instala o `ultralytics` e o `mediapipe`. Instale-o a partir do repositório clonado, na pasta onde você executou o `git clone` (não use `pip install roverlib[ai]`: esse nome no PyPI pertence a outro projeto):
 
 ```bash
-pip install "./Rover/roverlib[ai]"
+pip install "./RoverLib[ai]"
 ```
 
 O `mediaPiper` não tem `main.py` nem `config.yaml`. Execute o script diretamente:
@@ -71,6 +71,9 @@ python testMediaPipe.py
 !!! note "YOLO e MediaPipe na Raspberry Pi"
     `objectDetection` e `mediaPiper` dependem de bibliotecas grandes (`ultralytics`, `mediapipe`). Confira se há versão delas para o Python da sua Raspberry Pi antes de instalar o extra `[ai]`; o README de cada exemplo traz os passos.
 
+!!! tip "Sem o Rover"
+    No [simulador](simulador.md), exemplos que usam a câmera, o Lidar e os motores rodam no PC sem mudanças: `python simulador ../RoverLib/examples/lineDetect --cenario 5_estrada`. A nota abaixo vale para a execução direta, sem o simulador.
+
 !!! note "Quais exemplos rodam no PC"
     Os projetos completos foram escritos para o Rover, e a maioria cria `Camera`, `Lidar` e `Robot` diretamente. Os motores criados assim são simulados no PC, mas a câmera e o Lidar não.
 
@@ -84,8 +87,8 @@ Além dos exemplos, alguns plugins trazem scripts curtos para testar uma peça i
 
 | Pasta | Scripts | O que testam |
 |---|---|---|
-| `roverlib/src/roverlib/plugins/pin/examples/` | `demo_digital.py`, `demo_hw_pwm.py`, `demo_soft_pwm.py`, `interactive.py` | saída digital, PWM por hardware e por software, e um modo interativo para escolher pino, *duty* e frequência |
-| `roverlib/src/roverlib/plugins/PCAServos/examples/` | `teste_conexao.py`, `camera_pantilt.py`, `servo_key_control.py`, `servo_key_control_adafruit.py` | comunicação I²C com o PCA9685, movimento do pan-tilt e controle dos servos pelo teclado |
-| `roverlib/src/roverlib/plugins/imu/examples/` | `ler_giroscopio.py` | leituras do giroscópio, sem mover o Rover |
+| `src/roverlib/plugins/pin/examples/` | `demo_digital.py`, `demo_hw_pwm.py`, `demo_soft_pwm.py`, `interactive.py` | saída digital, PWM por hardware e por software, e um modo interativo para escolher pino, *duty* e frequência |
+| `src/roverlib/plugins/PCAServos/examples/` | `teste_conexao.py`, `camera_pantilt.py`, `servo_key_control.py`, `servo_key_control_adafruit.py` | comunicação I²C com o PCA9685, movimento do pan-tilt e controle dos servos pelo teclado |
+| `src/roverlib/plugins/imu/examples/` | `ler_giroscopio.py` | leituras do giroscópio, sem mover o Rover |
 
-Execute-os na Raspberry Pi, com o ambiente virtual ativo, por exemplo `python roverlib/src/roverlib/plugins/PCAServos/examples/teste_conexao.py` na raiz do repositório. Os demos do `pin` usam o pino 17 ou 18: confira o que está ligado nele antes de rodar.
+Execute-os na Raspberry Pi, com o ambiente virtual ativo, por exemplo `python src/roverlib/plugins/PCAServos/examples/teste_conexao.py` na raiz do repositório. Os demos do `pin` usam o pino 17 ou 18: confira o que está ligado nele antes de rodar.

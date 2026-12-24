@@ -32,8 +32,8 @@ No `config.yaml` criado pelo `rover new`, as seções `camera:`, `lidar:`, `imu:
 ## Comece por aqui
 
 ```bash
-git clone https://github.com/Rover-Project/Rover.git
-pip install "./Rover/roverlib[cli]"
+git clone https://github.com/Rover-Project/RoverLib.git
+pip install "./RoverLib[cli]"
 rover new meu_projeto
 cd meu_projeto
 rover run
@@ -63,4 +63,4 @@ rover run
 
 ## Código aberto
 
-O código e esta documentação estão no [GitHub](https://github.com/Rover-Project/Rover), sob a licença MIT. Sugestões e problemas podem ser relatados nas *issues* do repositório.
+O código da [RoverLib](https://github.com/Rover-Project/RoverLib) e [esta documentação](https://github.com/Rover-Project/roverlib_docs) estão no GitHub, sob a licença MIT. Sugestões e problemas podem ser relatados nas *issues* do repositório.

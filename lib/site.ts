@@ -3,15 +3,15 @@ export const site = {
   name: "RoverLib",
   description:
     "Biblioteca Python educacional para programar o Rover, robô do Projeto ROVER da UFPI baseado em Raspberry Pi 5.",
-  repo: "https://github.com/Rover-Project/Rover",
-  repoLabel: "Rover-Project/Rover",
+  repo: "https://github.com/Rover-Project/RoverLib",
+  repoLabel: "Rover-Project/RoverLib",
   branch: "main",
-  /** Pasta das páginas dentro do repositório (para o link "Editar esta página"). */
-  docsDir: "docs",
-  /** Páginas que só existem neste repositório (content/robo/), fora de Rover/docs. */
+  /** Repositório deste site (para o link "Editar esta página"). */
   siteRepo: "https://github.com/Rover-Project/roverlib_docs",
   /** Pasta que contém o pacote roverlib (para os links de código-fonte da API). */
-  srcDir: "roverlib/src",
+  srcDir: "src",
+  /** Página com a lista completa de componentes (usada pelo visualizador). */
+  listaComponentes: "/robo/componentes/",
 };
 
 /** Prefixo do site quando publicado em subpasta (ex.: GitHub Pages em /Rover). */

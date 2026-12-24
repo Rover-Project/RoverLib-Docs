@@ -22,11 +22,11 @@ Cada aula foi pensada para cerca de **2 horas**: 30 minutos de conceitos, 60 de 
 ## Preparação
 
 1. Instale a RoverLib no PC (veja [Instalação](../instalacao.md)).
-2. Baixe o repositório, que contém o código das aulas na pasta `tutoriais/`:
+2. Baixe o repositório da documentação, que contém o código das aulas na pasta `tutoriais/`:
 
     ```bash
-    git clone https://github.com/Rover-Project/Rover.git
-    cd Rover/tutoriais
+    git clone https://github.com/Rover-Project/roverlib_docs.git
+    cd roverlib_docs/tutoriais
     ```
 
 3. Rode o primeiro script para conferir:
